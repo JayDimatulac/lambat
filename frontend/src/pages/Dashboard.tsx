@@ -7,7 +7,6 @@ import ParolaPanel from '../components/home/ParolaPanel'
 import WeatherCard from '../components/home/WeatherCard'
 import NextUp from '../components/home/NextUp'
 import SeaStatus from '../components/home/SeaStatus'
-import TatlongBanyera from '../components/home/TatlongBanyera'
 import { PennantIcon } from '../components/home/HomeIcons'
 import { byUrgency, isActive, weekBase, type Outcome } from '../data/mock'
 import { pickHeroCatches } from '../lib/heroCatches'
@@ -219,10 +218,7 @@ export default function Dashboard() {
           ))}
         </div>
 
-        <div className="order-4 lg:hidden">
-          <TatlongBanyera sold={sum('sold')} shared={sum('shared')} lost={sum('lost')} />
-        </div>
-        <div className="hidden lg:order-4 lg:block">
+        <div className="order-4">
           <NetTally sold={sum('sold')} shared={sum('shared')} lost={sum('lost')} />
         </div>
       </div>

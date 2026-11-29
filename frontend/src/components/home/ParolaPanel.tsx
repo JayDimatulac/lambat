@@ -6,7 +6,7 @@ import RiskBadge from '../ui/RiskBadge'
 import LifebuoyTimer from './LifebuoyTimer'
 import ParolaStage from './ParolaStage'
 import { WaveArrow } from './HomeIcons'
-import type { Catch } from '../../data/mock'
+import { midMins, type Catch } from '../../data/mock'
 import { sellByText } from '../../lib/time'
 import { useT } from '../../lib/i18n'
 import { useSettings } from '../../lib/settings'
@@ -165,7 +165,7 @@ export default function ParolaPanel({ urgent, next }: Props) {
                 {urgent.map((c) => (
                   <li key={c.id} className="relative rounded-md border border-white/15 bg-deep/45 p-3">
                     <div className="flex items-center gap-3">
-                      <LifebuoyTimer leftMins={c.minsMin} hoursLabel={t('home.hours')} />
+                      <LifebuoyTimer leftMins={midMins(c)} hoursLabel={t('home.hours')} />
                       <div className="min-w-0 flex-1">
                         <Link to={`/catches/${c.id}`} className="block font-numeral text-[22px] font-bold leading-tight text-white after:absolute after:inset-0">
                           {c.species}
@@ -199,7 +199,7 @@ export default function ParolaPanel({ urgent, next }: Props) {
               to={`/catches/${next.id}`}
               className="flex items-center gap-3 p-3 transition active:scale-[0.99]"
             >
-              <LifebuoyTimer leftMins={next.minsMin} hoursLabel={t('home.hours')} size={76} />
+              <LifebuoyTimer leftMins={midMins(next)} hoursLabel={t('home.hours')} size={76} />
               <div className="min-w-0 flex-1">
                 <p id={nextId} className="text-xs font-bold uppercase tracking-wider text-white/90">{t('home.next')}</p>
                 <p className="truncate font-numeral text-xl font-bold leading-tight text-white">{next.species} · {next.kg} kg</p>

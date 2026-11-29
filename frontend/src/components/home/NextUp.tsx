@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import RiskBadge from '../ui/RiskBadge'
 import LifebuoyTimer from './LifebuoyTimer'
 import { WaveArrow } from './HomeIcons'
-import { needsAttention, type Catch } from '../../data/mock'
+import { midMins, needsAttention, type Catch } from '../../data/mock'
 import { pickHeroCatches } from '../../lib/heroCatches'
 import { useT } from '../../lib/i18n'
 
@@ -24,7 +24,7 @@ export default function NextUp({ catches }: { catches: Catch[] }) {
       <div className="h-1.5 w-full" style={{ background: alert ? HAZARD : 'var(--color-teal)' }} aria-hidden="true" />
       <div className="p-3.5">
         <div className="flex items-center gap-3">
-          <LifebuoyTimer leftMins={c.minsMin} hoursLabel={t('home.hours')} size={72} tone="auto" />
+          <LifebuoyTimer leftMins={midMins(c)} hoursLabel={t('home.hours')} size={72} tone="auto" />
           <div className="min-w-0 flex-1">
 
             <Link to={`/catches/${c.id}`} className="block truncate font-numeral text-lg font-bold leading-tight">{c.species} · {c.kg} kg</Link>

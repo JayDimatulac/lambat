@@ -8,6 +8,7 @@ import Chip from '../components/ui/Chip'
 import Segmented from '../components/ui/Segmented'
 import { byUrgency, isActive, needsAttention } from '../data/mock'
 import { useCatches } from '../data/store'
+import { pickHeroCatches } from '../lib/heroCatches'
 import { useT } from '../lib/i18n'
 
 type View = 'tide' | 'tray' | 'list'
@@ -45,9 +46,9 @@ export default function MyCatches() {
   const kg = active.reduce((s, c) => s + c.kg, 0)
   const tideItems = shown.filter(isActive)
 
-  // Phones: the Tide shows only the two catches that need attention most (same as Home). The rest are in Bandeha and Listahan.
-  const rank = (c: (typeof catches)[number]) => (c.risk === 'critical' ? 2 : c.risk === 'high' ? 1 : 0)
-  const phoneTide = tideItems.filter(needsAttention).sort((a, b) => rank(b) - rank(a) || a.hoursMin - b.hoursMin).slice(0, 2)
+  // Phones: the Tide shows two buoys, the same pick as Home. Catches that need attention come first; if nothing is urgent,
+  // or there is room left, the catches with the least time left fill the slots. The rest are in Bandeha and Listahan.
+  const phoneTide = pickHeroCatches(tideItems, 2)
 
   const countOf = (f: Filter) =>
     f === 'all' ? catches.length : f === 'active' ? active.length : f === 'attention' ? catches.filter(needsAttention).length : catches.filter((c) => c.outcome === f).length

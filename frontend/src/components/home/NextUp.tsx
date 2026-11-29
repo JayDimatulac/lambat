@@ -20,11 +20,11 @@ export default function NextUp({ catches }: { catches: Catch[] }) {
   const waiting = catches.filter((x) => !x.outcome && needsAttention(x)).length
 
   return (
-    <section aria-label={alert ? t('home.actions') : t('home.next')} className="overflow-hidden rounded-2xl bg-deep text-white shadow-raised lg:hidden">
+    <section aria-label={alert ? t('home.actions') : t('home.next')} className="overflow-hidden rounded-2xl border border-line bg-linear-to-br from-seafoam/60 to-card text-navy shadow-raised lg:hidden">
       <div className="h-1.5 w-full" style={{ background: alert ? HAZARD : 'var(--color-teal)' }} aria-hidden="true" />
       <div className="p-3.5">
         <div className="flex items-center gap-3">
-          <LifebuoyTimer leftMins={c.minsMin} hoursLabel={t('home.hours')} size={72} />
+          <LifebuoyTimer leftMins={c.minsMin} hoursLabel={t('home.hours')} size={72} tone="auto" />
           <div className="min-w-0 flex-1">
 
             <Link to={`/catches/${c.id}`} className="block truncate font-numeral text-lg font-bold leading-tight">{c.species} · {c.kg} kg</Link>
@@ -40,7 +40,7 @@ export default function NextUp({ catches }: { catches: Catch[] }) {
           <WaveArrow size={22} />
         </Link>
         {waiting > 1 && (
-          <Link to="/catches?filter=attention" className="mt-1 flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-white/90">
+          <Link to="/catches?filter=attention" className="mt-1 flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-teal">
             {t('home.priority', { n: waiting })}
             <ChevronRight size={18} aria-hidden="true" />
           </Link>

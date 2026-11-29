@@ -19,6 +19,7 @@
   --color-line: #d5e6e2;
   --color-ink-soft: #4d6670;
   --color-card: #ffffff;      /* card surface */
+  --timer-alt: #ffffff;       /* the second band colour of the lifebuoy clock */  
   --color-on-accent: #ffffff; /* text on top of bg-teal */
 
   /* Admin harbor sidebar: dark teal in both day and night, so these are never remapped */
@@ -79,6 +80,7 @@
   color-scheme: dark;
   --color-mint: #071d2a;
   --color-card: #103341;
+  --timer-alt: #fbd9b8;
   --color-navy: #f4fafb;
   --color-ink-soft: #a8c4cd;
   --color-line: #1d4a59;

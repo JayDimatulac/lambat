@@ -29,7 +29,7 @@ export const HORIZON_H = 24
 export const user = { name: 'Mang Ramon', initials: 'MR', place: 'Balayan' }
 
 export const isActive = (c: Catch) => !c.outcome
-export const byUrgency = (a: Catch, b: Catch) => a.hoursMin - b.hoursMin
+export const byUrgency = (a: Catch, b: Catch) => a.hoursMin - b.hoursMin || a.hoursMax - b.hoursMax
 
 // The timer shows the middle of the estimate range, the same figure the risk badge is based on,
 // so a catch with a range of 0 to 78 hours reads about 39 hours and not "0 min". The range itself stays visible elsewhere.

@@ -35,6 +35,8 @@ export function muniOf(a: Account): string | null {
 export const areaOf = (a: Account) => muniOf(a) ?? (a.barangay?.trim() || '—')
 export const areasOf = (_list?: Account[]) => MUNICIPALITIES
 
+// Is this person waiting for an admin's decision? Fisherfolk and buyers follow their review status; the rest follow their account status.
+export const isWaiting = (a: Account) => a.status !== 'SUSPENDED' && (a.verification ? a.verification === 'PENDING' : a.status === 'PENDING')
 // a display reference built from the registration year and the end of the account id (not stored anywhere yet)
 export const refOf = (a: Account) => `APP-${new Date(a.createdAt).getFullYear()}-${a.id.slice(-4).toUpperCase()}`
 

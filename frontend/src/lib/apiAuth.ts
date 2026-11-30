@@ -1,5 +1,5 @@
 import { api, ApiError, getToken, setToken } from './api'
-import { initialsOf, shortName, type Account, type BuyerProfile, type BuyerReq, type BuyerType, type FisherProfile, type Role, type SessionUser, type Status } from './accounts'
+import { initialsOf, shortName, type Account, type BuyerProfile, type BuyerReq, type BuyerType, type FisherProfile, type Role, type SessionUser, type Status, type Verification } from './accounts'
 type ApiUser = {
   id: string
   role: 'FISHERFOLK' | 'BUYER' | 'ADMIN' | 'SUPER_ADMIN' | 'ORGANIZATION'
@@ -11,7 +11,8 @@ type ApiUser = {
   businessName: string | null
   buyerType: string | null
   statusNote: string | null
-  profile: { fisher?: FisherProfile; buyer?: { address?: string; kind?: string; requirements?: BuyerReq } } | null
+  verificationStatus?: Verification
+  profile: { fisher?: FisherProfile; buyer?: { address?: string; kind?: string; requirements?: BuyerReq }; verification?: { proofType: string; proofRef: string } } | null
   createdAt: string
 }
 
@@ -40,6 +41,8 @@ export function fromApiUser(u: ApiUser): SessionUser {
         ? { businessName: u.businessName ?? '', buyerType: (u.buyerType as BuyerType) ?? 'market', address: u.profile?.buyer?.address ?? '', kind: u.profile?.buyer?.kind, requirements: u.profile?.buyer?.requirements }
         : undefined,
     note: u.statusNote ?? undefined,
+    verification: role === 'fisherfolk' || role === 'buyer' ? u.verificationStatus : undefined,
+    proof: role === 'fisherfolk' && u.profile?.verification ? { type: u.profile.verification.proofType, ref: u.profile.verification.proofRef } : undefined,
     initials: initialsOf(u.name).toUpperCase(),
     shortName: shortName(u.name),
   }
@@ -163,5 +166,45 @@ export async function apiSetStatus(id: string, status: Status, note?: string): P
     return true
   } catch {
     return false
+  }
+}
+// Send my application for review. Fisherfolk give one proof; a buyer who fixed their details just sends again.
+export async function apiSendVerification(proof?: { proofType: string; proofRef: string }): Promise<{ ok: true; user: SessionUser } | { ok: false; message: string }> {
+  try {
+    const r = await api.post<{ user: ApiUser }>('/auth/verification', proof ?? {})
+    return { ok: true, user: fromApiUser(r.user) }
+  } catch (e) {
+    return { ok: false, message: e instanceof ApiError ? e.message : 'Something went wrong' }
+  }
+}
+
+// An admin's decision on an application
+export type ReviewAction = 'APPROVE' | 'REQUEST_CORRECTION' | 'REJECT'
+export async function apiReview(id: string, action: ReviewAction, note?: string): Promise<{ ok: true } | { ok: false; message: string }> {
+  try {
+    await api.post(`/admin/users/${id}/review`, { action, note })
+    return { ok: true }
+  } catch (e) {
+    return { ok: false, message: e instanceof ApiError ? e.message : 'Something went wrong' }
+  }
+}
+
+export type ReviewRow = { id: string; action: ReviewAction; note: string | null; createdAt: string; reviewer: { id: string; name: string } }
+export async function apiReviewHistory(id: string): Promise<ReviewRow[]> {
+  try {
+    return await api.get<ReviewRow[]>(`/admin/users/${id}/reviews`)
+  } catch {
+    return []
+  }
+}
+// A buyer who is waiting for approval sends their documents (kept inside their profile)
+export async function apiSaveRequirements(buyer: BuyerProfile): Promise<SessionUser | null> {
+  try {
+    const r = await api.patch<{ user: ApiUser }>('/auth/me', {
+      profile: { buyer: { address: buyer.address, kind: buyer.kind, requirements: buyer.requirements } },
+    })
+    return fromApiUser(r.user)
+  } catch {
+    return null
   }
 }

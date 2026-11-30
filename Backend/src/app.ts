@@ -10,10 +10,12 @@ import { catchesRouter } from "./routes/catches";
 import { adminRouter } from "./routes/admin";
 import { weatherRouter } from "./routes/weather";
 import { advisoriesRouter } from "./routes/advisories";
+import { advisoryAiRouter } from "./routes/advisoryAi";
 import { notificationsRouter } from "./routes/notifications";
 import { needsRouter } from "./routes/needs";
 import { offersRouter } from "./routes/offers";
 import { ordersRouter } from "./routes/orders";
+import { buyersRouter } from "./routes/buyers";
 import otpAuthRouter from "./routes/auth.routes";
 import smsRouter from "./routes/sms.routes";
 import catchSyncRouter from "./routes/catches.routes";
@@ -68,11 +70,13 @@ app.use("/api/auth", authRouter);
 app.use("/api/catches", catchesRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/weather", weatherRouter);
+app.use("/api/advisories/ai", advisoryAiRouter); // before /api/advisories so "ai" is never read as an id
 app.use("/api/advisories", advisoriesRouter);
 app.use("/api/notifications", notificationsRouter);
 app.use("/api/needs", needsRouter);
 app.use("/api/offers", offersRouter);
 app.use("/api/orders", ordersRouter);
+app.use("/api/buyers", buyersRouter);
 app.use("/api/internal", internalRouter);
 
 // Unknown API address: answer in JSON instead of an HTML page

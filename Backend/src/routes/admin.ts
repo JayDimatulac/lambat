@@ -4,6 +4,8 @@ import type { AccountStatus, Role, RiskLevel } from "@prisma/client";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { normalizeMobile } from "./auth";
+import type { VerificationStatus } from "@prisma/client";
+import { buyerDocsMissing } from "../lib/access";
 import { assess, relativeRate } from "../lib/engine";
 import { PLACEHOLDER, ICE_TEMP_C, MARGIN_LOW, MARGIN_HIGH, type IceLevel } from "../config/shelfLife";
 import type { CatchStatus, NeedStatus, OfferStatus, OrderStatus } from "@prisma/client";
@@ -15,12 +17,18 @@ adminRouter.use(requireAuth, requireRole("ADMIN", "SUPER_ADMIN"));
 
 const ROLES: Role[] = ["FISHERFOLK", "BUYER", "ADMIN", "SUPER_ADMIN", "ORGANIZATION"];
 const STATUSES: AccountStatus[] = ["ACTIVE", "PENDING", "SUSPENDED", "REJECTED"];
+const VERIFICATIONS: VerificationStatus[] = ["NOT_SUBMITTED", "PENDING", "NEEDS_CORRECTION", "APPROVED", "REJECTED"];
 
 // List users (optional ?role=BUYER&status=PENDING)
 adminRouter.get("/users", async (req, res) => {
   const role = typeof req.query.role === "string" ? req.query.role : undefined;
   const status = typeof req.query.status === "string" ? req.query.status : undefined;
+  const verification = typeof req.query.verification === "string" ? req.query.verification : undefined;
 
+  if (verification && !VERIFICATIONS.includes(verification as VerificationStatus)) {
+    res.status(400).json({ error: "Unknown verification status" });
+    return;
+  }
   if (role && !ROLES.includes(role as Role)) {
     res.status(400).json({ error: "Unknown role" });
     return;
@@ -34,6 +42,7 @@ adminRouter.get("/users", async (req, res) => {
     where: {
       ...(role ? { role: role as Role } : {}),
       ...(status ? { status: status as AccountStatus } : {}),
+      ...(verification ? { verificationStatus: verification as VerificationStatus } : {}),
     },
     orderBy: { createdAt: "desc" },
     omit: { passwordHash: true },
@@ -83,10 +92,22 @@ adminRouter.patch("/users/:id/status", async (req, res) => {
     res.status(400).json({ error: "Only buyer applications can be rejected" });
     return;
   }
+  // a buyer is approved for the first time only once their documents are in (re-opening a paused buyer is fine)
+  if (found.role === "BUYER" && status === "ACTIVE" && found.verificationStatus !== "APPROVED" && buyerDocsMissing(found)) {
+    res.status(409).json({ error: "This buyer has not sent the required documents yet" });
+    return;
+  }
 
   const updated = await prisma.user.update({
     where: { id },
-    data: { status, statusNote: status === "ACTIVE" ? null : reason },
+    data: {
+      status,
+      statusNote: status === "ACTIVE" ? null : reason,
+      // keep the older approve/reject buttons in step with the new verification state (buyers only)
+      ...(found.role === "BUYER" && status !== "SUSPENDED"
+        ? { verificationStatus: status === "ACTIVE" ? ("APPROVED" as const) : ("REJECTED" as const) }
+        : {}),
+    },
     omit: { passwordHash: true },
   });
 
@@ -104,7 +125,103 @@ adminRouter.patch("/users/:id/status", async (req, res) => {
 
   res.json(updated);
 });
+// Review an application (fisherfolk or buyer): approve, ask for a correction, or reject.
+// Every decision is saved in VerificationReview, so there is a history to show.
+const REVIEW_ACTIONS = { APPROVE: "APPROVED", REQUEST_CORRECTION: "NEEDS_CORRECTION", REJECT: "REJECTED" } as const;
 
+adminRouter.post("/users/:id/review", async (req, res) => {
+  const { userId: reviewerId } = res.locals.auth as { userId: string };
+  const id = String(req.params.id);
+  const { action, note } = req.body ?? {};
+
+  if (typeof action !== "string" || !(action in REVIEW_ACTIONS)) {
+    res.status(400).json({ error: "Action must be APPROVE, REQUEST_CORRECTION or REJECT" });
+    return;
+  }
+  const act = action as keyof typeof REVIEW_ACTIONS;
+  let text: string | null = null;
+  if (note !== undefined && note !== null) {
+    if (typeof note !== "string" || note.length > 300) {
+      res.status(400).json({ error: "Note must be 300 characters or less" });
+      return;
+    }
+    text = note.trim() || null;
+  }
+  if (act !== "APPROVE" && !text) {
+    res.status(400).json({ error: "Write a short note so the applicant knows what to fix" });
+    return;
+  }
+
+  const found = await prisma.user.findUnique({ where: { id } });
+  if (!found) {
+    res.status(404).json({ error: "User not found" });
+    return;
+  }
+  if (found.role !== "FISHERFOLK" && found.role !== "BUYER") {
+    res.status(400).json({ error: "Only fisherfolk and buyer applications are reviewed here" });
+    return;
+  }
+  if (found.status === "SUSPENDED") {
+    res.status(409).json({ error: "This account is suspended" });
+    return;
+  }
+  if (act === "APPROVE" && found.role === "BUYER" && buyerDocsMissing(found)) {
+    res.status(409).json({ error: "This buyer has not sent the required documents yet" });
+    return;
+  }
+
+  const next = REVIEW_ACTIONS[act];
+  const result = await prisma.$transaction(async (tx) => {
+    // only an application that is waiting can be decided, and only once
+    const flipped = await tx.user.updateMany({
+      where: { id, verificationStatus: "PENDING" },
+      data: {
+        verificationStatus: next,
+        statusNote: act === "APPROVE" ? null : text,
+        verifiedAt: act === "APPROVE" ? new Date() : null,
+        verifiedById: act === "APPROVE" ? reviewerId : null,
+        // buyers also move their account status; fisherfolk stay ACTIVE so they can keep logging catches
+        ...(found.role === "BUYER"
+          ? { status: (act === "APPROVE" ? "ACTIVE" : act === "REJECT" ? "REJECTED" : "PENDING") as AccountStatus }
+          : {}),
+      },
+    });
+    if (flipped.count === 0) return null;
+
+    await tx.verificationReview.create({ data: { userId: id, reviewerId, action: act, note: text } });
+    await tx.notification.create({
+      data: {
+        userId: id,
+        type: "SYSTEM",
+        title:
+          act === "APPROVE" ? "Application approved" : act === "REQUEST_CORRECTION" ? "Correction needed" : "Application not approved",
+        body:
+          act === "APPROVE"
+            ? found.role === "FISHERFOLK"
+              ? "You can now connect with buyers."
+              : "You can now post needs and receive offers."
+            : text ?? "",
+      },
+    });
+    return tx.user.findUnique({ where: { id }, omit: { passwordHash: true } });
+  });
+
+  if (!result) {
+    res.status(409).json({ error: "Only an application waiting for review can be decided" });
+    return;
+  }
+  res.json(result);
+});
+
+// Review history of one person (newest first)
+adminRouter.get("/users/:id/reviews", async (req, res) => {
+  const rows = await prisma.verificationReview.findMany({
+    where: { userId: String(req.params.id) },
+    orderBy: { createdAt: "desc" },
+    include: { reviewer: { select: { id: true, name: true } } },
+  });
+  res.json(rows);
+});
 // Create an ADMIN or ORGANIZATION account
 adminRouter.post("/users", async (req, res) => {
   const { role, name, mobile, password, barangay } = req.body ?? {};

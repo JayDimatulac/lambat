@@ -4,6 +4,7 @@ import type { ComponentType, ReactNode } from 'react'
 import { ArrowRight, Check, FlaskConical, Info, Radar as RadarIcon, RotateCw, Share2, Users, Zap } from 'lucide-react'
 import NeedRadar, { type Blip } from '../components/buyer/NeedRadar'
 import OrdersToFinish from '../components/buyer/OrdersToFinish'
+import VerificationBanner from '../components/VerificationBanner'
 import Radar from '../components/buyer/Radar'
 import PartyCard from '../components/buyer/PartyCard'
 import Button from '../components/ui/Button'
@@ -152,7 +153,9 @@ export default function Buyers() {
 
   // The real buyers asking for this fish: how far, which way, and can the fish arrive in time
   const here = locate(user.fisher?.landing ?? user.barangay)
-  const { needs: found, loading, error, scannedAt, scan } = useNeedMatches(c?.id)
+  // a fisherfolk who is not approved yet cannot see or answer buyers: the banner explains, and we stop asking the server
+  const blocked = user.role === 'fisherfolk' && !!user.verification && user.verification !== 'APPROVED'
+  const { needs: found, loading, error, scannedAt, scan } = useNeedMatches(blocked ? undefined : c?.id)
   const { offers: myOffers, reload: reloadOffers } = useMyOffers()
   const lives = useMemo<Live[]>(() => {
     if (!c) return []
@@ -200,37 +203,38 @@ export default function Buyers() {
             <RadarIcon size={22} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             {t('buyers.radar')}
           </h2>
-          <p className="mt-0.5 text-xs font-semibold text-white/80">
-            {error ? error : scannedAt ? `Last scan ${new Date(scannedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · scans every 15 seconds` : 'Scanning for buyers…'}
+          <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-white/85">
+            {!error && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-coral anim-glow" />}
+            {error ? error : scannedAt ? t('buyers.livescan', { time: new Date(scannedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }) : t('buyers.scanning')}
           </p>
         </div>
-        <button type="button" onClick={scan} disabled={loading} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-coral px-4 text-sm font-bold text-deep shadow-rest transition hover:brightness-105 disabled:opacity-60">
-          <RotateCw size={16} strokeWidth={2.2} aria-hidden="true" className={loading ? 'animate-spin' : ''} />
-          {loading ? t('buyers.scanning') : t('buyers.scan')}
+        <button type="button" onClick={scan} disabled={loading} aria-label={t('buyers.scan')} className="inline-flex size-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-coral text-sm font-bold text-deep shadow-rest transition hover:brightness-105 disabled:opacity-60 sm:w-auto sm:px-4">
+          <RotateCw size={18} strokeWidth={2.2} aria-hidden="true" className={loading ? 'animate-spin' : ''} />
+          <span className="hidden sm:inline">{loading ? t('buyers.scanning') : t('buyers.scan')}</span>
         </button>
       </div>
-      <div className="relative z-10 flex flex-wrap gap-2 px-4 pt-3">
+      <div className="relative z-10 grid grid-cols-4 gap-2 px-4 pt-3 sm:flex sm:flex-wrap">
         {RANGES.map((r) => (
           <button
             key={r}
             type="button"
             aria-pressed={range === r}
             onClick={() => setRange(r)}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${range === r ? 'border-white bg-white text-deep' : 'border-white/35 bg-white/10 text-white hover:bg-white/20'}`}
+            className={`min-h-11 rounded-full border px-0 text-sm font-semibold transition sm:px-4 ${range === r ? 'border-white bg-white text-deep' : 'border-white/35 bg-white/10 text-white hover:bg-white/20'}`}
           >
             {r} km
           </button>
         ))}
       </div>
-      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-3">
-        <div className="w-full max-w-[340px]">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-2 sm:py-3">
+        <div className="w-full max-w-[250px] sm:max-w-[340px]">
           <NeedRadar blips={blips} selectedId={selectedLive?.need.id ?? null} onSelect={setPickedNeed} range={range} />
         </div>
       </div>
-      <div className="relative z-10 mx-4 mb-4 mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-full bg-deep/60 px-4 py-2 text-xs font-semibold text-white">
-        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full border-2 border-cream bg-coral" />Can arrive in time</span>
-        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full border-2 border-dashed border-white/70" />May be too late</span>
-        <span>Number = kilos wanted</span>
+      <div className="relative z-10 mx-4 mb-4 mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-deep/60 px-3 py-2 text-xs font-semibold text-white">
+        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full border-2 border-cream bg-coral" />{t('radar.l.reach')}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full border-2 border-dashed border-white/70" />{t('radar.l.late')}</span>
+        <span>{t('radar.l.kg')}</span>
       </div>
     </section>
   )
@@ -238,12 +242,15 @@ export default function Buyers() {
   const sampleRadar = (
     <section className="relative flex h-full flex-col overflow-hidden rounded-lg shadow-raised" style={{ background: 'linear-gradient(180deg, var(--tide-sky-0), var(--tide-sea-2))' }}>
       <RadarBackdrop />
-      <div className="relative z-10 flex items-center justify-between px-4 pt-3 text-white">
-        <h2 className="font-numeral text-lg font-bold text-white">{t('buyers.radar')}</h2>
+      <div className="relative z-10 flex items-center justify-between px-4 pt-4 text-white">
+        <h2 className="flex items-center gap-2 font-numeral text-lg font-bold text-white">
+          <RadarIcon size={22} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          {t('buyers.radar')}
+        </h2>
         <span className="rounded-full bg-deep/50 px-2.5 py-0.5 text-xs font-semibold text-white">{t('ui.sample')}</span>
       </div>
-      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-3">
-        <div className="w-full max-w-[340px]">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-2 sm:py-3">
+        <div className="w-full max-w-[250px] sm:max-w-[340px]">
           <Radar
             matches={matches}
             selectedId={selectedId}
@@ -264,17 +271,19 @@ export default function Buyers() {
   const isLive = kind === 'buyer'
 
   // LIVE side: the buyers who are really asking for this fish
-  const callout = isLive && inRange.length === 0 && (
+  const callout = isLive && !blocked && inRange.length === 0 && (
     <div role="status" className="flex items-start gap-3 rounded-lg border border-line bg-gradient-to-r from-seafoam to-ice p-4">
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-teal text-on-accent"><Info size={20} aria-hidden="true" /></span>
       <div className="min-w-0">
         <p className="font-bold">{lives.length === 0 ? t('buyers.nobody', { species: c.species }) : t('buyers.wider', { km: range })}</p>
-        {lives.length === 0 && <p className="mt-0.5 text-sm text-ink-soft">{t('buyers.keepopen')}</p>}
+        {lives.length === 0 && <p className="mt-0.5 hidden text-sm text-ink-soft sm:block">{t('buyers.keepopen')}</p>}
       </div>
     </div>
   )
 
-  const liveBody = inRange.length === 0 ? (
+  const liveBody = blocked ? (
+    <p className="px-2 py-6 text-center text-sm text-ink-soft">Buyers who are asking for your fish will show here once an admin approves you.</p>
+  ) : inRange.length === 0 ? (
     <div className="flex flex-col items-center gap-2 px-2 py-4 text-center">
       <StallIcon size={72} strokeWidth={1.4} className="text-teal/70" />
       <p className="font-bold">{t('buyers.none.title')}</p>
@@ -331,9 +340,12 @@ export default function Buyers() {
   const liveRight = (
     <>
       {callout}
-      <Panel icon={Users} grow title={t('buyers.nearby')} badge={<span className="rounded-full bg-seafoam px-3 py-1 text-xs font-bold">{t('buyers.found', { n: inRange.length })}</span>}>
-        {liveBody}
-      </Panel>
+      {/* with nobody in range the callout above already says so: no second, empty "Nearby buyers" card */}
+      {inRange.length > 0 && (
+        <Panel icon={Users} grow title={t('buyers.nearby')} badge={<span className="rounded-full bg-seafoam px-3 py-1 text-xs font-bold">{t('buyers.found', { n: inRange.length })}</span>}>
+          {liveBody}
+        </Panel>
+      )}
       {quickActions}
     </>
   )
@@ -349,6 +361,7 @@ export default function Buyers() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-5">
+      <VerificationBanner />
       {finish}
 
       {/* 1. Pick the catch, and see its status, in one card */}
@@ -371,8 +384,7 @@ export default function Buyers() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 overflow-hidden rounded-md bg-gradient-to-r from-seafoam via-ice to-seafoam p-3 sm:p-4">
           <FishShape shape={c.shape} className="h-11 w-20 shrink-0 text-teal" />
           <span aria-hidden="true" className="hidden h-10 w-px bg-line sm:block" />
-          <div className="min-w-0 flex-1">
-            <p className="font-numeral text-lg font-bold leading-tight">{c.species} · {c.kg} kg</p>
+          <div className="min-w-[8rem] flex-1">
             <p className="text-sm">{c.minsMin > 0 ? `${t('detail.timeleft')}: ${countdownText(c.minsMin)} · ${sellByText(c.hoursMin, lang, t)}` : t('detail.timesup')}</p>
           </div>
           <Link to={`/catches/${c.id}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-2 border-teal bg-card px-4 text-sm font-semibold text-teal transition hover:bg-mint">
@@ -405,8 +417,8 @@ export default function Buyers() {
           />
         </div>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-soft">
-          {isLive ? `${reachableLive} of ${inRange.length} buyers can be reached in time` : t('buyers.summary', { n: reachable })}
-          <Info size={16} strokeWidth={1.8} aria-hidden="true" />
+          {isLive ? (inRange.length > 0 ? `${reachableLive} of ${inRange.length} buyers can be reached in time` : '') : t('buyers.summary', { n: reachable })}
+          {(!isLive || inRange.length > 0) && <Info size={16} strokeWidth={1.8} aria-hidden="true" />}
         </p>
       </div>
 

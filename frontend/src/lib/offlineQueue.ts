@@ -1,4 +1,5 @@
 import { openDB } from 'idb';
+import { BASE } from './api';
 
 export type QueuedCatch = {
   ref: string; speciesId: string; speciesCode: string;
@@ -20,7 +21,7 @@ export async function listPending(): Promise<QueuedCatch[]> {
 export async function syncPending(accessToken: string) {
   const pending = await listPending();
   if (!pending.length) return 0;
-  const res = await fetch('/api/catches/sync', {
+  const res = await fetch(`${BASE}/catches/sync`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
 body: JSON.stringify(

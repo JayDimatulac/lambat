@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Account, BuyerProfile, NewAccount, SessionUser, Status } from './accounts'
+import type { Account, BuyerProfile, BuyerReq, NewAccount, SessionUser, Status } from './accounts'
 import { getToken } from './api'
-import { apiAdminUsers, apiLogin, apiLogout, apiMe, apiReapply, apiRegister, apiSetStatus } from './apiAuth'
+import { apiAdminUsers, apiLogin, apiLogout, apiMe, apiReapply, apiRegister, apiReview, apiSaveRequirements, apiSendVerification, apiSetStatus, type ReviewAction } from './apiAuth'
 
 // Who is signed in. Login, register and the session go through the backend (see apiAuth.ts).
 type LoginOutcome =
@@ -19,6 +19,9 @@ type Ctx = {
   logout: () => void
   setStatus: (id: string, status: Status, note?: string) => void
   resubmit: (profile: BuyerProfile) => void // a buyer who was not approved applies again
+  saveRequirements: (req: BuyerReq) => Promise<boolean> // a waiting buyer sends their documents
+  sendVerification: (proof?: { proofType: string; proofRef: string }) => Promise<{ ok: true } | { ok: false; message: string }>
+  review: (id: string, action: ReviewAction, note?: string) => Promise<{ ok: true } | { ok: false; message: string }> // admin decision
 }
 
 const AuthCtx = createContext<Ctx | null>(null)
@@ -63,7 +66,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   // a buyer waiting for approval (or not approved) sees the admin's decision without logging in again
-  const waiting = !!user && user.status !== 'ACTIVE'
+  // (a fisherfolk waiting for approval is checked the same way: they stay ACTIVE but are not approved yet)
+  const waiting = !!user && (user.status !== 'ACTIVE' || (!!user.verification && user.verification !== 'APPROVED'))
   useEffect(() => {
     if (!waiting) return
     const id = setInterval(refresh, 30_000)
@@ -136,7 +140,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // a rejected buyer fixes the details and goes back to the waiting line
   const resubmit = useCallback(
     (profile: BuyerProfile) => {
-      if (user?.role !== 'buyer' || user.status !== 'REJECTED') return
+      if (user?.role !== 'buyer' || (user.status !== 'REJECTED' && user.verification !== 'NEEDS_CORRECTION')) return
       apiReapply(profile).then((u) => {
         if (u) setMe(u)
       })
@@ -144,9 +148,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user],
   )
 
+  // a buyer who is waiting for approval sends their documents; the admin sees them in the queue
+  const saveRequirements = useCallback<Ctx['saveRequirements']>(
+    async (requirements) => {
+      if (user?.role !== 'buyer' || !user.buyer) return false
+      const u = await apiSaveRequirements({ ...user.buyer, requirements })
+      if (u) setMe(u)
+      return !!u
+    },
+    [user],
+  )
+
+  // a fisherfolk sends proof (or a buyer sends again) and the new status comes back at once
+  const sendVerification = useCallback<Ctx['sendVerification']>(async (proof) => {
+    const res = await apiSendVerification(proof)
+    if (res.ok) {
+      setMe(res.user)
+      return { ok: true }
+    }
+    return res
+  }, [])
+
+  // an admin approves, asks for a correction, or declines; the list is reloaded so it always shows the server's answer
+  const review = useCallback<Ctx['review']>(
+    async (id, action, note) => {
+      const res = await apiReview(id, action, note)
+      if (res.ok) await loadAdminList()
+      return res
+    },
+    [loadAdminList],
+  )
+
   const value = useMemo(
-    () => ({ user, accounts, login, register, logout, setStatus, resubmit }),
-    [user, accounts, login, register, logout, setStatus, resubmit],
+    () => ({ user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review }),
+    [user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review],
   )
 
   if (!ready) return <div className="bg-dawn min-h-dvh" aria-busy="true" />

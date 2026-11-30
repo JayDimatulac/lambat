@@ -14,6 +14,7 @@ import { MoonTideIcon } from './AdminIcons'
 import { Toggle } from './AdminBits'
 import { useA, type AKey } from './adminText'
 import type { Ctx } from './data'
+import { isWaiting } from './adminStats'
 
 type Icon = ComponentType<{ size?: number; strokeWidth?: number; className?: string }>
 type Item = { to: string; k: AKey; icon: Icon; end?: boolean }
@@ -219,7 +220,7 @@ export default function AdminLayout() {
   const more = [...nav.slice(4), ACCOUNT, ...(isSuper ? [SETTINGS] : [])]
 
   // real accounts waiting for approval (buyers sign up on their own; organizations are made by an admin)
-  const pending = accounts.filter((a) => a.role !== 'admin' && a.role !== 'super_admin' && a.status === 'PENDING').length
+  const pending = accounts.filter((a) => a.role !== 'admin' && a.role !== 'super_admin' && isWaiting(a)).length
   const night = theme === 'night'
   const current = [...nav, ACCOUNT, ...(isSuper ? [SETTINGS] : [])].find((i) => isActive(i, pathname))
   const extra = EXTRA.find(([p]) => pathname.startsWith(p))

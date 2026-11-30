@@ -9,9 +9,9 @@ import { localeOf } from '../../lib/time'
 import { Badge, Empty, Panel, Pick, Tile, btnPrimary, type LIcon } from './AdminBits'
 import { WaveLines } from './Charts'
 import { audKey, useA, type AKey } from './adminText'
-import { DAY, PERIODS, areaOf, areasOf, bucketSeries, type Period } from './adminStats'
+import { DAY, PERIODS, areaOf, areasOf, bucketSeries, type Period, isWaiting } from './adminStats'
 
-type Adv = { id: string; title: string; audience: string | null; active: boolean; expiresAt: string | null; createdAt: string }
+type Adv = { id: string; title: string; audience: string | null; active: boolean; status: string; expiresAt: string | null; createdAt: string }
 
 const KIND: Record<string, LIcon> = { buyer: UserPlus, advisory: Megaphone, catch: Fish, user: UserCheck }
 
@@ -63,9 +63,9 @@ export default function SuperOverview() {
 
   const fishers = people.filter((a) => a.role === 'fisherfolk' && a.status === 'ACTIVE').length
   const buyers = people.filter((a) => a.role === 'buyer' && a.status === 'ACTIVE').length
-  const waiting = people.filter((a) => a.status === 'PENDING').length
+  const waiting = people.filter(isWaiting).length
   const live = adv
-    .filter((r) => r.active && (!r.expiresAt || new Date(r.expiresAt).getTime() > now))
+    .filter((r) => r.status === 'PUBLISHED' && r.active && (!r.expiresAt || new Date(r.expiresAt).getTime() > now))
     .sort((x, y) => new Date(y.createdAt).getTime() - new Date(x.createdAt).getTime())
 
   const points = bucketSeries(people, from, now)

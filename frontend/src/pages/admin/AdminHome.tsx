@@ -4,7 +4,7 @@ import { CheckCircle2, ClipboardList, MapPin, Megaphone, Plus, TriangleAlert, XC
 import { useAuth } from '../../lib/auth'
 import { Pick } from './AdminBits'
 import ApplicationsQueue from './ApplicationsQueue'
-import { areaOf, areasOf } from './adminStats'
+import { areaOf, areasOf, isWaiting } from './adminStats'
 
 type LIcon = ComponentType<{ size?: number; strokeWidth?: number; className?: string }>
 
@@ -33,7 +33,7 @@ export default function AdminHome() {
   const [area, setArea] = useState('')
 
   const people = accounts.filter((a) => a.role === 'fisherfolk' || a.role === 'buyer' || a.role === 'organization')
-  const pending = people.filter((a) => a.status === 'PENDING' && (!area || areaOf(a) === area)).length
+  const pending = people.filter((a) => isWaiting(a) && (!area || areaOf(a) === area)).length
   const areas = areasOf(people)
   const later = 'Available once decisions are recorded with the verification records'
 

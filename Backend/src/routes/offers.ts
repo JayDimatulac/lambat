@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { assess } from "../lib/engine";
+import { marketplaceBlock } from "../lib/access";
 
 export const offersRouter = Router();
 
@@ -57,8 +58,9 @@ function shape<
 offersRouter.post("/", requireAuth, requireRole("FISHERFOLK"), async (req, res) => {
   const { userId } = res.locals.auth as { userId: string };
   const me = await prisma.user.findUnique({ where: { id: userId } });
-  if (!me || me.status !== "ACTIVE") {
-    res.status(403).json({ error: "Your account is waiting for approval" });
+  const block = marketplaceBlock(me);
+  if (block || !me) {
+    res.status(403).json(block);
     return;
   }
 
@@ -79,7 +81,7 @@ offersRouter.post("/", requireAuth, requireRole("FISHERFOLK"), async (req, res) 
   }
 
   const buyer = await prisma.user.findUnique({ where: { id: buyerId } });
-  if (!buyer || buyer.role !== "BUYER" || buyer.status !== "ACTIVE") {
+  if (!buyer || buyer.role !== "BUYER" || marketplaceBlock(buyer)) {
     res.status(400).json({ error: "That buyer is not available" });
     return;
   }
@@ -178,7 +180,8 @@ offersRouter.patch("/:id/accept", requireAuth, requireRole("BUYER"), async (req,
       if (!offer || offer.buyerId !== userId) throw new HttpError(404, "Offer not found");
 
       const buyer = await tx.user.findUnique({ where: { id: userId } });
-      if (!buyer || buyer.status !== "ACTIVE") throw new HttpError(403, "Your account is waiting for approval");
+      const buyerBlock = marketplaceBlock(buyer);
+      if (!buyer || buyerBlock) throw new HttpError(403, buyerBlock?.error ?? "Account not available");
       if (offer.catch.status !== "ACTIVE") throw new HttpError(409, "This catch is no longer available");
 
       const existing = await tx.order.findFirst({

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
+import { marketplaceBlock } from "../lib/access";
 
 export const needsRouter = Router();
 
@@ -10,8 +11,9 @@ const speciesSelect = { id: true, englishName: true, localNames: true };
 needsRouter.post("/", requireAuth, requireRole("BUYER"), async (req, res) => {
   const { userId } = res.locals.auth as { userId: string };
   const me = await prisma.user.findUnique({ where: { id: userId } });
-  if (!me || me.status !== "ACTIVE") {
-    res.status(403).json({ error: "Your account is waiting for approval" });
+  const block = marketplaceBlock(me);
+  if (block || !me) {
+    res.status(403).json(block);
     return;
   }
 
@@ -79,9 +81,10 @@ needsRouter.get("/matches", requireAuth, requireRole("FISHERFOLK"), async (req, 
   const { userId } = res.locals.auth as { userId: string };
   const catchId = typeof req.query.catchId === "string" ? req.query.catchId : "";
 
-  const self = await prisma.user.findUnique({ where: { id: userId }, select: { status: true } });
-  if (!self || self.status !== "ACTIVE") {
-    res.status(403).json({ error: "Your account is waiting for approval" });
+  const self = await prisma.user.findUnique({ where: { id: userId }, select: { status: true, verificationStatus: true } });
+  const block = marketplaceBlock(self);
+  if (block) {
+    res.status(403).json(block);
     return;
   }
 
@@ -114,7 +117,8 @@ needsRouter.get("/matches", requireAuth, requireRole("FISHERFOLK"), async (req, 
     // (the three scads are all "Galunggong", so a Galunggong need fits any of them)
     where: {
       status: "OPEN",
-      buyer: { status: "ACTIVE" },
+      buyer: { status: "ACTIVE", verificationStatus: "APPROVED" },
+      AND: [{ OR: [{ neededBy: null }, { neededBy: { gt: new Date() } }] }],
       OR: [
         { speciesId: found.speciesId },
         { species: { localNames: { hasSome: found.species.localNames } } },

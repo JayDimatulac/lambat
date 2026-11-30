@@ -93,6 +93,8 @@ authRouter.post("/register", async (req, res) => {
     data: {
       role,
       status: role === "BUYER" ? "PENDING" : "ACTIVE",
+      // buyers are reviewed straight away; fisherfolk can log catches now and send proof later
+      verificationStatus: role === "BUYER" ? "PENDING" : "NOT_SUBMITTED",
       name: name.trim(),
       mobile: cleanMobile,
       email,
@@ -121,8 +123,6 @@ authRouter.post("/login", async (req, res) => {
       ? await bcrypt.compare(password, user.passwordHash)
       : false;
 
-  console.log("login debug", { cleanMobile, userFound: !!user, passwordOk, dbHost: new URL(process.env.DATABASE_URL ?? "http://none").hostname });
-  console.log("login debug", { cleanMobile, userFound: !!user, passwordOk, dbHost: new URL(process.env.DATABASE_URL ?? "http://none").hostname });
   if (!user || !passwordOk) {
     res.status(401).json({ error: "Wrong mobile number or password" });
     return;
@@ -152,7 +152,8 @@ authRouter.patch("/reapply", requireAuth, requireRole("BUYER"), async (req, res)
   const body = req.body ?? {};
 
   const me = await prisma.user.findUnique({ where: { id: userId } });
-  if (!me || me.status !== "REJECTED") {
+  // a declined buyer, or one an admin asked to fix something
+  if (!me || (me.status !== "REJECTED" && me.verificationStatus !== "NEEDS_CORRECTION")) {
     res.status(409).json({ error: "Only a declined application can be sent again" });
     return;
   }
@@ -174,6 +175,7 @@ authRouter.patch("/reapply", requireAuth, requireRole("BUYER"), async (req, res)
       buyerType: optional(body.buyerType),
       profile: profile.value,
       status: "PENDING",
+      verificationStatus: "PENDING",
       statusNote: null,
     },
   });
@@ -312,4 +314,53 @@ authRouter.post("/change-password", requireAuth, async (req, res) => {
 
   // this device gets a fresh token; every older one stops working
   res.json({ token: signToken(updated), user: publicUser(updated) });
+});
+
+const PROOF_TYPES = ["FISHR_REGISTRATION", "LGU_CONFIRMATION", "OTHER"];
+
+// Send my application for admin review.
+// Fisherfolk give one proof (registration number, or who at the local fisheries office confirms them).
+// Buyers fix their details with PATCH /me, then call this again after "needs correction".
+authRouter.post("/verification", requireAuth, async (req, res) => {
+  const { userId, role } = res.locals.auth as { userId: string; role: string };
+  if (role !== "FISHERFOLK" && role !== "BUYER") {
+    res.status(403).json({ error: "You don't have access to this" });
+    return;
+  }
+  const me = await prisma.user.findUnique({ where: { id: userId } });
+  if (!me || me.status === "SUSPENDED") {
+    res.status(401).json({ error: "Account not available" });
+    return;
+  }
+
+  const allowed = role === "FISHERFOLK" ? ["NOT_SUBMITTED", "NEEDS_CORRECTION", "REJECTED"] : ["NEEDS_CORRECTION"];
+  if (!allowed.includes(me.verificationStatus)) {
+    res.status(409).json({ error: "Your application is already pending or approved, or must be sent from the apply-again screen" });
+    return;
+  }
+
+  let profile: Prisma.InputJsonObject | undefined;
+  if (role === "FISHERFOLK") {
+    const { proofType, proofRef } = req.body ?? {};
+    if (typeof proofType !== "string" || !PROOF_TYPES.includes(proofType)) {
+      res.status(400).json({ error: "Choose what kind of proof you are sending" });
+      return;
+    }
+    const ref = cleanLine(proofRef, 80);
+    if (!ref) {
+      res.status(400).json({ error: "Enter your registration number, or the name of the office or person who can confirm you" });
+      return;
+    }
+    const old =
+      me.profile && typeof me.profile === "object" && !Array.isArray(me.profile)
+        ? (me.profile as Prisma.InputJsonObject)
+        : {};
+    profile = { ...old, verification: { proofType, proofRef: ref, submittedAt: new Date().toISOString() } };
+  }
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: { verificationStatus: "PENDING", statusNote: null, ...(profile ? { profile } : {}) },
+  });
+  res.json({ user: publicUser(updated) });
 });

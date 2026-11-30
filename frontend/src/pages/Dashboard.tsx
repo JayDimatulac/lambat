@@ -12,6 +12,7 @@ import { byUrgency, isActive, weekBase, type Outcome } from '../data/mock'
 import { pickHeroCatches } from '../lib/heroCatches'
 import { useCatches } from '../data/store'
 import { useUser } from '../lib/auth'
+import VerificationBanner from '../components/VerificationBanner'
 import { useT } from '../lib/i18n'
 import { useSettings } from '../lib/settings'
 import { localeOf } from '../lib/time'
@@ -43,8 +44,10 @@ export default function Dashboard() {
   })
 
   const active = catches.filter(isActive).sort(byUrgency)
-  const urgent = active.filter((c) => c.risk === 'high' || c.risk === 'critical').slice(0, 2)
-  const next = active.find((c) => !urgent.includes(c))
+  const urgentAll = active.filter((c) => c.risk === 'high' || c.risk === 'critical')
+  const urgent = urgentAll.slice(0, 3)
+  const next = active.find((c) => !urgentAll.includes(c))
+    const after = active.find((c) => !urgentAll.includes(c) && c !== next)
 
   // Phones: the hero shows up to two active catches (Unahin first, then the least time left). The strip below lists every catch.
 
@@ -116,7 +119,7 @@ export default function Dashboard() {
         {/* the wind pill is left out on small phones: the weather preview sits right below the strip */}
         <Link
           to="/weather"
-          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/20 bg-deep/50 px-3 text-xs font-semibold text-white sm:inline-flex sm:text-sm"
+          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/20 bg-deep/70 px-3 text-xs font-semibold text-white backdrop-blur-sm sm:inline-flex sm:text-sm"
         >
           <PennantIcon size={18} />
           {windText}
@@ -145,6 +148,7 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto grid w-full max-w-360 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)] lg:items-stretch lg:gap-5">
+      <VerificationBanner className="order-first lg:col-span-2" />
       {/* LEFT: timeline, the one primary action, quick actions, weekly utilization */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
      {/* Phones: the sea comes first, in one row. It turns amber or red when it is not calm. */}
@@ -226,7 +230,7 @@ export default function Dashboard() {
       {/* RIGHT: needs action + weather share the left column's height. On a phone: hero, strip, weather, shortcuts, tally. */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
         <div className="hidden lg:block lg:flex-1 *:h-full">
-          <ParolaPanel urgent={urgent} next={next} />
+          <ParolaPanel urgent={urgent} more={urgentAll.length - urgent.length} next={next} after={after} />
         </div>
         <div className="hidden lg:block lg:flex-1 *:h-full">
           <WeatherCard forecast={forecast} />

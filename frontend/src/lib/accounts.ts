@@ -6,6 +6,8 @@
 
 export type Role = 'fisherfolk' | 'buyer' | 'organization' | 'admin' | 'super_admin'
 export type Status = 'ACTIVE' | 'PENDING' | 'REJECTED' | 'SUSPENDED'
+// Approval to use the marketplace (separate from Status). Only fisherfolk and buyers have one.
+export type Verification = 'NOT_SUBMITTED' | 'PENDING' | 'NEEDS_CORRECTION' | 'APPROVED' | 'REJECTED'
 export type Boat = 'motor' | 'paddle' | 'shore'
 export type Gear = 'net' | 'line' | 'trap' | 'other'
 export type Ground = 'near' | 'open'
@@ -30,7 +32,9 @@ export type Account = {
   demo?: boolean
   fisher?: FisherProfile
   buyer?: BuyerProfile
-  note?: string // why an application was not approved (buyers only)
+  note?: string // why an application was not approved, or what to fix
+  verification?: Verification
+  proof?: { type: string; ref: string } // fisherfolk: what they sent for approval
 }
 
 export type SessionUser = Omit<Account, 'salt' | 'hash'> & { initials: string; shortName: string }

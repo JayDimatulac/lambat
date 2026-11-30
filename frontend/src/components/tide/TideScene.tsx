@@ -11,8 +11,8 @@ import dayImg from '../../assets/bg/buoy-day.webp'
 import nightImg from '../../assets/bg/buoy-night.webp'
 
 // Scene geometry (px). The sea is a fixed-height strip; each buoy sinks along TRAVEL as time runs out.
-const SEABED = 34
-const TRAVEL = 88
+const SEABED = 28
+const TRAVEL = 64
 const LANE = 84
 
 // Compact version (phone Home hero): a shorter sea so the catch strip sits higher on the screen.
@@ -112,7 +112,7 @@ export default function TideScene({ catches, header, emptyText, emptyAction, com
   const n = catches.length
   const skyH = compact ? (header ? C_SKY : 56) : header ? 140 : 64
   const travel = compact ? C_TRAVEL : TRAVEL
-  const H = skyH + 6 + travel + (compact ? C_PAD : 20) + (compact ? C_SEABED : SEABED)
+  const H = skyH + 6 + travel + (compact ? C_PAD : 12) + (compact ? C_SEABED : SEABED)
   const yFor = (u: number) => skyH + 6 + u * travel
 
   // Measure the section. In a narrow one, every catch gets a wide lane and the scene scrolls sideways with snapping.
@@ -317,7 +317,7 @@ export default function TideScene({ catches, header, emptyText, emptyAction, com
 
       {/* the hint line is left out of the compact hero: the buoys and their labels already say it */}
       {(!compact || swipes) && (
-        <p className="simple-hide flex items-center justify-center gap-2 border-t border-line px-4 py-3 text-sm font-medium text-teal">
+        <p className="simple-hide flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-sm font-medium text-teal">
           <Info size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
           {swipes ? t('tide.swipe') : t('tide.hint')}
         </p>

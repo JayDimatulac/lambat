@@ -9,6 +9,8 @@ import { Badge, Panel, Stat, btnGhost } from './AdminBits'
 import { WaveLines } from './Charts'
 import { ROLE_KEY, useA } from './adminText'
 import { Bar } from './ui'
+import { isWaiting } from './adminStats'
+
 
 type SpeciesRow = { englishName: string; localNames: string[] }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -132,7 +134,7 @@ export default function Reports() {
           <ul className="divide-y divide-line">
             {roles.map((r) => {
               const all = accounts.filter((a) => a.role === r)
-              const waiting = all.filter((a) => a.status === 'PENDING').length
+              const waiting = all.filter(isWaiting).length
               return (
                 <li key={r} className="flex items-center justify-between gap-3 py-3">
                   <span className="font-semibold">{A(ROLE_KEY[r])}</span>

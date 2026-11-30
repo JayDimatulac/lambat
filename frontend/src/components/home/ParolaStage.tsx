@@ -36,7 +36,7 @@ export default function ParolaStage({ night, alert }: Props) {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[16/8] shrink-0 overflow-hidden"
+      className="relative aspect-[16/7] shrink-0 overflow-hidden"
       style={{ maskImage: 'linear-gradient(to bottom, #000 78%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent)' }}
     >
       {/* the art and everything animated on it scale together, so the night picture's baked-in corners are cropped away */}

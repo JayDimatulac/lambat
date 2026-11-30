@@ -6,7 +6,7 @@ import { api } from '../../lib/api'
 import { useUser } from '../../lib/auth'
 import { useSettings } from '../../lib/settings'
 import { localeOf } from '../../lib/time'
-import { Avatar, Badge, Empty, Panel, Stat, btnGhost, btnPrimary, inputCls } from './AdminBits'
+import { Avatar, Badge, Empty, Panel, Stat, Toggle, btnGhost, btnPrimary, inputCls } from './AdminBits'
 import { ROLE_KEY, useA, type AKey } from './adminText'
 import { fmtMobile } from './adminStats'
 import type { Ctx } from './data'
@@ -19,6 +19,7 @@ type U = {
   status: 'ACTIVE' | 'SUSPENDED' | 'PENDING' | 'REJECTED'
   barangay: string
   createdAt: string
+  canDraftAdvisories?: boolean
 }
 type Mode = { kind: 'new' } | { kind: 'reset'; user: U } | null
 
@@ -72,6 +73,14 @@ export default function AdminAccounts() {
   const flip = async (u: U) => {
     try {
       await api.patch(`/admin/users/${u.id}/status`, { status: u.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE' })
+      toast(A('ad.updated')); await load()
+    } catch (e) { toast(err(e, A('c.error'))) }
+  }
+
+  // let an Admin write advisory drafts, or stop them
+  const allow = async (u: U, allowed: boolean) => {
+    try {
+      await api.patch(`/admin/users/${u.id}/advisory-access`, { allowed })
       toast(A('ad.updated')); await load()
     } catch (e) { toast(err(e, A('c.error'))) }
   }
@@ -131,6 +140,10 @@ export default function AdminAccounts() {
                     <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                       {u.role === 'ADMIN' && !mine && (
                         <>
+                          <label className="flex items-center gap-2 text-sm font-semibold">
+                            <Toggle checked={!!u.canDraftAdvisories} onChange={(v) => allow(u, v)} label={A('ad.adv')} />
+                            <span>{A('ad.adv')}</span>
+                          </label>
                           <button type="button" onClick={() => flip(u)} className={`${btnGhost} !min-h-9 !px-3`}>
                             {u.status === 'ACTIVE' ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
                             {u.status === 'ACTIVE' ? A('ad.pause') : A('ad.activate')}

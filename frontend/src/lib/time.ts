@@ -16,6 +16,8 @@ export function agoText(hoursAgo: number, t: TFn) {
 
 // Clock time to sell by: SHORTEST estimate, rounded DOWN to the half hour.
 export function sellByText(hoursMin: number, lang: Lang | null, t: TFn) {
+// no time left: a clock time that has already passed would only confuse
+  if (hoursMin <= 0) return t('sellby.now')
   const HALF_HOUR = 30 * 60 * 1000
   const when = new Date(Math.floor((Date.now() + hoursMin * 60 * 60 * 1000) / HALF_HOUR) * HALF_HOUR)
   const time = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })

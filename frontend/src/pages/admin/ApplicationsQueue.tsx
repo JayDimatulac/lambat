@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Layers, Pause, RotateCcw, Search, Store, User, Users, X } from 'lucide-react'
 import { useAuth } from '../../lib/auth'
@@ -6,6 +6,7 @@ import { useT, type Key } from '../../lib/i18n'
 import { localeOf } from '../../lib/time'
 import { useSettings } from '../../lib/settings'
 import type { Account } from '../../lib/accounts'
+import { apiReviewHistory, type ReviewAction, type ReviewRow } from '../../lib/apiAuth'
 import { kindOfAccount, missingCount, pick, reqOf, requirementRows } from '../../lib/buyerKinds'
 import { Badge, Modal, Seg } from './AdminBits'
 import { Chip } from './ui'
@@ -14,12 +15,23 @@ import type { Ctx } from './data'
 import { DAY, ROLE_LABEL, STATUS_LABEL, areaOf, refOf } from './adminStats'
 
 type Status = Account['status']
-type F = 'all' | Status
+type F = string // 'all' or what shownStatus() returns
 type RoleF = 'all' | 'fisherfolk' | 'buyer' | 'organization'
 type Range = 'all' | 'today' | '7' | '30'
 type Tab = 'details' | 'req'
 
 const TONE = { PENDING: 'wait', ACTIVE: 'ok', REJECTED: 'no', SUSPENDED: 'warn' } as const
+const VTONE = { NOT_SUBMITTED: 'warn', PENDING: 'wait', NEEDS_CORRECTION: 'warn', APPROVED: 'ok', REJECTED: 'no' } as const
+const VLABEL = { NOT_SUBMITTED: 'Not submitted', PENDING: 'Pending', NEEDS_CORRECTION: 'Needs correction', APPROVED: 'Approved', REJECTED: 'Rejected' } as const
+const PROOF_LABEL: Record<string, string> = { FISHR_REGISTRATION: 'FishR registration no.', LGU_CONFIRMATION: 'Confirmed by the fisheries office', OTHER: 'Barangay captain or association' }
+const ACTION_LABEL: Record<ReviewAction, string> = { APPROVE: 'Approved', REQUEST_CORRECTION: 'Asked for a correction', REJECT: 'Rejected' }
+
+// What the queue shows for someone: a paused account says Paused, otherwise the review status (accounts without one use their account status)
+function shownStatus(a: Account): { key: string; tone: 'wait' | 'ok' | 'no' | 'warn'; label: string } {
+  if (a.status === 'SUSPENDED') return { key: 'SUSPENDED', tone: TONE.SUSPENDED, label: STATUS_LABEL.SUSPENDED }
+  if (a.verification) return { key: a.verification, tone: VTONE[a.verification], label: VLABEL[a.verification] }
+  return { key: a.status, tone: TONE[a.status], label: STATUS_LABEL[a.status] }
+}
 const REASONS: Key[] = ['adm.v.r1', 'adm.v.r2', 'adm.v.r3']
 const ICON = { fisherfolk: User, buyer: Store, organization: Users } as const
 const ROLE_CHIP: Record<string, string> = {
@@ -36,7 +48,7 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
   const t = useT()
   const A = useA()
   const { lang } = useSettings()
-  const { accounts, setStatus } = useAuth()
+const { accounts, setStatus, review } = useAuth()
   const { toast } = useOutletContext<Ctx>()
   const [q, setQ] = useState('')
   const [st, setSt] = useState<F>('all')
@@ -46,6 +58,9 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
   const [open, setOpen] = useState<Account | null>(null)
   const [tab, setTab] = useState<Tab>('details')
   const [rejecting, setRejecting] = useState(false)
+  const [correcting, setCorrecting] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [hist, setHist] = useState<ReviewRow[]>([])
   const [why, setWhy] = useState('')
 
   const loc = localeOf(lang)
@@ -57,12 +72,12 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
   const cutoff = since(range)
 
   const shown = everyone
-    .filter((a) => (!area || areaOf(a) === area) && (st === 'all' || a.status === st) && (role === 'all' || a.role === role) && a.createdAt >= cutoff)
+        .filter((a) => (!area || areaOf(a) === area) && (st === 'all' ? shownStatus(a).key !== 'NOT_SUBMITTED' : shownStatus(a).key === st) && (role === 'all' || a.role === role) && a.createdAt >= cutoff)
     .filter((a) => !needle || [a.buyer?.businessName, a.name, a.mobile, refOf(a)].some((v) => v?.toLowerCase().includes(needle)))
     .sort((a, b) => {
       // review order: waiting first, the longest wait on top
-      const aw = a.status === 'PENDING'
-      const bw = b.status === 'PENDING'
+      const aw = shownStatus(a).key === 'PENDING'
+      const bw = shownStatus(b).key === 'PENDING'
       if (aw !== bw) return aw ? -1 : 1
       return aw ? a.createdAt - b.createdAt : b.createdAt - a.createdAt
     })
@@ -75,7 +90,15 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
   const nums = Array.from({ length: Math.min(5, pages) }, (_, i) => winStart + i)
   const filtered = st !== 'all' || role !== 'all' || range !== 'all' || !!needle
 
-  const close = () => { setOpen(null); setRejecting(false); setWhy(''); setTab('details') }
+  const close = () => { setOpen(null); setRejecting(false); setCorrecting(false); setWhy(''); setTab('details') }
+  // approve, ask for a correction, or decline: the server saves the decision, tells the person, and keeps a history
+  const doReview = async (a: Account, action: ReviewAction, text: string, note?: string) => {
+    setBusy(true)
+    const res = await review(a.id, action, note)
+    setBusy(false)
+    toast(res.ok ? `${a.buyer?.businessName ?? a.name}: ${text}` : res.message)
+    if (res.ok) close()
+  }
   const decide = (a: Account, s: Status, text: string, note?: string) => {
     setStatus(a.id, s, note)
     toast(`${a.buyer?.businessName ?? a.name}: ${text}`)
@@ -88,6 +111,17 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
   const openReq = open ? reqOf(open) : undefined
   const reqRows = open?.role === 'buyer' ? requirementRows(openKind, openReq, lang) : []
   const missing = missingCount(reqRows)
+
+  // the earlier decisions on this person
+  useEffect(() => {
+    if (!open || (open.role !== 'fisherfolk' && open.role !== 'buyer')) {
+      setHist([])
+      return
+    }
+    let on = true
+    apiReviewHistory(open.id).then((r) => { if (on) setHist(r) })
+    return () => { on = false }
+  }, [open])
 
   const details = (a: Account): [string, string][] => [
     ['Reference', refOf(a)],
@@ -106,7 +140,8 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
       ? ([
           ['Landing site', a.fisher?.landing || '—'],
           ['Boat', a.fisher?.boat ?? '—'],
-          ['Gear', a.fisher?.gear?.length ? a.fisher.gear.join(', ') : '—'],
+                    ['Gear', a.fisher?.gear?.length ? a.fisher.gear.join(', ') : '—'],
+          ...(a.proof ? ([['Proof sent', `${PROOF_LABEL[a.proof.type] ?? a.proof.type}: ${a.proof.ref}`]] as [string, string][]) : []),
         ] as [string, string][])
       : []),
     ['Submitted', `${day(a.createdAt)} · ${time(a.createdAt)}`],
@@ -136,9 +171,11 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
             <select value={st} onChange={(e) => { setSt(e.target.value as F); setPage(1) }} className={`${field} cursor-pointer appearance-none pr-9 text-navy`}>
               <option value="all">All Statuses</option>
               <option value="PENDING">Pending</option>
-              <option value="ACTIVE">Approved</option>
+              <option value="NEEDS_CORRECTION">Needs correction</option>
+              <option value="APPROVED">Approved</option>
               <option value="REJECTED">Rejected</option>
               <option value="SUSPENDED">Paused</option>
+              <option value="NOT_SUBMITTED">Not submitted</option>
             </select>
             <ChevronDown size={15} aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
           </span>
@@ -205,7 +242,7 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
                 <span className="text-ink-soft">{time(a.createdAt)}</span>
               </p>
 
-              <div><Chip tone={TONE[a.status]}>{STATUS_LABEL[a.status]}</Chip></div>
+              <div><Chip tone={shownStatus(a).tone}>{shownStatus(a).label}</Chip></div>
 
               <div className="col-span-2 lg:col-span-1 lg:text-right">
                 <button type="button" onClick={() => { setOpen(a); setTab('details') }} aria-label={`Review ${name}`}
@@ -247,7 +284,7 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
         {open && (
           <>
             <div className="flex flex-wrap items-center gap-2">
-              <Chip tone={TONE[open.status]}>{STATUS_LABEL[open.status]}</Chip>
+              <Chip tone={shownStatus(open).tone}>{shownStatus(open).label}</Chip>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${ROLE_CHIP[open.role] ?? 'bg-seafoam text-teal'}`}>{ROLE_LABEL[open.role] ?? open.role}</span>
             </div>
 
@@ -293,55 +330,76 @@ export default function ApplicationsQueue({ area = '', pageSize = 8 }: { area?: 
               </dl>
             )}
 
-            {open.role !== 'buyer' ? (
-              <p className="rounded-md border border-dashed border-line p-3 text-sm text-ink-soft">
-                {open.role === 'fisherfolk' ? 'Fisherfolk accounts are approved automatically for now. A review step is coming.' : 'Organization accounts are created by an admin, so there is nothing to approve.'}
-              </p>
-            ) : rejecting ? (
-              <>
-                <p className="text-sm text-ink-soft">{t('adm.v.sheet.sub')}</p>
-                <div className="flex flex-wrap gap-2">
-                  {REASONS.map((r) => (
-                    <button key={r} type="button" onClick={() => setWhy(t(r))} className="rounded-full border border-line bg-seafoam/40 px-3 py-1.5 text-sm font-semibold">{t(r)}</button>
+            {hist.length > 0 && (
+              <div className="overflow-hidden rounded-lg border border-line">
+                <p className="bg-mint px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Review history</p>
+                <ul className="divide-y divide-line text-sm">
+                  {hist.map((h) => (
+                    <li key={h.id} className="px-4 py-3">
+                      <p className="flex flex-wrap justify-between gap-x-3">
+                        <b>{ACTION_LABEL[h.action] ?? h.action}</b>
+                        <span className="text-ink-soft">{h.reviewer.name} · {day(Date.parse(h.createdAt))}</span>
+                      </p>
+                      {h.note && <p className="mt-0.5 text-ink-soft">{h.note}</p>}
+                    </li>
                   ))}
-                </div>
-                <textarea value={why} onChange={(e) => setWhy(e.target.value)} rows={3} className="w-full rounded-md border-2 border-line bg-card p-3 text-base" aria-label={t('adm.v.reason')} />
+                </ul>
+              </div>
+            )}
+
+            {open.role === 'organization' ? (
+              <p className="rounded-md border border-dashed border-line p-3 text-sm text-ink-soft">Organization accounts are created by an admin, so there is nothing to approve.</p>
+            ) : open.verification === 'NOT_SUBMITTED' ? (
+              <p className="rounded-md border border-dashed border-line p-3 text-sm text-ink-soft">This person has not sent any proof yet, so there is nothing to review.</p>
+            ) : rejecting || correcting ? (
+              <>
+                <p className="text-sm text-ink-soft">{correcting ? 'Tell them what to fix. They will see this note.' : t('adm.v.sheet.sub')}</p>
+                {open.role === 'buyer' && (
+                  <div className="flex flex-wrap gap-2">
+                    {REASONS.map((r) => (
+                      <button key={r} type="button" onClick={() => setWhy(t(r))} className="rounded-full border border-line bg-seafoam/40 px-3 py-1.5 text-sm font-semibold">{t(r)}</button>
+                    ))}
+                  </div>
+                )}
+                <textarea value={why} onChange={(e) => setWhy(e.target.value)} rows={3} maxLength={300} className="w-full rounded-md border-2 border-line bg-card p-3 text-base" aria-label={t('adm.v.reason')} />
                 <div className="grid grid-cols-2 gap-3">
-                  <button type="button" onClick={() => setRejecting(false)} className="min-h-12 rounded-full border border-line font-semibold">Back</button>
-                  <button type="button" disabled={!why.trim()} onClick={() => decide(open, 'REJECTED', t('adm.v.t.rejected'), why.trim())}
-                    className="min-h-12 rounded-full bg-coral font-semibold text-deep disabled:opacity-40">{t('adm.v.send')}</button>
+                  <button type="button" onClick={() => { setRejecting(false); setCorrecting(false) }} className="min-h-12 rounded-full border border-line font-semibold">Back</button>
+                  <button type="button" disabled={!why.trim() || busy}
+                    onClick={() => doReview(open, correcting ? 'REQUEST_CORRECTION' : 'REJECT', correcting ? 'Correction requested' : t('adm.v.t.rejected'), why.trim())}
+                    className="min-h-12 rounded-full bg-coral font-semibold text-deep disabled:opacity-40">{correcting ? 'Send request' : t('adm.v.send')}</button>
                 </div>
               </>
             ) : (
               <div className="flex flex-col gap-3 sm:flex-row">
-                {(open.status === 'PENDING' || open.status === 'SUSPENDED') && (
-                  <button type="button" onClick={() => decide(open, 'ACTIVE', t(open.status === 'SUSPENDED' ? 'adm.v.t.opened' : 'adm.v.t.approved'))}
+                {open.verification === 'PENDING' && open.status !== 'SUSPENDED' && (
+                  <>
+                    <button type="button" disabled={busy || (open.role === 'buyer' && missing > 0)} title={open.role === 'buyer' && missing > 0 ? 'Documents are missing' : undefined} onClick={() => doReview(open, 'APPROVE', t('adm.v.t.approved'))}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-teal font-bold text-on-accent shadow-rest transition hover:brightness-110 disabled:opacity-60">
+                      <Check size={20} strokeWidth={2.4} aria-hidden />{t('adm.v.approve')}
+                    </button>
+                    <button type="button" onClick={() => { setCorrecting(true); setWhy('') }}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line font-semibold transition hover:bg-seafoam/60">
+                      <RotateCcw size={18} strokeWidth={2} aria-hidden />Request correction
+                    </button>
+                    <button type="button" onClick={() => { setRejecting(true); setWhy('') }}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-risk-critical-line font-bold text-risk-critical transition hover:bg-risk-critical-bg">
+                      <X size={20} strokeWidth={2.4} aria-hidden />{t('adm.v.reject')}
+                    </button>
+                  </>
+                )}
+                {(open.verification === 'NEEDS_CORRECTION' || open.verification === 'REJECTED') && open.status !== 'SUSPENDED' && (
+                  <p className="flex-1 rounded-md border border-dashed border-line p-3 text-sm text-ink-soft">Waiting for the applicant to fix it and send it again.</p>
+                )}
+                {open.status === 'SUSPENDED' && (
+                  <button type="button" onClick={() => decide(open, 'ACTIVE', t('adm.v.t.opened'))}
                     className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-teal font-bold text-on-accent shadow-rest transition hover:brightness-110">
-                    <Check size={20} strokeWidth={2.4} aria-hidden />{t('adm.v.approve')}
+                    <Check size={20} strokeWidth={2.4} aria-hidden />{t('adm.v.t.opened')}
                   </button>
                 )}
-                {open.status === 'PENDING' && (
-                  <button type="button" disabled title="Needs the correction status, added with the verification records"
-                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line font-semibold opacity-40">
-                    Request correction
-                  </button>
-                )}
-                {open.status === 'PENDING' && (
-                  <button type="button" onClick={() => { setRejecting(true); setWhy('') }}
-                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-risk-critical-line font-bold text-risk-critical transition hover:bg-risk-critical-bg">
-                    <X size={20} strokeWidth={2.4} aria-hidden />{t('adm.v.reject')}
-                  </button>
-                )}
-                {open.status === 'ACTIVE' && (
+                {open.status === 'ACTIVE' && open.verification !== 'PENDING' && (
                   <button type="button" onClick={() => decide(open, 'SUSPENDED', t('adm.v.t.paused'))}
                     className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line font-semibold transition hover:bg-seafoam/60">
                     <Pause size={18} strokeWidth={2} aria-hidden />{t('adm.v.pause')}
-                  </button>
-                )}
-                {open.status === 'REJECTED' && (
-                  <button type="button" onClick={() => decide(open, 'PENDING', t('adm.v.t.restored'))}
-                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line font-semibold transition hover:bg-seafoam/60">
-                    <RotateCcw size={18} strokeWidth={2} aria-hidden />{t('adm.v.restore')}
                   </button>
                 )}
               </div>

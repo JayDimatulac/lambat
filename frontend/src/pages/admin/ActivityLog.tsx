@@ -10,7 +10,7 @@ import { DAY } from './adminStats'
 
 type Kind = 'account' | 'advisory' | 'catch'
 type Entry = { id: string; kind: Kind; at: number; title: string; sub: string }
-type AdvRow = { id: string; title: string; audience: string | null; createdAt: string }
+type AdvRow = { id: string; title: string; audience: string | null; createdAt: string; status?: string }
 type CatchRow = { id: string; kilos: number; createdAt: string; user: { name: string }; species: { englishName: string } }
 
 const PAGE = 10
@@ -35,7 +35,8 @@ export default function ActivityLog() {
     let on = true
     Promise.allSettled([api.get<AdvRow[]>('/advisories/all'), api.get<CatchRow[]>('/admin/catches?limit=200')]).then(([x, y]) => {
       if (!on) return
-      if (x.status === 'fulfilled' && Array.isArray(x.value)) setAdv(x.value)
+            // drafts and advisories waiting for review are not activity yet: only published ones are listed
+      if (x.status === 'fulfilled' && Array.isArray(x.value)) setAdv(x.value.filter((r) => !r.status || r.status === 'PUBLISHED'))
       if (y.status === 'fulfilled' && Array.isArray(y.value)) setCatches(y.value)
       setPartial(x.status === 'rejected' || y.status === 'rejected')
       setLoading(false)

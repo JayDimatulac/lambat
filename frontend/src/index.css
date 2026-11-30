@@ -164,6 +164,15 @@ html[data-simple='true'] .simple-hide { display: none; }
   * { animation: none !important; transition: none !important; }
 }
 
+/* Pennants on the bunting rope sway a little in the wind */
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@layer utilities {
+  .anim-sway { animation: sway 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0%; }
+}
+
 /* The fish on the line tugs like a bite (loading) */
 @keyframes tug {
   0%, 100% { transform: translateY(0) rotate(-7deg); }

@@ -21,6 +21,14 @@ enum AccountStatus {
   REJECTED
 }
 
+enum VerificationStatus {
+  NOT_SUBMITTED
+  PENDING
+  NEEDS_CORRECTION
+  APPROVED
+  REJECTED
+}
+
 enum CatchStatus {
   ACTIVE
   SOLD
@@ -34,7 +42,12 @@ enum AdvisorySeverity {
   WARNING
   DANGER
 }
-
+enum AdvisoryStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+}
 enum NotificationType {
   ADVISORY
   HIGH_RISK
@@ -90,6 +103,15 @@ model User {
   profile      Json?
   passwordChangedAt DateTime?
   mobileVerified    Boolean   @default(false)
+
+  // Approval to use the marketplace. Separate from `status`: a fisherfolk stays ACTIVE
+  // (can log catches) while verification is still pending.
+  canDraftAdvisories Boolean @default(false) // Admins the Super Admin allowed to write advisory drafts
+  verificationStatus VerificationStatus @default(NOT_SUBMITTED)
+  verifiedAt         DateTime?
+  verifiedById       String?
+  verificationReviews VerificationReview[] @relation("ReviewedUser")
+  reviewsDone         VerificationReview[] @relation("Reviewer")
 
   catches        CatchBatch[]
   advisories     Advisory[]
@@ -154,10 +176,26 @@ model Advisory {
   createdById String
   createdAt   DateTime         @default(now())
 
+  // draft -> Super Admin review -> published (people are notified only when published)
+  status       AdvisoryStatus @default(DRAFT)
+  reviewedById String?
+  reviewedAt   DateTime?
+  reviewNote   String?
+  publishedAt  DateTime?
+
+  // AI-assisted advisories: the text is always a draft an admin must review
+  titleFil  String?
+  bodyFil   String?
+  source    String  @default("MANUAL") // MANUAL | AI
+  category  String?
+  reasoning String?
+  facts     Json?
+
   createdBy     User           @relation(fields: [createdById], references: [id])
   notifications Notification[]
 
   @@index([active, createdAt])
+  @@index([status, createdAt])
 }
 
 model Notification {
@@ -341,4 +379,19 @@ model ProcessingGuide {
   species Species @relation(fields: [speciesId], references: [id], onDelete: Cascade)
 
   @@unique([speciesId, product])
+}
+// One row per admin decision, so every approval is traceable
+model VerificationReview {
+  id         String   @id @default(cuid())
+  userId     String
+  reviewerId String
+  action     String   // APPROVE | REQUEST_CORRECTION | REJECT
+  note       String?
+  createdAt  DateTime @default(now())
+
+  user     User @relation("ReviewedUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer User @relation("Reviewer", fields: [reviewerId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([reviewerId])
 }

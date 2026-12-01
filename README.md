@@ -269,18 +269,9 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">🧩 UML Diagrams</h3>
+<h3 align="center">🧩 Database Design</h3>
 
-
-<!--
-  TODO: Add the image below.
-  What to add : UML diagram(s)
-  Save it as  : src/assets/UML.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/UML.png" width="1000">
-</p>
--->
+[LAMBAT Entity Relationship Diagram](docs/uml/lambat-erd.svg)
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

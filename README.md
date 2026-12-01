@@ -27,7 +27,7 @@
 <p align="center">
   <a href="#project-overview">Overview</a> ·
   <a href="#objectives">Objectives</a> ·
-  <a href="#features-and-functionalities">Features</a> ·
+  <a href="#features">Features</a> ·
   <a href="#technologies-used">Tech</a> ·
   <a href="#getting-started">Get Started</a> ·
   <a href="#developers">Team</a>
@@ -35,7 +35,10 @@
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-# Project Overview
+<a name="project-overview"></a>
+<h3 align="center">🌊 Project Overview</h3>
+
+<p align="center"><sub>From catch to value, before it becomes a loss</sub></p>
 
 **LAMBAT** is a web-based platform that helps fisherfolk monitor their catch, assess its current condition and spoilage risk, and identify possible actions before a valuable catch becomes a loss.
 
@@ -45,9 +48,12 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 
 Rather than simply predicting spoilage, LAMBAT connects risk assessment with practical value-recovery options:
 
-**Monitor → Assess → Warn → Recommend → Sell / Redistribute / Add Value → Analyze**
+<p align="center"><b>Monitor → Assess → Warn → Recommend → Sell / Redistribute / Add Value → Analyze</b></p>
 
-# Objectives
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<a name="objectives"></a>
+<h3 align="center">🎯 Objectives</h3>
 
 1. To estimate the remaining marketable period of caught fish/seafood using relevant factors such as species, catch time, and storage conditions.
 2. To assess spoilage risk using AI-assisted analysis of factors such as species, elapsed time, temperature, ice condition, and storage method.
@@ -58,28 +64,42 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 7. To provide accessible notifications and low-connectivity support, including SMS where feasible, for fisherfolk with limited internet access.
 8. To provide catch and loss analytics to help users and administrators understand patterns in catch handling, sales, redistribution, and recorded losses.
 
-# Global Goals and Alignment
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">🌍 Global Goals and Alignment</h3>
+
 1. **SDG 1:** No Poverty
 2. **SDG 2:** Zero Hunger
 3. **SDG 12:** Responsible Consumption and Production
 4. **SDG 14:** Life Below Water
 
-# Project Beneficiaries
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">🤝 Project Beneficiaries</h3>
+
 1. Small-scale fisherfolk who need to reduce post-catch losses
 2. Coastal communities that benefit from improved income and food availability
 3. Buyers, fish ports (bagsakan), and cooperatives who gain access to available catch
 4. Redistribution organizations that receive surplus catch
 5. Local government units and administrators who monitor post-catch trends
 
-# Strength
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">💪 Strength</h3>
+
 LAMBAT does not stop at predicting spoilage; it connects risk assessment to practical next steps such as selling, redistributing, or adding value. The platform combines shelf-life estimation, spoilage risk prediction, buyer matching, weather alerts, and analytics in one place, and is designed with low-connectivity users in mind through SMS support where feasible.
 
-# Limitations
+<h3 align="center">⚠️ Limitations</h3>
+
 Shelf-life and spoilage estimates are AI-assisted guidance only and do not replace proper food-safety inspection. Value-added product recommendations do not determine food safety and remain subject to applicable quality and food-safety requirements. SMS and low-connectivity support depend on project scope and service availability, and accuracy depends on the quality of the catch and storage details entered by users.
 
-# Features and Functionalities
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-## User Features
+<a name="features"></a>
+<h3 align="center">🐟 Features and Functionalities</h3>
+
+<h4 align="center">User Features</h4>
+
 - **Smart Catch Shelf-Life Estimator** – Estimates the remaining marketable period of caught fish/seafood based on species, catch time, storage method, ice condition, temperature, heat exposure, and other recorded storage conditions.
 - **AI Spoilage Risk Prediction** – Assesses the relative spoilage risk of a catch and provides a risk level, contributing factors, and recommended actions.
 - **Surplus Redistribution & Buyer Matching** – Connects at-risk or surplus catch with potential nearby buyers, fish ports (bagsakan), cooperatives, and eligible redistribution organizations based on species, quantity, location, and urgency.
@@ -88,13 +108,17 @@ Shelf-life and spoilage estimates are AI-assisted guidance only and do not repla
 - **Weather & Sea-Condition Alerts** – Provides typhoon warnings, strong winds, heavy rainfall, and rough sea conditions to support awareness and planning.
 - **SMS & Low-Connectivity Support** – Sends important notifications such as catch-risk alerts, weather warnings, buyer responses, and redistribution updates through SMS where feasible.
 
-## Admin Features
+<h4 align="center">Admin Features</h4>
+
 - **Catch & Loss Analytics Dashboard** – Provides summaries of registered catches, quantities sold, redistributed catch, recorded losses, risk levels, affected species, storage patterns, and other post-catch trends.
 
-# Overview of the Sections
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">🧭 Overview of the Sections</h3>
 <!-- TODO: Rename/add/remove sections to match the actual pages of your app, and replace the image files -->
 
-## Home
+<h4 align="center">Home</h4>
+
 Serves as the main landing page that provides an overview of the system and quick access to its key features.
 
 <!--
@@ -107,7 +131,8 @@ Serves as the main landing page that provides an overview of the system and quic
 </p>
 -->
 
-## Catch Registration
+<h4 align="center">Catch Registration</h4>
+
 Allows fisherfolk to input catch and storage details such as species, catch time, quantity, storage method, ice condition, and temperature.
 
 <!--
@@ -120,7 +145,8 @@ Allows fisherfolk to input catch and storage details such as species, catch time
 </p>
 -->
 
-## Catch Action Center
+<h4 align="center">Catch Action Center</h4>
+
 Shows the estimated shelf life, spoilage risk level, and recommended next steps for each registered catch.
 
 <!--
@@ -133,7 +159,8 @@ Shows the estimated shelf life, spoilage risk level, and recommended next steps 
 </p>
 -->
 
-## Buyers & Redistribution
+<h4 align="center">Buyers & Redistribution</h4>
+
 Connects at-risk or surplus catch with potential buyers, fish ports, cooperatives, and redistribution organizations.
 
 <!--
@@ -146,7 +173,8 @@ Connects at-risk or surplus catch with potential buyers, fish ports, cooperative
 </p>
 -->
 
-## Alerts
+<h4 align="center">Alerts</h4>
+
 Displays weather and sea-condition alerts and notifications.
 
 <!--
@@ -159,7 +187,8 @@ Displays weather and sea-condition alerts and notifications.
 </p>
 -->
 
-## Analytics
+<h4 align="center">Analytics</h4>
+
 Provides summaries and trends on catches, sales, redistribution, and recorded losses.
 
 <!--
@@ -172,7 +201,9 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 </p>
 -->
 
-# System Architecture
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">⚙️ System Architecture</h3>
 
 <!--
   TODO: Add the image below.
@@ -184,12 +215,13 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 </p>
 -->
 
-# Flowchart
+<h3 align="center">🔀 Flowchart</h3>
+
 <p align="center">
-  <img src="frontend/src/assets/flowchart" width="600">
+  <img src="frontend/src/assets/flowchart.png" width="600" alt="LAMBAT flowchart">
 </p>
 
-# UML Diagrams
+<h3 align="center">🧩 UML Diagrams</h3>
 
 <!--
   TODO: Add the image below.
@@ -201,9 +233,13 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 </p>
 -->
 
-# Technologies Used
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-## Frontend
+<a name="technologies-used"></a>
+<h3 align="center">🛠️ Technologies Used</h3>
+
+<h4 align="center">Frontend</h4>
+
 - React 19
 - TypeScript
 - Vite
@@ -211,44 +247,57 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 - React Router
 - Lucide React
 
-## Backend
+<h4 align="center">Backend</h4>
 <!-- TODO: Fill in your backend stack (check the Backend folder) -->
+
 - _To be added_
 
-## Development Tools
+<h4 align="center">Development Tools</h4>
+
 - Visual Studio Code
 - GitHub
 - oxlint
 - Figma
 
-# Getting Started
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-## Prerequisites
+<a name="getting-started"></a>
+<h3 align="center">🚀 Getting Started</h3>
+
+<h4 align="center">Prerequisites</h4>
+
 - [Node.js](https://nodejs.org/) (LTS recommended)
 - npm
 - Git
 
-## Installation
+<h4 align="center">Installation</h4>
+
 ```bash
 git clone https://github.com/JayDimatulac/lambat.git
 cd lambat
 npm install
 ```
 
-## Run the Frontend
+<h4 align="center">Run the Frontend</h4>
+
 ```bash
 npm run dev
 ```
+
 Then open the local URL shown in the terminal (usually `http://localhost:5173`).
 
-## Run the Backend
+<h4 align="center">Run the Backend</h4>
 <!-- TODO: Add backend setup and run commands -->
+
 ```bash
 cd Backend
 # add setup and run commands here
 ```
 
-## Available Scripts
+<h4 align="center">Available Scripts</h4>
+
+<div align="center">
+
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start the development server |
@@ -256,31 +305,46 @@ cd Backend
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run oxlint |
 
-# User Guide
+</div>
+
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">📖 User Guide</h3>
 <!-- TODO: Adjust the steps to match your actual pages and buttons -->
 
-## For Users
+<h4 align="center">For Users</h4>
 
-### Register a Catch:
+<h5 align="center">Register a Catch</h5>
+
 1. **Enter Catch Details** – Fill in the species, catch time, quantity, storage method, ice condition, and temperature.
 2. **Review the Assessment** – Check the estimated remaining marketable period and the spoilage risk level.
 3. **Follow the Recommendation** – Use the Catch Action Center to Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.
 
-### Stay Informed:
+<h5 align="center">Stay Informed</h5>
+
 1. **Check Alerts** – View weather and sea-condition alerts before going out to sea.
 2. **Enable Notifications** – Receive catch-risk alerts and updates, including via SMS where available.
 
-## For Admin
+<h4 align="center">For Admin</h4>
+
 Access the Admin Dashboard to review registered catches, risk levels, sales, redistribution, and recorded losses. Use the analytics to understand post-catch loss patterns and support better planning.
 
-# Recommendations
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">🔭 Recommendations</h3>
 <!-- TODO: Edit to match your plans -->
+
 - **SMS Gateway Integration:** Fully integrate SMS notifications so fisherfolk with limited internet access can still receive catch-risk alerts and weather warnings.
 - **Expanded AI Coverage:** Add more species and storage conditions to improve the accuracy of shelf-life and spoilage estimates.
 - **Real-Time Buyer Listings:** Connect with live data from fish ports, cooperatives, and buyers for faster matching.
 - **Secure Authentication:** Add a formal login system with role-based access for fisherfolk, buyers, and administrators.
 
-# Developers
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<a name="developers"></a>
+<h3 align="center">👥 Developers</h3>
+
+<div align="center">
 
 | Name | Role |
 |------|------|
@@ -288,9 +352,19 @@ Access the Admin Dashboard to review registered catches, risk levels, sales, red
 | Niela Alena V. De Gracia | _Role here_ |
 | Chloe Yzabelle M. Gonzaga | _Role here_ |
 
-## Course
-- IT 314: Web System and Technologies
-- Third Year | BS Computer Science | CS 3104
+</div>
 
-# License
-This project is licensed under the [MIT License](LICENSE).
+<h4 align="center">Course</h4>
+
+<p align="center">
+  IT 314: Web System and Technologies<br>
+  Third Year | BS Computer Science | CS 3104
+</p>
+
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
+<h3 align="center">📄 License</h3>
+
+<p align="center">This project is licensed under the <a href="LICENSE">MIT License</a>.</p>
+
+<p align="center"><sub>Built for Filipino fisherfolk and coastal communities 🇵🇭</sub></p>

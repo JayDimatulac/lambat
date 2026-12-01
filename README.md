@@ -278,153 +278,115 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 <a name="technologies-used"></a>
 <h3 align="center">Technology Stack</h3>
 
-<p align="center"><sub>What carries a catch report from the boat to the market</sub></p>
+<p align="center"><sub>Follow one catch report from the boat to the seabed</sub></p>
 
-<h4 align="center">How the Layers Connect</h4>
+<p align="center">
+  <img src="docs/lambat-stack.svg" width="100%" alt="LAMBAT technology stack, from the Boat (frontend) down to the Depths (database)">
+</p>
 
-```mermaid
-flowchart LR
-    F(["Fisherfolk"])
-
-    subgraph BOAT["The Boat · Frontend"]
-        UI["React + TypeScript<br/>Tailwind CSS 4 · EN / FIL"]
-        Q[("IndexedDB<br/>offline queue")]
-    end
-
-    subgraph SIGNAL["The Signal · SMS"]
-        TB["TextBee<br/>Android gateway"]
-    end
-
-    subgraph SHORE["The Shore · Backend"]
-        API["Express API<br/>JWT · role-based access"]
-        ORM["Prisma 7"]
-    end
-
-    subgraph LOOKOUT["The Lookout · AI"]
-        RULES["Spoilage-budget<br/>engine"]
-        GEM["Gemini API<br/>explanations"]
-    end
-
-    subgraph DEPTHS["The Depths · Database"]
-        DB[("PostgreSQL<br/>Supabase")]
-    end
-
-    F --> UI
-    F -. "SMS report" .-> TB
-    UI --> Q
-    Q -- "retry when online" --> API
-    UI --> API
-    TB <--> API
-    API --> RULES
-    RULES -- "verified result" --> GEM
-    GEM -- "explanation" --> API
-    API --> ORM --> DB
-
-    classDef teal fill:#087987,stroke:#0A2F3C,color:#ffffff
-    classDef coral fill:#F47B61,stroke:#0A2F3C,color:#0A2F3C
-    classDef green fill:#3DB86B,stroke:#0A2F3C,color:#0A2F3C
-    class UI,Q,API,ORM,DB teal
-    class TB coral
-    class RULES,GEM green
-
-    style BOAT fill:transparent,stroke:#087987,stroke-dasharray:4 4
-    style SIGNAL fill:transparent,stroke:#F47B61,stroke-dasharray:4 4
-    style SHORE fill:transparent,stroke:#087987,stroke-dasharray:4 4
-    style LOOKOUT fill:transparent,stroke:#3DB86B,stroke-dasharray:4 4
-    style DEPTHS fill:transparent,stroke:#087987,stroke-dasharray:4 4
-```
-
-<p align="center"><sub>Web reports and SMS reports reach the same API. The AI only sees data the rules engine has already verified.</sub></p>
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <h4 align="center">The Boat · Frontend</h4>
 
 <p align="center"><sub>Where fisherfolk register catches, read assessments, and act on them</sub></p>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/React-087987?style=for-the-badge&logo=react&logoColor=white&labelColor=0A2F3C" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-087987?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-087987?style=for-the-badge&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-087987?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/React_Router-087987?style=for-the-badge&logo=reactrouter&logoColor=white&labelColor=0A2F3C" alt="React Router">
+  <img src="https://img.shields.io/badge/IndexedDB-087987?style=for-the-badge&labelColor=0A2F3C" alt="IndexedDB">
+  <img src="https://img.shields.io/badge/i18n-EN_%7C_FIL-087987?style=for-the-badge&labelColor=0A2F3C" alt="Custom i18n, English and Filipino">
+</p>
 
-| Technology | Purpose | Powers |
-|---|---|---|
-| **React + TypeScript** | UI components and type-safe development | All screens |
-| **Vite** | Build tool and dev server | Fast local development |
-| **Tailwind CSS 4** | Styling, with light and night (nautical) themes | Readable at dawn and at sea |
-| **React Router** | Client-side routing and the shared AppShell layout | Navigation between sections |
-| **IndexedDB** | Offline queue with retry for catch reports | 01 Monitor, even with weak signal |
-| **Custom i18n (`useT`)** | English and Filipino language support | Every label and message |
+<p align="center"><sub>
+  React and TypeScript build the type-safe UI, Vite serves and bundles it, and Tailwind CSS 4 styles it with light and night (nautical) themes.<br>
+  React Router handles navigation inside the shared AppShell, IndexedDB queues catch reports offline and retries them, and the custom <code>useT</code> hook serves English and Filipino.
+</sub></p>
 
-</div>
+<h4 align="center">The Signal · SMS</h4>
+
+<p align="center"><sub>Where fisherfolk without internet are still reached</sub></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TextBee-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="TextBee">
+  <img src="https://img.shields.io/badge/OTP-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="OTP">
+  <img src="https://img.shields.io/badge/Login_2FA-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="Login 2FA">
+  <img src="https://img.shields.io/badge/SMS_Catch_Reports-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="SMS catch reports">
+</p>
+
+<p align="center"><sub>
+  TextBee is the SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting.
+</sub></p>
+
+> [!NOTE]
+> TextBee sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (`SMS_DRY_RUN=true`).
 
 <h4 align="center">The Shore · Backend</h4>
 
 <p align="center"><sub>Where every request is checked, processed, and stored</sub></p>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-0E9AA7?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0A2F3C" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express-0E9AA7?style=for-the-badge&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express">
+  <img src="https://img.shields.io/badge/Prisma_7-0E9AA7?style=for-the-badge&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
+  <img src="https://img.shields.io/badge/JWT-0E9AA7?style=for-the-badge&logo=jsonwebtokens&logoColor=white&labelColor=0A2F3C" alt="JWT">
+  <img src="https://img.shields.io/badge/bcrypt-0E9AA7?style=for-the-badge&labelColor=0A2F3C" alt="bcrypt">
+  <img src="https://img.shields.io/badge/Role--Based_Access-0E9AA7?style=for-the-badge&labelColor=0A2F3C" alt="Role-based access control">
+</p>
 
-| Technology | Purpose | Powers |
-|---|---|---|
-| **Node.js + Express (TypeScript)** | REST API server (port 4000) | Every request from web and SMS |
-| **Prisma 7 (pg adapter)** | ORM and database access | Catches, offers, orders, buyer needs |
-| **bcrypt + JWT** | Custom authentication and password hashing | Secure sign-in |
-| **Role-based access control** | Fisherfolk, Buyer, Admin, and Super Admin roles, with a backend-enforced verification gate | 05 Sell / Redistribute, 06 Analyze |
-
-</div>
-
-<h4 align="center">The Depths · Database</h4>
-
-<p align="center"><sub>Where every record is kept</sub></p>
-
-<div align="center">
-
-| Technology | Purpose | Powers |
-|---|---|---|
-| **PostgreSQL (Supabase)** | Hosted relational database | Catch history, loss records, analytics |
-
-</div>
+<p align="center"><sub>
+  A Node.js and Express (TypeScript) REST API runs on port 4000, and Prisma 7 with the pg adapter handles database access.<br>
+  Custom authentication uses bcrypt and JWT. Role-based access covers Fisherfolk, Buyer, Admin, and Super Admin, with a backend-enforced verification gate.
+</sub></p>
 
 <h4 align="center">The Lookout · AI and Intelligence</h4>
 
 <p align="center"><sub>Where risk is calculated first, then explained in plain language</sub></p>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/Spoilage--Budget_Engine-3DB86B?style=for-the-badge&logoColor=0A2F3C&labelColor=0A2F3C" alt="Rule-based spoilage-budget engine">
+  <img src="https://img.shields.io/badge/Gemini_API-3DB86B?style=for-the-badge&logo=googlegemini&logoColor=0A2F3C&labelColor=0A2F3C" alt="Gemini API">
+  <img src="https://img.shields.io/badge/scikit--learn-planned-2B2F36?style=for-the-badge&logo=scikitlearn&logoColor=3DB86B&labelColor=0A2F3C" alt="scikit-learn, planned">
+</p>
 
-| Technology | Purpose | Powers |
-|---|---|---|
-| **Rule-based spoilage-budget engine** | Shelf-life estimate and spoilage risk | 01 Monitor, 02 Assess |
-| **Gemini API (Google AI Studio)** | "Why this?" explanations, Catch Action Center advisor, Value-Added Processing Guide, AI Weather Explanation | 03 Warn, 04 Recommend, 05 Add Value |
-| **scikit-learn (Python)**, *planned* | ML spoilage prediction trained on synthetic data from literature parameters | Future upgrade to 02 Assess |
-
-</div>
+<p align="center"><sub>
+  The rule-based spoilage-budget engine produces the shelf-life estimate and spoilage risk.<br>
+  The Gemini API (Google AI Studio) powers "Why this?" explanations, the Catch Action Center advisor, the Value-Added Processing Guide, and the AI Weather Explanation.<br>
+  scikit-learn (Python) is planned for ML spoilage prediction, trained on synthetic data from literature parameters.
+</sub></p>
 
 > [!IMPORTANT]
 > The AI only explains verified data. It does not decide food safety, invent processing procedures, or replace official advisories.
 
-<h4 align="center">The Signal · SMS and Messaging</h4>
+<h4 align="center">The Depths · Database</h4>
 
-<p align="center"><sub>Where fisherfolk without internet are still reached</sub></p>
+<p align="center"><sub>Where every catch, offer, order, and loss is kept</sub></p>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/PostgreSQL-0A5A66?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Supabase-0A5A66?style=for-the-badge&logo=supabase&logoColor=white&labelColor=0A2F3C" alt="Supabase">
+</p>
 
-| Technology | Purpose | Powers |
-|---|---|---|
-| **TextBee** | SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting | 03 Warn, low-connectivity reporting |
+<p align="center"><sub>Hosted relational database on Supabase</sub></p>
 
-</div>
-
-> [!NOTE]
-> TextBee sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (`SMS_DRY_RUN=true`).
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <h4 align="center">The Toolbox · Development Tools</h4>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/VS_Code-087987?style=for-the-badge&logo=visualstudiocode&logoColor=white&labelColor=0A2F3C" alt="VS Code">
+  <img src="https://img.shields.io/badge/Git-F47B61?style=for-the-badge&logo=git&logoColor=0A2F3C&labelColor=0A2F3C" alt="Git">
+  <img src="https://img.shields.io/badge/GitHub-F47B61?style=for-the-badge&logo=github&logoColor=0A2F3C&labelColor=0A2F3C" alt="GitHub">
+  <img src="https://img.shields.io/badge/npm-3DB86B?style=for-the-badge&logo=npm&logoColor=0A2F3C&labelColor=0A2F3C" alt="npm">
+  <img src="https://img.shields.io/badge/PowerShell-087987?style=for-the-badge&logo=powershell&logoColor=white&labelColor=0A2F3C" alt="PowerShell">
+</p>
 
-| Tool | Purpose |
-|---|---|
-| **VS Code** | Code editor |
-| **Git + GitHub** | Version control and collaboration |
-| **npm** | Package management |
-| **PowerShell** | Running commands and scripts |
-| **Prisma scripts** | Seeding and inspecting accounts (`create-admin.ts`, `list-users.ts`) |
-
-</div>
+<p align="center"><sub>
+  VS Code for editing, Git and GitHub for version control and collaboration, npm for packages, and PowerShell for commands and scripts.<br>
+  Prisma scripts seed and inspect accounts (<code>create-admin.ts</code>, <code>list-users.ts</code>).
+</sub></p>
 
 <h4 align="center">Project Structure</h4>
 

@@ -76,6 +76,12 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           </button>
         </div>
 
+        {/* Language at the very top, right under who you are */}
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-semibold">{t('menu.language')}</p>
+          <LangToggle />
+        </div>
+
         {/* Pages first: this is what people open "Iba pa" for */}
         <div>
           <p className="mb-2 text-sm font-semibold text-ink-soft">{t('menu.more')}</p>
@@ -94,11 +100,6 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
         <div className="space-y-3">
           <SwitchRow icon={<Accessibility size={24} strokeWidth={1.8} aria-hidden />} label={t('menu.simple')} hint={t('menu.simple.hint')} checked={simple} onChange={setSimple} />
           <SwitchRow icon={<Moon size={24} strokeWidth={1.8} aria-hidden />} label={t('menu.night')} hint={t('menu.night.hint')} checked={theme === 'night'} onChange={(v) => setTheme(v ? 'night' : 'day')} />
-        </div>
-
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold">{t('menu.language')}</p>
-          <LangToggle />
         </div>
 
         <div className="space-y-2">

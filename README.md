@@ -851,62 +851,157 @@ LAMBAT is deployed on Render with a separate production database.
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">📖 User Guide</h3>
+<h3 align="center">User Guide</h3>
+
+<p align="center"><sub>Three steps to a registered catch, and where to look when the weather turns</sub></p>
 <!-- TODO: Adjust the steps to match your actual pages and buttons -->
 
-<h4 align="center">For Users</h4>
+<h4 align="center">For Fisherfolk</h4>
 
 <h5 align="center">Register a Catch</h5>
 
-1. **Enter Catch Details** – Fill in the species, catch time, quantity, storage method, ice condition, and temperature.
-2. **Review the Assessment** – Check the estimated remaining marketable period and the spoilage risk level.
-3. **Follow the Recommendation** – Use the Catch Action Center to Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.
+<table align="center">
+  <tr>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/STEP_01-087987?style=flat-square&labelColor=0A2F3C" alt="Step 01"><br><br>
+      <b>Enter Catch Details</b><br><br>
+      <sub>Fill in the species, catch time, quantity, storage method, ice condition, and temperature.</sub>
+      <br><br>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/STEP_02-087987?style=flat-square&labelColor=0A2F3C" alt="Step 02"><br><br>
+      <b>Review the Assessment</b><br><br>
+      <sub>Check the estimated remaining marketable period and the spoilage risk level.</sub>
+      <br><br>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/STEP_03-F47B61?style=flat-square&labelColor=0A2F3C" alt="Step 03"><br><br>
+      <b>Follow the Recommendation</b><br><br>
+      <sub>Use the Catch Action Center to Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.</sub>
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 <h5 align="center">Stay Informed</h5>
 
-1. **Check Alerts** – View weather and sea-condition alerts before going out to sea.
-2. **Enable Notifications** – Receive catch-risk alerts and updates, including via SMS where available.
+<table align="center">
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/CHECK-ALERTS-087987?style=flat-square&labelColor=0A2F3C" alt="Check alerts"><br><br>
+      <b>Check Alerts</b><br><br>
+      <sub>View weather and sea-condition alerts before going out to sea.</sub>
+      <br><br>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/ENABLE-NOTIFICATIONS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Enable notifications"><br><br>
+      <b>Enable Notifications</b><br><br>
+      <sub>Receive catch-risk alerts and updates, including via SMS where available.</sub>
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 <h4 align="center">For Admin</h4>
 
-Access the Admin Dashboard to review registered catches, risk levels, sales, redistribution, and recorded losses. Use the analytics to understand post-catch loss patterns and support better planning.
+<p align="center">
+  <img src="https://img.shields.io/badge/ADMIN-DASHBOARD-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Admin dashboard">
+</p>
+
+<p align="center"><sub>
+  Review registered catches, risk levels, sales, redistribution, and recorded losses.<br>
+  Use the analytics to understand post-catch loss patterns and support better planning.
+</sub></p>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">🔭 Recommendations</h3>
+<h3 align="center">Recommendations</h3>
+
+<p align="center"><sub>The next waters to chart</sub></p>
 <!-- TODO: Edit to match your plans -->
 
-- **SMS Gateway Integration:** Fully integrate SMS notifications so fisherfolk with limited internet access can still receive catch-risk alerts and weather warnings.
-- **Expanded AI Coverage:** Add more species and storage conditions to improve the accuracy of shelf-life and spoilage estimates.
-- **Real-Time Buyer Listings:** Connect with live data from fish ports, cooperatives, and buyers for faster matching.
-- **Secure Authentication:** Add a formal login system with role-based access for fisherfolk, buyers, and administrators.
+<table align="center">
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/PLANNED-ML_PREDICTION-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: ML prediction"><br><br>
+      <b>ML Spoilage Prediction</b><br><br>
+      <sub>Train a scikit-learn model on literature-based synthetic data to complement the rule-based spoilage-budget engine.</sub>
+      <br><br>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/PLANNED-AI_COVERAGE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: AI coverage"><br><br>
+      <b>Expanded AI Coverage</b><br><br>
+      <sub>Add more species and storage conditions to improve the accuracy of shelf-life and spoilage estimates.</sub>
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/PLANNED-LIVE_LISTINGS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: live listings"><br><br>
+      <b>Real-Time Buyer Listings</b><br><br>
+      <sub>Connect with live data from fish ports, cooperatives, and buyers for faster matching.</sub>
+      <br><br>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <br>
+      <img src="https://img.shields.io/badge/PLANNED-LIVE_SMS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: live SMS"><br><br>
+      <b>Production SMS Rollout</b><br><br>
+      <sub>Move from dry-run to live SMS so fisherfolk with limited internet access reliably receive catch-risk alerts and weather warnings.</sub>
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="developers"></a>
-<h3 align="center">👥 Developers</h3>
+<h3 align="center">Developers</h3>
 
-<div align="center">
+<p align="center"><sub>The crew behind LAMBAT</sub></p>
 
-| Name | Role |
-|------|------|
-| John Joseph S. Dimatulac | _Role here_ |
-| Niela Alena V. De Gracia | _Role here_ |
-| Chloe Yzabelle M. Gonzaga | _Role here_ |
-
-</div>
+<table align="center">
+  <tr>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <b>John Joseph S. Dimatulac</b><br><br>
+      <img src="https://img.shields.io/badge/Project_Manager-087987?style=flat-square&labelColor=0A2F3C" alt="Project Manager"><br><br>
+      <a href="https://github.com/JayDimatulac"><sub>@JayDimatulac</sub></a>
+      <br><br>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <b>Niela Alena V. De Gracia</b><br><br>
+      <img src="https://img.shields.io/badge/ROLE-TO_BE_ADDED-2B2F36?style=flat-square&labelColor=0A2F3C" alt="Role to be added">
+      <br><br>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <br>
+      <b>Chloe Yzabelle M. Gonzaga</b><br><br>
+      <img src="https://img.shields.io/badge/ROLE-TO_BE_ADDED-2B2F36?style=flat-square&labelColor=0A2F3C" alt="Role to be added">
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 <h4 align="center">Course</h4>
 
 <p align="center">
-  IT 314: Web System and Technologies<br>
-  Third Year | BS Computer Science | CS 3104
+  <img src="https://img.shields.io/badge/IT_314-Web_System_and_Technologies-087987?style=flat-square&labelColor=0A2F3C" alt="IT 314: Web System and Technologies">
+  <img src="https://img.shields.io/badge/BS_Computer_Science-Third_Year_%C2%B7_CS_3104-F47B61?style=flat-square&labelColor=0A2F3C" alt="BS Computer Science, Third Year, CS 3104">
 </p>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">📄 License</h3>
+<h3 align="center">License</h3>
 
-<p align="center">This project is licensed under the <a href="LICENSE">MIT License</a>.</p>
+<p align="center"><sub>This project is licensed under the <a href="LICENSE">MIT License</a>.</sub></p>
 
-<p align="center"><sub>Built for Filipino fisherfolk and coastal communities 🇵🇭</sub></p>
+<p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>

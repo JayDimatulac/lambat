@@ -966,8 +966,9 @@ LAMBAT is deployed on Render with a separate production database.
       <b>John Joseph S. Dimatulac</b><br>
       <a href="https://github.com/JayDimatulac"><sub>@JayDimatulac</sub></a><br><br>
       <img src="https://img.shields.io/badge/Project_Manager-087987?style=flat-square" alt="Project Manager"><br>
-      <img src="https://img.shields.io/badge/Backend_Lead-3DB86B?style=flat-square" alt="Backend Lead"><br><br>
-      <sub>Plans the work, builds the API and database, and ties every layer together.</sub>
+      <img src="https://img.shields.io/badge/Backend_Lead-3DB86B?style=flat-square" alt="Backend Lead"><br>
+      <img src="https://img.shields.io/badge/AI_Integration-F47B61?style=flat-square" alt="AI Integration"><br><br>
+      <sub>Plans the work, builds the API and database, and wires in the AI features.</sub>
       <br><br>
     </td>
     <td width="33%" valign="top" align="center">
@@ -976,11 +977,12 @@ LAMBAT is deployed on Render with a separate production database.
       <b>Niela Alena V. De Gracia</b><br>
       <a href="https://github.com/nielaalena"><sub>@nielaalena</sub></a><br><br>
       <img src="https://img.shields.io/badge/Frontend_%C2%B7_Admin_Screens-F47B61?style=flat-square" alt="Frontend, Admin Screens"><br>
-      <img src="https://img.shields.io/badge/UI_Polish-087987?style=flat-square" alt="UI Polish"><br><br>
+      <img src="https://img.shields.io/badge/UI_Polish-087987?style=flat-square" alt="UI Polish"><br>
+      <img src="https://img.shields.io/badge/Testing-3DB86B?style=flat-square" alt="Testing"><br><br>
       <sub>Builds and refines the screens made especially for admins, from the applications queue to account reviews.</sub>
       <br><br>
     </td>
-        <td width="33%" valign="top" align="center">
+    <td width="33%" valign="top" align="center">
       <br>
       <a href="https://github.com/chlyzbll"><img src="https://github.com/chlyzbll.png?size=120" width="100" height="100" alt="Chloe Yzabelle M. Gonzaga"></a><br><br>
       <b>Chloe Yzabelle M. Gonzaga</b><br>

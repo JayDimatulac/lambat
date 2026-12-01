@@ -975,17 +975,17 @@ LAMBAT is deployed on Render with a separate production database.
       <a href="https://github.com/nielaalena"><img src="https://github.com/nielaalena.png?size=120" width="100" height="100" alt="Niela Alena V. De Gracia"></a><br><br>
       <b>Niela Alena V. De Gracia</b><br>
       <a href="https://github.com/nielaalena"><sub>@nielaalena</sub></a><br><br>
-      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Fisherfolk_Screens-F47B61?style=flat-square" alt="Frontend, Fisherfolk Screens"><br>
+      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Admin_Screens-F47B61?style=flat-square" alt="Frontend, Admin Screens"><br>
       <img src="https://img.shields.io/badge/UI_Polish-087987?style=flat-square" alt="UI Polish"><br><br>
       <sub>Builds and refines the screens made especially for admins, from the applications queue to account reviews.</sub>
       <br><br>
     </td>
-    <td width="33%" valign="top" align="center">
+        <td width="33%" valign="top" align="center">
       <br>
       <a href="https://github.com/chlyzbll"><img src="https://github.com/chlyzbll.png?size=120" width="100" height="100" alt="Chloe Yzabelle M. Gonzaga"></a><br><br>
       <b>Chloe Yzabelle M. Gonzaga</b><br>
       <a href="https://github.com/chlyzbll"><sub>@chlyzbll</sub></a><br><br>
-      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Buyer_%26_Admin_Screens-F47B61?style=flat-square" alt="Frontend, Buyer and Admin Screens"><br>
+      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Buyer_Screens-F47B61?style=flat-square" alt="Frontend, Buyer Screens"><br>
       <img src="https://img.shields.io/badge/QA_Tester-3DB86B?style=flat-square" alt="QA Tester"><br>
       <img src="https://img.shields.io/badge/Documentation_Editor-087987?style=flat-square" alt="Documentation Editor"><br><br>
       <sub>Builds the buyer screens, tests every flow, and keeps the documentation clear.</sub>

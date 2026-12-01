@@ -965,29 +965,30 @@ LAMBAT is deployed on Render with a separate production database.
       <a href="https://github.com/JayDimatulac"><img src="https://github.com/JayDimatulac.png?size=120" width="100" height="100" alt="John Joseph S. Dimatulac"></a><br><br>
       <b>John Joseph S. Dimatulac</b><br>
       <a href="https://github.com/JayDimatulac"><sub>@JayDimatulac</sub></a><br><br>
-      <img src="https://img.shields.io/badge/Project_Manager-087987?style=flat-square&labelColor=0A2F3C" alt="Project Manager"><br>
-      <img src="https://img.shields.io/badge/Backend_Lead-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Backend Lead"><br><br>
+      <img src="https://img.shields.io/badge/Project_Manager-087987?style=flat-square" alt="Project Manager"><br>
+      <img src="https://img.shields.io/badge/Backend_Lead-3DB86B?style=flat-square" alt="Backend Lead"><br><br>
       <sub>Plans the work, builds the API and database, and ties every layer together.</sub>
       <br><br>
     </td>
     <td width="33%" valign="top" align="center">
       <br>
-      <a href="https://https://github.com/nielaalena"><img src="https://https://github.com/nielaalena.png?size=120" width="100" height="100" alt="Niela Alena V. De Gracia"></a><br><br>
+      <a href="https://github.com/nielaalena"><img src="https://github.com/nielaalena.png?size=120" width="100" height="100" alt="Niela Alena V. De Gracia"></a><br><br>
       <b>Niela Alena V. De Gracia</b><br>
-      <a href="https://https://github.com/nielaalena"><sub>@https://github.com/chlyzbll</sub></a><br><br>
-      <img src="https://img.shields.io/badge/Frontend_Developer-F47B61?style=flat-square&labelColor=0A2F3C" alt="Frontend Developer"><br>
-      <img src="https://img.shields.io/badge/UI_Polish-087987?style=flat-square&labelColor=0A2F3C" alt="UI Polish"><br><br>
-      <sub>Builds and refines the screens fisherfolk and buyers use every day.</sub>
+      <a href="https://github.com/nielaalena"><sub>@nielaalena</sub></a><br><br>
+      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Fisherfolk_Screens-F47B61?style=flat-square" alt="Frontend, Fisherfolk Screens"><br>
+      <img src="https://img.shields.io/badge/UI_Polish-087987?style=flat-square" alt="UI Polish"><br><br>
+      <sub>Builds and refines the screens fisherfolk use every day, from Home to catch tracking.</sub>
       <br><br>
     </td>
     <td width="33%" valign="top" align="center">
       <br>
-      <a href="https://https://github.com/chlyzbll"><img src="https://https://github.com/chlyzbll.png?size=120" width="100" height="100" alt="Chloe Yzabelle M. Gonzaga"></a><br><br>
+      <a href="https://github.com/chlyzbll"><img src="https://github.com/chlyzbll.png?size=120" width="100" height="100" alt="Chloe Yzabelle M. Gonzaga"></a><br><br>
       <b>Chloe Yzabelle M. Gonzaga</b><br>
-      <a href="https://https://github.com/chlyzbll"><sub>@chlyzbll</sub></a><br><br>
-      <img src="https://img.shields.io/badge/QA_Tester-3DB86B?style=flat-square&labelColor=0A2F3C" alt="QA Tester"><br>
-      <img src="https://img.shields.io/badge/Documentation_Editor-087987?style=flat-square&labelColor=0A2F3C" alt="Documentation Editor"><br><br>
-      <sub>Tests every flow and keeps the documentation clear and accurate.</sub>
+      <a href="https://github.com/chlyzbll"><sub>@chlyzbll</sub></a><br><br>
+      <img src="https://img.shields.io/badge/Frontend_%C2%B7_Buyer_%26_Admin_Screens-F47B61?style=flat-square" alt="Frontend, Buyer and Admin Screens"><br>
+      <img src="https://img.shields.io/badge/QA_Tester-3DB86B?style=flat-square" alt="QA Tester"><br>
+      <img src="https://img.shields.io/badge/Documentation_Editor-087987?style=flat-square" alt="Documentation Editor"><br><br>
+      <sub>Builds the buyer and admin screens, tests every flow, and keeps the documentation clear.</sub>
       <br><br>
     </td>
   </tr>

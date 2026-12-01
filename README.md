@@ -267,7 +267,10 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
   <img src="frontend/src/assets/flowchart.png" width="600" alt="LAMBAT flowchart">
 </p>
 
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
 <h3 align="center">🧩 UML Diagrams</h3>
+
 
 <!--
   TODO: Add the image below.

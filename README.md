@@ -86,7 +86,63 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 <a name="features"></a>
 <h3 align="center">🐟 Features and Functionalities</h3>
 
-<h4 align="center">User Features</h4>
+<p align="center"><sub>Every feature maps to a step in the LAMBAT flow</sub></p>
+
+<table align="center">
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>⏱️ Smart Shelf-Life Estimator</b><br>
+      <sub>MONITOR</sub><br><br>
+      Estimates how long a catch stays marketable based on species, catch time, ice, temperature, and storage.
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>🧪 AI Spoilage Risk Prediction</b><br>
+      <sub>ASSESS</sub><br><br>
+      Gives a risk level, the factors behind it, and what to do next.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>🌀 Weather & Sea-Condition Alerts</b><br>
+      <sub>WARN</sub><br><br>
+      Typhoon, strong wind, heavy rain, and rough sea warnings for safer planning.
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>📱 SMS & Low-Connectivity Support</b><br>
+      <sub>WARN</sub><br><br>
+      Sends catch-risk and weather alerts by SMS where feasible, even without internet.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>🧭 Catch Action Center</b><br>
+      <sub>RECOMMEND</sub><br><br>
+      One clear next step per catch: Find Buyer, Quick Sale, Redistribute, Update Storage, or Add Value.
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>🤝 Buyer Matching & Redistribution</b><br>
+      <sub>SELL / REDISTRIBUTE</sub><br><br>
+      Connects surplus catch with buyers, fish ports (bagsakan), cooperatives, and organizations.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>🐠 Value-Added Recommendations</b><br>
+      <sub>ADD VALUE</sub><br><br>
+      Suggests dried fish, bagoong, smoked fish, and other pathways when fresh-market value drops.
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>📊 Catch & Loss Analytics</b><br>
+      <sub>ANALYZE · ADMIN</sub><br><br>
+      Dashboards for catches, sales, redistribution, losses, risk levels, and storage patterns.
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Read the full feature descriptions</b></summary>
+
+<br>
 
 - **Smart Catch Shelf-Life Estimator** – Estimates the remaining marketable period of caught fish/seafood based on species, catch time, storage method, ice condition, temperature, heat exposure, and other recorded storage conditions.
 - **AI Spoilage Risk Prediction** – Assesses the relative spoilage risk of a catch and provides a risk level, contributing factors, and recommended actions.
@@ -95,10 +151,9 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 - **Catch Action Center** – Provides clear next-step recommendations based on the catch's current status: Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.
 - **Weather & Sea-Condition Alerts** – Provides typhoon warnings, strong winds, heavy rainfall, and rough sea conditions to support awareness and planning.
 - **SMS & Low-Connectivity Support** – Sends important notifications such as catch-risk alerts, weather warnings, buyer responses, and redistribution updates through SMS where feasible.
+- **Catch & Loss Analytics Dashboard (Admin)** – Provides summaries of registered catches, quantities sold, redistributed catch, recorded losses, risk levels, affected species, storage patterns, and other post-catch trends.
 
-<h4 align="center">Admin Features</h4>
-
-- **Catch & Loss Analytics Dashboard** – Provides summaries of registered catches, quantities sold, redistributed catch, recorded losses, risk levels, affected species, storage patterns, and other post-catch trends.
+</details>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

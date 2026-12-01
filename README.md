@@ -83,16 +83,6 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">💪 Strength</h3>
-
-LAMBAT does not stop at predicting spoilage; it connects risk assessment to practical next steps such as selling, redistributing, or adding value. The platform combines shelf-life estimation, spoilage risk prediction, buyer matching, weather alerts, and analytics in one place, and is designed with low-connectivity users in mind through SMS support where feasible.
-
-<h3 align="center">⚠️ Limitations</h3>
-
-Shelf-life and spoilage estimates are AI-assisted guidance only and do not replace proper food-safety inspection. Value-added product recommendations do not determine food safety and remain subject to applicable quality and food-safety requirements. SMS and low-connectivity support depend on project scope and service availability, and accuracy depends on the quality of the catch and storage details entered by users.
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
-
 <a name="features"></a>
 <h3 align="center">🐟 Features and Functionalities</h3>
 

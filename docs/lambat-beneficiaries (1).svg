@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+  <title id="title">LAMBAT project beneficiaries</title>
+  <desc id="desc">Small-scale fisherfolk can reduce post-catch losses. Coastal communities benefit from improved income and food availability. Buyers, fish ports (bagsakan), and cooperatives gain access to available catch.</desc>
+  <defs>
+    <linearGradient id="sea-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#164657"/><stop offset="1" stop-color="#276c71"/>
+    </linearGradient>
+    <linearGradient id="land-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#194b51"/><stop offset="1" stop-color="#377b6e"/>
+    </linearGradient>
+    <linearGradient id="port-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#224555"/><stop offset="1" stop-color="#526c6e"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="312" height="260" rx="17"/></clipPath>
+    <g id="house" stroke-linejoin="round">
+      <path d="M3 17v21h31V17L18 5Z" fill="#d8e2c6"/>
+      <path d="m0 18 18-15 19 15" fill="none" stroke="#173a45" stroke-width="4" stroke-linecap="round"/>
+      <path d="M9 23h6v6H9zm14 0h6v6h-6z" fill="#568580"/>
+      <path d="M16 28h6v10h-6z" fill="#386067"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <path fill="#102a37" d="M0 0h312v260H0z"/>
+    <path fill="url(#sea-sky)" d="M0 0h312v132H0z"/>
+    <circle cx="224" cy="42" r="28" fill="#a5d8c5" opacity=".12"/>
+    <circle cx="224" cy="42" r="19" fill="#e9bd84"/>
+    <path d="M0 79C37 74 55 78 80 73s41-2 57 0c36 6 50 4 85 0s62 3 90 0v59H0Z" fill="#1b5966"/>
+    <path d="M0 104c44 8 72-2 107-4 40-3 65 11 108 9 38-2 55-10 97-6v29H0Z" fill="#164653"/>
+    <g fill="none" stroke="#81cbbf" stroke-linecap="round" opacity=".55">
+      <path d="M19 94h30m173-10h29m15 9h26M40 116h43m128 4h69"/>
+      <path d="m186 70 30 28 36-29m-60 7 50 1m-44 6 35 1m-29 5 21 1m-25-16 20 21m-7-20 13 15m1-15 5 9"/>
+    </g>
+    <path d="M106 79h64l20 9H89Z" fill="#b9d7c8"/>
+    <path d="M87 88h107l-16 12h-72Z" fill="#dda676"/>
+    <path d="M109 95 78 103h-23m108-8 28 8h21" fill="none" stroke="#aad7c9" stroke-width="2" stroke-linecap="round"/>
+    <path d="M132 80v-9l5-11 11 3 7 9 28-4M144 70l-5 10" fill="none" stroke="#dcf1de" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="142" cy="54" r="5" fill="#eabd8c"/>
+    <path d="m135 53 4-5 10 4" fill="none" stroke="#eabd8c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M0 131h312" stroke="#69a99f" opacity=".6"/>
+  </g>
+
+  <g transform="translate(324)" clip-path="url(#card)">
+    <path fill="#102a37" d="M0 0h312v260H0z"/>
+    <path fill="url(#land-sky)" d="M0 0h312v132H0z"/>
+    <circle cx="69" cy="37" r="16" fill="#ecc38b"/>
+    <path d="M0 85 60 63l36 11 41-31 37 20 31-13 66 25 41-15v72H0Z" fill="#327065"/>
+    <path d="M0 99c50-10 73-19 107-13 35 5 61 13 106-3 40-14 71-10 99-6v55H0Z" fill="#245b57"/>
+    <path d="M0 111c49 2 67-8 117-9 53-1 73 10 133 5 21-2 43-6 62-5v30H0Z" fill="#21616c"/>
+    <path d="M0 124c56-5 94-10 131-4 49 8 75 7 111 0 27-5 52-5 70-2" fill="none" stroke="#87c5a9" opacity=".6"/>
+    <use href="#house" transform="translate(90 68) scale(.82)"/>
+    <use href="#house" transform="translate(126 57) scale(1.14)"/>
+    <use href="#house" transform="translate(179 70) scale(.84)"/>
+    <path d="M233 103V77m0 4c-6-11-14-10-18-7 8 0 12 3 18 7m0 0c4-11 12-13 18-8-7 0-13 4-18 8m0 0c-8-4-13-1-16 5 6-3 11-4 16-5m0 0c7-1 12 2 15 7-6-4-10-6-15-7" fill="none" stroke="#a8d0a9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 131h312" stroke="#69a99f" opacity=".6"/>
+  </g>
+
+  <g transform="translate(648)" clip-path="url(#card)">
+    <path fill="#102a37" d="M0 0h312v260H0z"/>
+    <path fill="url(#port-sky)" d="M0 0h312v132H0z"/>
+    <circle cx="248" cy="40" r="20" fill="#e9bd84" opacity=".9"/>
+    <path d="M0 86 55 76l51 5 44-15 52 9 55 3 55-9v63H0Z" fill="#315b65"/>
+    <path d="M0 101c70 3 86-6 140-3 61 4 97 8 172-1v35H0Z" fill="#26515e"/>
+    <path d="M20 117h36m10-8h26m142 11h49m-37-14h45" fill="none" stroke="#8cc4ba" stroke-linecap="round" opacity=".6"/>
+    <path d="M108 65h94v45h-94z" fill="#163946"/>
+    <path d="M110 70v41m89-41v41" stroke="#aed0c3" stroke-width="3"/>
+    <path d="M111 49h86l16 20H95Z" fill="#d99c78"/>
+    <path d="M126 49h14l-5 20h-17zm29 0h14l4 20h-18zm29 0h13l16 20h-19z" fill="#f0cc9a"/>
+    <path d="M95 69h118v7H95Z" fill="#ae745e"/>
+    <path d="M113 100h83v7h-83Z" fill="#83b5a9"/>
+    <path d="M120 107h69l-5 12h-60Z" fill="#c69673"/>
+    <path d="M130 113h14m9 0h14m8 0h3" stroke="#274754" stroke-linecap="round" stroke-width="2"/>
+    <path d="M133 91q7-7 16 0-9 7-16 0l-5 3v-6zm26 0q7-7 16 0-9 7-16 0l-5 3v-6z" fill="#b4decf"/>
+    <path d="M0 131h312" stroke="#69a99f" opacity=".6"/>
+  </g>
+
+  <g fill="none" stroke="#4a7178">
+    <rect x=".5" y=".5" width="311" height="259" rx="16.5"/>
+    <rect x="324.5" y=".5" width="311" height="259" rx="16.5"/>
+    <rect x="648.5" y=".5" width="311" height="259" rx="16.5"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#f2faf8" font-size="22" font-weight="700">
+      <text x="21" y="165">Small-scale fisherfolk</text>
+      <text x="345" y="165">Coastal communities</text>
+      <text x="669" y="165" font-size="18.5">Buyers, fish ports (bagsakan),</text>
+      <text x="669" y="188" font-size="18.5">and cooperatives</text>
+    </g>
+    <g fill="#c9dedf" font-size="19">
+      <text x="21" y="219">Reduce post-catch losses.</text>
+      <text x="345" y="219">Benefit from improved income</text>
+      <text x="345" y="242">and food availability.</text>
+      <text x="669" y="219">Gain access to available catch.</text>
+    </g>
+  </g>
+</svg>

@@ -271,7 +271,7 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 
 <h3 align="center">🧩 Database Design</h3>
 
-[LAMBAT Entity Relationship Diagram](docs/uml/lambat-erd.svg)
+![LAMBAT Entity Relationship Diagram](./docs/uml/lambat-erd.svg)
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

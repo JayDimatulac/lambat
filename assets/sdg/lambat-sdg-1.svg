@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="122" height="88" viewBox="0 0 122 88" role="img" aria-labelledby="title">
+  <title id="title">SDG 1 - No Poverty</title>
+  <rect x=".5" y=".5" width="121" height="87" rx="10" fill="#EBF5F4" stroke="#BED8D7"/>
+  <path d="M56 9h10" stroke="#F47B61" stroke-width="2" stroke-linecap="round"/>
+  <g text-anchor="middle" fill="#0A2F3C" font-family="system-ui,sans-serif">
+    <text x="61" y="22" font-size="10" font-weight="700">SDG 1</text>
+    <text x="61" y="72" font-size="11" font-weight="600">No Poverty</text>
+  </g>
+  <g fill="none" stroke="#087987" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="52" cy="31" r="3"/><circle cx="70" cy="31" r="3"/><circle cx="61" cy="39" r="2.5"/><path d="M45 51v-7a7 7 0 0 1 14 0m4 0a7 7 0 0 1 14 0v7m-22 0v-2a6 6 0 0 1 12 0v2"/>
+  </g>
+</svg>

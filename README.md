@@ -1,10 +1,7 @@
-# LAMBAT
-<p align="center">
-  <b>An AI-Assisted Post-Catch Loss Prevention and Value Recovery Platform for Filipino Fisherfolk and Coastal Communities</b>
-</p>
+<h1 align="center">LAMBAT</h1>
 
 <p align="center">
-  <img src="docs/banner.svg" alt="LAMBAT: AI-assisted post-catch loss prevention for Filipino fisherfolk" width="100%">
+  <b>An AI-Assisted Post-Catch Loss Prevention and Value Recovery Platform for Filipino Fisherfolk and Coastal Communities</b>
 </p>
 
 <p align="center">

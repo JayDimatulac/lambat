@@ -1028,5 +1028,3 @@ LAMBAT is deployed on Render with a separate production database.
 <p align="center"><sub>Copyright &copy; 2026 John Joseph S. Dimatulac, Niela Alena V. De Gracia, and Chloe Yzabelle M. Gonzaga</sub></p>
 
 <p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>
-
-<p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>

@@ -1007,6 +1007,26 @@ LAMBAT is deployed on Render with a separate production database.
 
 <h3 align="center">License</h3>
 
-<p align="center"><sub>This project is licensed under the <a href="LICENSE">MIT License</a>.</sub></p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="MIT License"></a>
+</p>
+
+<p align="center"><sub>
+  LAMBAT is open source under the <a href="LICENSE">MIT License</a>.<br>
+  You may use, copy, modify, and distribute it, as long as the copyright notice and license text stay with it.
+</sub></p>
+
+<p align="center"><sub>
+  The software is provided as is, without warranty. Shelf-life and spoilage estimates are guidance only<br>
+  and do not replace proper food-safety inspection.
+</sub></p>
+
+<p align="center"><sub>
+  Third-party services and libraries, such as Supabase, Gemini, and TextBee, keep their own licenses and terms.
+</sub></p>
+
+<p align="center"><sub>Copyright &copy; 2026 John Joseph S. Dimatulac, Niela Alena V. De Gracia, and Chloe Yzabelle M. Gonzaga</sub></p>
+
+<p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>
 
 <p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>

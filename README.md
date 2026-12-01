@@ -276,29 +276,164 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="technologies-used"></a>
-<h3 align="center">🛠️ Technologies Used</h3>
+<h3 align="center">Technology Stack</h3>
 
-<h4 align="center">Frontend</h4>
+<p align="center"><sub>What carries a catch report from the boat to the market</sub></p>
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- React Router
-- Lucide React
+<h4 align="center">How the Layers Connect</h4>
 
-<h4 align="center">Backend</h4>
-<!-- TODO: Fill in your backend stack (check the Backend folder) -->
+```mermaid
+flowchart LR
+    F(["Fisherfolk"])
 
-- _To be added_
+    subgraph BOAT["The Boat · Frontend"]
+        UI["React + TypeScript<br/>Tailwind CSS 4 · EN / FIL"]
+        Q[("IndexedDB<br/>offline queue")]
+    end
 
-<h4 align="center">Development Tools</h4>
+    subgraph SIGNAL["The Signal · SMS"]
+        TB["TextBee<br/>Android gateway"]
+    end
 
-- Visual Studio Code
-- GitHub
-- oxlint
-- Figma
+    subgraph SHORE["The Shore · Backend"]
+        API["Express API<br/>JWT · role-based access"]
+        ORM["Prisma 7"]
+    end
 
+    subgraph LOOKOUT["The Lookout · AI"]
+        RULES["Spoilage-budget<br/>engine"]
+        GEM["Gemini API<br/>explanations"]
+    end
+
+    subgraph DEPTHS["The Depths · Database"]
+        DB[("PostgreSQL<br/>Supabase")]
+    end
+
+    F --> UI
+    F -. "SMS report" .-> TB
+    UI --> Q
+    Q -- "retry when online" --> API
+    UI --> API
+    TB <--> API
+    API --> RULES
+    RULES -- "verified result" --> GEM
+    GEM -- "explanation" --> API
+    API --> ORM --> DB
+
+    classDef teal fill:#087987,stroke:#0A2F3C,color:#ffffff
+    classDef coral fill:#F47B61,stroke:#0A2F3C,color:#0A2F3C
+    classDef green fill:#3DB86B,stroke:#0A2F3C,color:#0A2F3C
+    class UI,Q,API,ORM,DB teal
+    class TB coral
+    class RULES,GEM green
+
+    style BOAT fill:transparent,stroke:#087987,stroke-dasharray:4 4
+    style SIGNAL fill:transparent,stroke:#F47B61,stroke-dasharray:4 4
+    style SHORE fill:transparent,stroke:#087987,stroke-dasharray:4 4
+    style LOOKOUT fill:transparent,stroke:#3DB86B,stroke-dasharray:4 4
+    style DEPTHS fill:transparent,stroke:#087987,stroke-dasharray:4 4
+```
+
+<p align="center"><sub>Web reports and SMS reports reach the same API. The AI only sees data the rules engine has already verified.</sub></p>
+
+<h4 align="center">The Boat · Frontend</h4>
+
+<p align="center"><sub>Where fisherfolk register catches, read assessments, and act on them</sub></p>
+
+<div align="center">
+
+| Technology | Purpose | Powers |
+|---|---|---|
+| **React + TypeScript** | UI components and type-safe development | All screens |
+| **Vite** | Build tool and dev server | Fast local development |
+| **Tailwind CSS 4** | Styling, with light and night (nautical) themes | Readable at dawn and at sea |
+| **React Router** | Client-side routing and the shared AppShell layout | Navigation between sections |
+| **IndexedDB** | Offline queue with retry for catch reports | 01 Monitor, even with weak signal |
+| **Custom i18n (`useT`)** | English and Filipino language support | Every label and message |
+
+</div>
+
+<h4 align="center">The Shore · Backend</h4>
+
+<p align="center"><sub>Where every request is checked, processed, and stored</sub></p>
+
+<div align="center">
+
+| Technology | Purpose | Powers |
+|---|---|---|
+| **Node.js + Express (TypeScript)** | REST API server (port 4000) | Every request from web and SMS |
+| **Prisma 7 (pg adapter)** | ORM and database access | Catches, offers, orders, buyer needs |
+| **bcrypt + JWT** | Custom authentication and password hashing | Secure sign-in |
+| **Role-based access control** | Fisherfolk, Buyer, Admin, and Super Admin roles, with a backend-enforced verification gate | 05 Sell / Redistribute, 06 Analyze |
+
+</div>
+
+<h4 align="center">The Depths · Database</h4>
+
+<p align="center"><sub>Where every record is kept</sub></p>
+
+<div align="center">
+
+| Technology | Purpose | Powers |
+|---|---|---|
+| **PostgreSQL (Supabase)** | Hosted relational database | Catch history, loss records, analytics |
+
+</div>
+
+<h4 align="center">The Lookout · AI and Intelligence</h4>
+
+<p align="center"><sub>Where risk is calculated first, then explained in plain language</sub></p>
+
+<div align="center">
+
+| Technology | Purpose | Powers |
+|---|---|---|
+| **Rule-based spoilage-budget engine** | Shelf-life estimate and spoilage risk | 01 Monitor, 02 Assess |
+| **Gemini API (Google AI Studio)** | "Why this?" explanations, Catch Action Center advisor, Value-Added Processing Guide, AI Weather Explanation | 03 Warn, 04 Recommend, 05 Add Value |
+| **scikit-learn (Python)**, *planned* | ML spoilage prediction trained on synthetic data from literature parameters | Future upgrade to 02 Assess |
+
+</div>
+
+> [!IMPORTANT]
+> The AI only explains verified data. It does not decide food safety, invent processing procedures, or replace official advisories.
+
+<h4 align="center">The Signal · SMS and Messaging</h4>
+
+<p align="center"><sub>Where fisherfolk without internet are still reached</sub></p>
+
+<div align="center">
+
+| Technology | Purpose | Powers |
+|---|---|---|
+| **TextBee** | SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting | 03 Warn, low-connectivity reporting |
+
+</div>
+
+> [!NOTE]
+> TextBee sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (`SMS_DRY_RUN=true`).
+
+<h4 align="center">The Toolbox · Development Tools</h4>
+
+<div align="center">
+
+| Tool | Purpose |
+|---|---|
+| **VS Code** | Code editor |
+| **Git + GitHub** | Version control and collaboration |
+| **npm** | Package management |
+| **PowerShell** | Running commands and scripts |
+| **Prisma scripts** | Seeding and inspecting accounts (`create-admin.ts`, `list-users.ts`) |
+
+</div>
+
+<h4 align="center">Project Structure</h4>
+
+```text
+lambat/
+├── Frontend/   # React + TypeScript + Vite app
+├── Backend/    # Express + Prisma API
+└── docs/       # Banner, dividers, and diagrams
+```
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="getting-started"></a>

@@ -396,23 +396,25 @@ export default function Buyers() {
 
       {/* 2. How to look: who to sell to, and radar or list */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 min-[360px]:gap-2">
           <Segmented<Kind>
+            size="sm"
             label={t('nav.buyers')}
             value={kind}
             onChange={(k) => { setKind(k); setPicked(null) }}
             options={[
-              { value: 'buyer', label: <><PierIcon size={20} />{t('nav.buyers')}</> },
+              { value: 'buyer', label: <><span className="hidden sm:inline-flex"><PierIcon size={20} /></span>{t('nav.buyers')}</> },
               { value: 'share', label: t('strand.share') },
             ]}
           />
           <Segmented<View>
+            size="sm"
             label={t('buyers.radar')}
             value={view}
             onChange={setView}
             options={[
               { value: 'radar', label: t('view.radar') },
-              { value: 'list', label: <><RowsIcon size={20} />{t('view.list')}</> },
+              { value: 'list', label: <><span className="hidden sm:inline-flex"><RowsIcon size={20} /></span>{t('view.list')}</> },
             ]}
           />
         </div>

@@ -3,6 +3,28 @@
   <b>An AI-Assisted Post-Catch Loss Prevention and Value Recovery Platform for Filipino Fisherfolk and Coastal Communities</b>
 </p>
 
+<p align="center">
+  <img src="docs/banner.svg" alt="LAMBAT: AI-assisted post-catch loss prevention for Filipino fisherfolk" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-087987?style=for-the-badge&logo=react&logoColor=white&labelColor=0A2F3C" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-6-087987?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-8-087987?style=for-the-badge&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind-4-087987?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Express-5-087987?style=for-the-badge&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express 5">
+  <img src="https://img.shields.io/badge/Prisma-7-087987?style=for-the-badge&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
+  <img src="https://img.shields.io/badge/PostgreSQL-Supabase-087987?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL on Supabase">
+</p>
+
+<p align="center">
+  <a href="https://github.com/JayDimatulac/lambat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/JayDimatulac/lambat/ci.yml?style=for-the-badge&label=CI&labelColor=0A2F3C&color=3DB86B" alt="CI status"></a>
+  <img src="https://img.shields.io/github/license/JayDimatulac/lambat?style=for-the-badge&labelColor=0A2F3C&color=F47B61" alt="MIT license">
+  <img src="https://img.shields.io/badge/Deployed_on-Render-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="Deployed on Render">
+  <img src="https://img.shields.io/badge/Languages-EN_%7C_FIL-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="English and Filipino">
+  <img src="https://img.shields.io/badge/SDG-1_%C2%B7_2_%C2%B7_12_%C2%B7_14-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="SDGs 1, 2, 12, 14">
+</p>
+
 # Project Overview
 
 **LAMBAT** is a web-based platform that helps fisherfolk monitor their catch, assess its current condition and spoilage risk, and identify possible actions before a valuable catch becomes a loss.

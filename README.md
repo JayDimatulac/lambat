@@ -77,13 +77,9 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">🤝 Project Beneficiaries</h3>
+## 🤝 Project Beneficiaries
 
-1. Small-scale fisherfolk who need to reduce post-catch losses
-2. Coastal communities that benefit from improved income and food availability
-3. Buyers, fish ports (bagsakan), and cooperatives who gain access to available catch
-4. Redistribution organizations that receive surplus catch
-5. Local government units and administrators who monitor post-catch trends
+![Small-scale fisherfolk reduce post-catch losses. Coastal communities benefit from improved income and food availability. Buyers, fish ports (bagsakan), and cooperatives gain access to available catch.](./docs/lambat-beneficiaries(1).svg)
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

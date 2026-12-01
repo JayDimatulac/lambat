@@ -24,6 +24,17 @@
   <img src="https://img.shields.io/badge/SDG-1_%C2%B7_2_%C2%B7_12_%C2%B7_14-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="SDGs 1, 2, 12, 14">
 </p>
 
+<p align="center">
+  <a href="#project-overview">Overview</a> ·
+  <a href="#objectives">Objectives</a> ·
+  <a href="#features-and-functionalities">Features</a> ·
+  <a href="#technologies-used">Tech</a> ·
+  <a href="#getting-started">Get Started</a> ·
+  <a href="#developers">Team</a>
+</p>
+
+<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+
 # Project Overview
 
 **LAMBAT** is a web-based platform that helps fisherfolk monitor their catch, assess its current condition and spoilage risk, and identify possible actions before a valuable catch becomes a loss.

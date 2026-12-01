@@ -927,30 +927,21 @@ LAMBAT is deployed on Render with a separate production database.
 
 <table align="center">
   <tr>
-    <td width="50%" valign="top" align="center">
-      <br>
-      <img src="https://img.shields.io/badge/PLANNED-SMS_GATEWAY-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: SMS gateway"><br><br>
-      <b>SMS Gateway Integration</b><br><br>
-      <sub>Fully integrate SMS notifications so fisherfolk with limited internet access can still receive catch-risk alerts and weather warnings.</sub>
-      <br><br>
-    </td>
-    <td width="50%" valign="top" align="center">
+    <td width="33%" valign="top" align="center">
       <br>
       <img src="https://img.shields.io/badge/PLANNED-AI_COVERAGE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: AI coverage"><br><br>
       <b>Expanded AI Coverage</b><br><br>
       <sub>Add more species and storage conditions to improve the accuracy of shelf-life and spoilage estimates.</sub>
       <br><br>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
+    <td width="33%" valign="top" align="center">
       <br>
       <img src="https://img.shields.io/badge/PLANNED-LIVE_LISTINGS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: live listings"><br><br>
       <b>Real-Time Buyer Listings</b><br><br>
       <sub>Connect with live data from fish ports, cooperatives, and buyers for faster matching.</sub>
       <br><br>
     </td>
-    <td width="50%" valign="top" align="center">
+    <td width="33%" valign="top" align="center">
       <br>
       <img src="https://img.shields.io/badge/PLANNED-ML_PREDICTION-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: ML prediction"><br><br>
       <b>ML Spoilage Prediction</b><br><br>

@@ -69,10 +69,10 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 <h3 align="center">🌍 Global Goals and Alignment</h3>
 
 <p align="center">
-  <img src="docs/lambat-sdg-1.svg" width="250" alt="SDG 1 — No Poverty">
-  <img src="docs/lambat-sdg-2.svg" width="250" alt="SDG 2 — Zero Hunger">
-  <img src="docs/lambat-sdg-12.svg" width="250" alt="SDG 12 — Responsible Consumption and Production">
-  <img src="docs/lambat-sdg-14.svg" width="250" alt="SDG 14 — Life Below Water">
+  <img src="docs/lambat-sdg-1.svg" width="200" alt="SDG 1 — No Poverty">
+  <img src="docs/lambat-sdg-2.svg" width="200" alt="SDG 2 — Zero Hunger">
+  <img src="docs/lambat-sdg-12.svg" width="200" alt="SDG 12 — Responsible Consumption and Production">
+  <img src="docs/lambat-sdg-14.svg" width="200" alt="SDG 14 — Life Below Water">
 </p>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>

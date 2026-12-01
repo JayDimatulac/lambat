@@ -929,9 +929,9 @@ LAMBAT is deployed on Render with a separate production database.
   <tr>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/PLANNED-ML_PREDICTION-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: ML prediction"><br><br>
-      <b>ML Spoilage Prediction</b><br><br>
-      <sub>Train a scikit-learn model on literature-based synthetic data to complement the rule-based spoilage-budget engine.</sub>
+      <img src="https://img.shields.io/badge/PLANNED-SMS_GATEWAY-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: SMS gateway"><br><br>
+      <b>SMS Gateway Integration</b><br><br>
+      <sub>Fully integrate SMS notifications so fisherfolk with limited internet access can still receive catch-risk alerts and weather warnings.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
@@ -952,9 +952,9 @@ LAMBAT is deployed on Render with a separate production database.
     </td>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/PLANNED-LIVE_SMS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: live SMS"><br><br>
-      <b>Production SMS Rollout</b><br><br>
-      <sub>Move from dry-run to live SMS so fisherfolk with limited internet access reliably receive catch-risk alerts and weather warnings.</sub>
+      <img src="https://img.shields.io/badge/PLANNED-ML_PREDICTION-F47B61?style=flat-square&labelColor=0A2F3C" alt="Planned: ML prediction"><br><br>
+      <b>ML Spoilage Prediction</b><br><br>
+      <sub>Add a scikit-learn model trained on synthetic data from literature parameters, alongside the rule-based spoilage-budget engine.</sub>
       <br><br>
     </td>
   </tr>

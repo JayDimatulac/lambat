@@ -195,12 +195,6 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 
 <br>
 
-<!--
-  TODO: Add screenshots.
-  Save them as src/assets/Home.png, Catch.png, ActionCenter.png, Buyers.png, Alerts.png, Analytics.png
-  Then add an image under each row, e.g. <img src="src/assets/Home.png" width="180">
--->
-
 <div align="center">
 
 | Section | What it does |
@@ -755,7 +749,6 @@ LAMBAT is deployed on Render with a separate production database.
 <h3 align="center">User Guide</h3>
 
 <p align="center"><sub>From first catch to next step, and how admins keep it running</sub></p>
-<!-- TODO: Adjust the steps to match your actual pages and buttons -->
 
 <h4 align="center">For Fisherfolk</h4>
 
@@ -807,7 +800,6 @@ LAMBAT is deployed on Render with a separate production database.
 <h3 align="center">Recommendations</h3>
 
 <p align="center"><sub>The next waters to chart</sub></p>
-<!-- TODO: Edit to match your plans -->
 
 <table align="center">
   <tr>

@@ -15,5 +15,4 @@ process.env.TEXTBEE_DEVICE_ID = "test-device";
 process.env.TEXTBEE_TEST_NUMBERS = "";
 process.env.TEXTBEE_WEBHOOK_SECRET = "webhook-secret-for-tests-0123456789";
 process.env.OTP_PEPPER = "x".repeat(40);
-process.env.SMS_WEBHOOK_SECRET = "y".repeat(40);
 process.env.CRON_SECRET = "z".repeat(40);

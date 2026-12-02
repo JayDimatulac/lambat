@@ -11,7 +11,6 @@ export const smsEnv = z
     // optional: only for phones with 2 SIMs (the subscription id, e.g. 1 or 2)
     TEXTBEE_SIM_SUBSCRIPTION_ID: z.coerce.number().int().optional(),
     OTP_PEPPER: z.string().min(32),
-    SMS_WEBHOOK_SECRET: z.string().min(24),
     // safe default: if the variable is forgotten, nothing is sent
     SMS_DRY_RUN: z.enum(["true", "false"]).default("true"),
   })

@@ -32,8 +32,6 @@ services:
         generateValue: true
       - key: OTP_PEPPER
         generateValue: true
-      - key: SMS_WEBHOOK_SECRET
-        generateValue: true
       - key: CRON_SECRET
         generateValue: true
 

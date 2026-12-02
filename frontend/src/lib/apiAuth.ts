@@ -12,6 +12,7 @@ type ApiUser = {
   buyerType: string | null
   statusNote: string | null
   verificationStatus?: Verification
+  smsOptIn?: boolean
   profile: { fisher?: FisherProfile; buyer?: { address?: string; kind?: string; requirements?: BuyerReq }; verification?: { proofType: string; proofRef: string } } | null
   createdAt: string
 }
@@ -43,6 +44,7 @@ export function fromApiUser(u: ApiUser): SessionUser {
     note: u.statusNote ?? undefined,
     verification: role === 'fisherfolk' || role === 'buyer' ? u.verificationStatus : undefined,
     proof: role === 'fisherfolk' && u.profile?.verification ? { type: u.profile.verification.proofType, ref: u.profile.verification.proofRef } : undefined,
+    smsOptIn: u.smsOptIn ?? false,
     initials: initialsOf(u.name).toUpperCase(),
     shortName: shortName(u.name),
   }
@@ -74,6 +76,7 @@ export type ApiRegisterInput = {
   barangay: string
   password: string
   email?: string
+  smsOptIn?: boolean
   fisher?: FisherProfile
   buyer?: BuyerProfile
 }
@@ -82,7 +85,7 @@ export type ApiRegisterResult =
   | { ok: false; error: 'mobile_taken' | 'invalid' | 'busy' | 'network'; message: string }
 
 export async function apiRegister(input: ApiRegisterInput): Promise<ApiRegisterResult> {
-  const common = { name: input.name, mobile: input.mobile, barangay: input.barangay, password: input.password, email: input.email }
+  const common = { name: input.name, mobile: input.mobile, barangay: input.barangay, password: input.password, email: input.email, smsOptIn: input.smsOptIn === true }
   const body =
     input.role === 'fisherfolk'
       ? {
@@ -203,6 +206,15 @@ export async function apiSaveRequirements(buyer: BuyerProfile): Promise<SessionU
     const r = await api.patch<{ user: ApiUser }>('/auth/me', {
       profile: { buyer: { address: buyer.address, kind: buyer.kind, requirements: buyer.requirements } },
     })
+    return fromApiUser(r.user)
+  } catch {
+    return null
+  }
+}
+// Turn SMS alerts on or off (the settings screen). Returns the updated person, or null if it failed.
+export async function apiSetSmsOptIn(on: boolean): Promise<SessionUser | null> {
+  try {
+    const r = await api.patch<{ user: ApiUser }>('/auth/me', { smsOptIn: on })
     return fromApiUser(r.user)
   } catch {
     return null

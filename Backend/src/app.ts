@@ -20,6 +20,7 @@ import otpAuthRouter from "./routes/auth.routes";
 import smsRouter from "./routes/sms.routes";
 import catchSyncRouter from "./routes/catches.routes";
 import { internalRouter } from "./routes/internal";
+import { textbeeRouter } from "./routes/textbee";
 
 export const app = express();
 
@@ -33,7 +34,15 @@ const allowedOrigins = (process.env.CORS_ORIGINS ?? "http://localhost:5173,http:
   .map((s) => s.trim());
 app.use(cors({ origin: allowedOrigins }));
 
-app.use(express.json({ limit: "100kb" }));
+// The TextBee webhook is signed over the exact bytes it sends, so keep them for that one path.
+app.use(
+  express.json({
+    limit: "100kb",
+    verify: (req, _res, buf) => {
+      if ((req as Request).originalUrl.startsWith("/api/textbee/")) (req as any).rawBody = buf;
+    },
+  }),
+);
 
 // Limit login and register attempts. Loose while developing so your tests don't trip it.
 const authLimiter = rateLimit({
@@ -78,6 +87,7 @@ app.use("/api/offers", offersRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/buyers", buyersRouter);
 app.use("/api/internal", internalRouter);
+app.use("/api/textbee", textbeeRouter);
 
 // Unknown API address: answer in JSON instead of an HTML page
 app.use("/api", (_req, res) => {

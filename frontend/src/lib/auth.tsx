@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Account, BuyerProfile, BuyerReq, NewAccount, SessionUser, Status } from './accounts'
 import { getToken } from './api'
-import { apiAdminUsers, apiLogin, apiLogout, apiMe, apiReapply, apiRegister, apiReview, apiSaveRequirements, apiSendVerification, apiSetStatus, type ReviewAction } from './apiAuth'
+import { apiAdminUsers, apiLogin, apiLogout, apiMe, apiReapply, apiRegister, apiReview, apiSaveRequirements, apiSendVerification, apiSetSmsOptIn, apiSetStatus, type ReviewAction } from './apiAuth'
 
 // Who is signed in. Login, register and the session go through the backend (see apiAuth.ts).
 type LoginOutcome =
@@ -22,6 +22,7 @@ type Ctx = {
   saveRequirements: (req: BuyerReq) => Promise<boolean> // a waiting buyer sends their documents
   sendVerification: (proof?: { proofType: string; proofRef: string }) => Promise<{ ok: true } | { ok: false; message: string }>
   review: (id: string, action: ReviewAction, note?: string) => Promise<{ ok: true } | { ok: false; message: string }> // admin decision
+  setSmsOptIn: (on: boolean) => Promise<boolean> // SMS alerts on or off
 }
 
 const AuthCtx = createContext<Ctx | null>(null)
@@ -108,6 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       barangay: input.barangay,
       password: input.password,
       email: input.email,
+      smsOptIn: input.smsOptIn,
       fisher: input.fisher,
       buyer: input.buyer,
     })
@@ -116,6 +118,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (signedIn) setMe(res.user)
     else apiLogout()
     return { ok: true, user: res.user, signedIn }
+  }, [])
+
+  const setSmsOptIn = useCallback(async (on: boolean) => {
+    const u = await apiSetSmsOptIn(on)
+    if (u) setMe(u)
+    return !!u
   }, [])
 
   const logout = useCallback(() => {
@@ -180,8 +188,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review }),
-    [user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review],
+    () => ({ user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review, setSmsOptIn }),
+    [user, accounts, login, register, logout, setStatus, resubmit, saveRequirements, sendVerification, review, setSmsOptIn],
   )
 
   if (!ready) return <div className="bg-dawn min-h-dvh" aria-busy="true" />

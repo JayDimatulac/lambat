@@ -42,6 +42,19 @@ services:
       - key: SMS_DRY_RUN
         value: "true"
 
+      # SMS alerts through TextBee. Stays a dry run until you set TEXTBEE_DRY_RUN to "false".
+      - key: TEXTBEE_DRY_RUN
+        value: "true"
+      - key: TEXTBEE_API_KEY
+        sync: false
+      - key: TEXTBEE_DEVICE_ID
+        sync: false
+      - key: TEXTBEE_WEBHOOK_SECRET
+        sync: false
+      # live-test safety switch: while this is set, only these numbers can receive a text
+      - key: TEXTBEE_TEST_NUMBERS
+        sync: false
+
   # ---------- Frontend (static site) ----------
   - type: web
     name: lambat-app

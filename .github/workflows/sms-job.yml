@@ -1,0 +1,34 @@
+name: SMS job
+
+# Every 5 minutes (GitHub's shortest interval; it may start a few minutes late). Calls the API, which:
+#   1. raises catch-timer alerts (in-app notice + queued text) for catches whose estimated window ended
+#   2. sends the queued texts through TextBee, within the Free plan limits
+#   3. follows delivery status
+# It runs on the server, so it works when the fisherfolk has closed LAMBAT or has no internet.
+# Needs the same repository secrets as risk-alerts.yml: API_URL and CRON_SECRET.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sms-job
+  cancel-in-progress: false
+
+jobs:
+  sms-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the SMS job endpoint
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          # the free Render instance sleeps, so the first call can take about a minute
+          curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-delay 20 --retry-all-errors \
+            --max-time 120 \
+            -X POST \
+            -H "x-cron-secret: $CRON_SECRET" \
+            "$API_URL/api/internal/sms-run"

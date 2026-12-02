@@ -4,6 +4,7 @@ import type { Prisma, User } from "@prisma/client";
 import { prisma } from "../db";
 import { signToken } from "../lib/jwt";
 import { requireAuth, requireRole } from "../middleware/auth";
+import { cancelQueuedForUser, enqueueSms, kickDispatch, welcomeItem } from "../services/smsQueue.service";
 
 export const authRouter = Router();
 
@@ -73,6 +74,8 @@ authRouter.post("/register", async (req, res) => {
   }
 
   const email = optional(body.email);
+  // SMS alerts are opt-in: off unless the person ticked the box
+  const smsOptIn = body.smsOptIn === true;
 
   const mobileTaken = await prisma.user.findUnique({ where: { mobile: cleanMobile } });
   if (mobileTaken) {
@@ -105,8 +108,20 @@ authRouter.post("/register", async (req, res) => {
       businessName: role === "BUYER" ? businessName : null,
       buyerType: role === "BUYER" ? optional(body.buyerType) : null,
       profile: profile.value,
+      smsOptIn,
+      smsOptInAt: smsOptIn ? new Date() : null,
     },
   });
+
+  // the one-time "save this number as LAMBAT Alerts" text. It must never get in the way of registering.
+  if (smsOptIn) {
+    try {
+      await enqueueSms(prisma, [welcomeItem(user)]);
+      kickDispatch();
+    } catch (e) {
+      console.error("Welcome SMS not queued:", e instanceof Error ? e.message : e);
+    }
+  }
 
   res.status(201).json({ token: signToken(user), user: publicUser(user) });
 });
@@ -274,12 +289,39 @@ authRouter.patch("/me", requireAuth, async (req, res) => {
     if (p.value) data.profile = p.value;
   }
 
+  // SMS alerts on or off (settings screen)
+  let smsChange: "on" | "off" | null = null;
+  if (body.smsOptIn !== undefined) {
+    if (typeof body.smsOptIn !== "boolean") {
+      res.status(400).json({ error: "smsOptIn must be true or false" });
+      return;
+    }
+    if (body.smsOptIn !== me.smsOptIn) {
+      data.smsOptIn = body.smsOptIn;
+      if (body.smsOptIn) { data.smsOptInAt = new Date(); data.smsOptOutAt = null; smsChange = "on"; }
+      else { data.smsOptOutAt = new Date(); smsChange = "off"; }
+    }
+  }
+
   if (Object.keys(data).length === 0) {
+    // asking for the setting it already has is not an error
+    if (body.smsOptIn !== undefined) { res.json({ user: publicUser(me) }); return; }
     res.status(400).json({ error: "Nothing to change" });
     return;
   }
 
   const updated = await prisma.user.update({ where: { id: userId }, data });
+  if (smsChange === "off") {
+    // an opt-out is respected at once: texts still waiting are dropped
+    await cancelQueuedForUser(prisma, userId).catch((e) => console.error("SMS cancel failed:", e));
+  } else if (smsChange === "on") {
+    try {
+      await enqueueSms(prisma, [welcomeItem(updated)]); // once per person (unique key), so switching on again does not repeat it
+      kickDispatch();
+    } catch (e) {
+      console.error("Welcome SMS not queued:", e instanceof Error ? e.message : e);
+    }
+  }
   res.json({ user: publicUser(updated) });
 });
 

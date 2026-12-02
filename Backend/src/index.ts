@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { app } from "./app";
+import { startSmsScheduler } from "./jobs/smsJobs";
 
 const required = ["DATABASE_URL", "DIRECT_URL", "JWT_SECRET"];
 const missing = required.filter((name) => !process.env[name]);
@@ -16,4 +17,5 @@ const port = Number(process.env.PORT) || 4000;
 
 app.listen(port, () => {
   console.log(`LAMBAT API running on http://localhost:${port}`);
+  startSmsScheduler();
 });

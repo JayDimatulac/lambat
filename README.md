@@ -357,7 +357,7 @@ npx prisma db seed
 npm run dev                        # API on http://localhost:4000
 
 # Frontend (new terminal)
-cd Frontend
+cd frontend
 npm install
 Copy-Item .env.example .env
 npm run dev                        # app on http://localhost:5173
@@ -417,7 +417,7 @@ Each app has its own `package.json`, so install both.
 cd Backend
 npm install
 
-cd ..\Frontend
+cd ..\frontend
 npm install
 ```
 
@@ -450,7 +450,7 @@ Copy the template files and fill them in. Every variable is explained in the **E
 cd Backend
 Copy-Item .env.example .env
 
-cd ..\Frontend
+cd ..\frontend
 Copy-Item .env.example .env
 ```
 
@@ -528,7 +528,7 @@ The API listens on `http://localhost:4000`.
 **Terminal 2: the app (The Boat)**
 
 ```powershell
-cd Frontend
+cd frontend
 npm run dev
 ```
 
@@ -676,7 +676,7 @@ npm install
 npx prisma generate
 npx prisma migrate dev
 
-cd ..\Frontend
+cd ..\frontend
 npm install
 ```
 
@@ -694,7 +694,7 @@ This drops all tables, re-applies every migration, and runs the seed. Use it onl
 **Before opening a pull request**
 
 ```powershell
-cd Frontend
+cd frontend
 npm run lint
 npm run build
 

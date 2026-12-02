@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { IceBlockIcon } from '../icons'
 import type { Catch } from '../../data/mock'
 import { RISK } from '../../lib/risk'
@@ -14,7 +15,12 @@ const MIN = 60_000
 export default function Lifeline({ c, caughtLabel }: { c: Catch; caughtLabel: string }) {
   const t = useT()
   const { lang } = useSettings()
-  const now = Date.now()
+  // the buoy rides at "now"; read the clock once, then refresh it every minute
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), MIN)
+    return () => clearInterval(id)
+  }, [])
   const tMin = now + c.minsMin * MIN
   const tMax = now + c.minsMax * MIN
   const span = Math.max(tMax - c.caughtAt, MIN)

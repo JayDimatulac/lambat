@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import AppShell from './components/layout/AppShell'
 import Buyers from './pages/Buyers'
@@ -18,30 +18,33 @@ import { CatchesProvider } from './data/store'
 import { useAuth } from './lib/auth'
 import { ROLE_HOME, type Role } from './lib/accounts'
 import { useT, type Key } from './lib/i18n'
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminDashboard from './pages/admin/Dashboard'
-import Verifications from './pages/admin/Verifications'
-import Listings from './pages/admin/Listings'
-import Advisories from './pages/admin/Advisories'
-import Reference from './pages/admin/Reference'
-import AdvisoryReview from './pages/admin/AdvisoryReview'
-import AdminAccounts from './pages/admin/AdminAccounts'
-import Reports from './pages/admin/Reports'
-import ActivityLog from './pages/admin/ActivityLog'
-import AdminProfile from './pages/admin/AdminProfile'
-import AdminSettings from './pages/admin/AdminSettings'
-import BuyerWaiting from './pages/buyer/BuyerWaiting'
-import BuyerHome from './pages/buyer/BuyerHome'
-import BuyerOffers from './pages/buyer/BuyerOffers'
-import BuyerStall from './pages/buyer/BuyerStall'
-import BuyerNeeds from './pages/buyer/BuyerNeeds'
-import BuyerOrders from './pages/buyer/BuyerOrders'
-import BuyerSettings from './pages/buyer/BuyerSettings'
 import { MarketProvider } from './lib/market'
-import BuyerLayout from './pages/buyer/BuyerLayout'
+import FishLoader from './components/ui/FishLoader'
 import NeedsBoard from './pages/NeedsBoard'
 import ForgotPassword from './pages/ForgotPassword'
-import BuyerPier from './pages/buyer/BuyerPier'
+
+// Admin and buyer pages load only when someone opens them
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'))
+const Verifications = lazy(() => import('./pages/admin/Verifications'))
+const Listings = lazy(() => import('./pages/admin/Listings'))
+const Advisories = lazy(() => import('./pages/admin/Advisories'))
+const Reference = lazy(() => import('./pages/admin/Reference'))
+const AdvisoryReview = lazy(() => import('./pages/admin/AdvisoryReview'))
+const AdminAccounts = lazy(() => import('./pages/admin/AdminAccounts'))
+const Reports = lazy(() => import('./pages/admin/Reports'))
+const ActivityLog = lazy(() => import('./pages/admin/ActivityLog'))
+const AdminProfile = lazy(() => import('./pages/admin/AdminProfile'))
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
+const BuyerWaiting = lazy(() => import('./pages/buyer/BuyerWaiting'))
+const BuyerHome = lazy(() => import('./pages/buyer/BuyerHome'))
+const BuyerOffers = lazy(() => import('./pages/buyer/BuyerOffers'))
+const BuyerStall = lazy(() => import('./pages/buyer/BuyerStall'))
+const BuyerNeeds = lazy(() => import('./pages/buyer/BuyerNeeds'))
+const BuyerOrders = lazy(() => import('./pages/buyer/BuyerOrders'))
+const BuyerSettings = lazy(() => import('./pages/buyer/BuyerSettings'))
+const BuyerLayout = lazy(() => import('./pages/buyer/BuyerLayout'))
+const BuyerPier = lazy(() => import('./pages/buyer/BuyerPier'))
 
 // Placeholder screens get their title from the dictionary so the language toggle works on them too
 function Ph({ k }: { k: Key }) {
@@ -87,34 +90,34 @@ function FisherApp() {
 export default function App() {
   return (
     <MarketProvider>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Suspense fallback={<div className="grid min-h-screen place-items-center"><FishLoader /></div>}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        <Route path="/buyer/waiting" element={<Guard role="buyer"><BuyerWaiting /></Guard>} />
+          <Route path="/buyer/waiting" element={<Guard role="buyer"><BuyerWaiting /></Guard>} />
           <Route path="/buyer" element={<BuyerGate />}>
             <Route element={<BuyerLayout />}>
-            <Route index element={<BuyerHome />} />
-            <Route path="pier" element={<BuyerPier />} />
-            <Route path="offers" element={<BuyerOffers />} />
-            <Route path="needs" element={<BuyerNeeds />} />
-            <Route path="orders" element={<BuyerOrders />} />
-            <Route path="stall" element={<BuyerStall />} />
-            <Route path="alerts" element={<Navigate to="/buyer" replace />} />
-            <Route path="settings" element={<BuyerSettings />} />
+              <Route index element={<BuyerHome />} />
+              <Route path="pier" element={<BuyerPier />} />
+              <Route path="offers" element={<BuyerOffers />} />
+              <Route path="needs" element={<BuyerNeeds />} />
+              <Route path="orders" element={<BuyerOrders />} />
+              <Route path="stall" element={<BuyerStall />} />
+              <Route path="alerts" element={<Navigate to="/buyer" replace />} />
+              <Route path="settings" element={<BuyerSettings />} />
+            </Route>
           </Route>
-        </Route>
-        <Route path="/org" element={<Guard role="organization"><Soon /></Guard>} />
+          <Route path="/org" element={<Guard role="organization"><Soon /></Guard>} />
 
-        <Route path="/admin" element={<Guard role={['admin', 'super_admin']}><AdminLayout /></Guard>}>
-          <Route index element={<AdminDashboard />} />
-          <Route path="verifications" element={<Verifications />} />
-          <Route path="listings" element={<Listings />} />
-          <Route path="advisories" element={<Advisories />} />
-          <Route path="reference" element={<Reference />} />          
-          
+          <Route path="/admin" element={<Guard role={['admin', 'super_admin']}><AdminLayout /></Guard>}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="verifications" element={<Verifications />} />
+            <Route path="listings" element={<Listings />} />
+            <Route path="advisories" element={<Advisories />} />
+            <Route path="reference" element={<Reference />} />
             <Route path="history" element={<Soon />} />
             <Route path="account" element={<AdminProfile />} />
             <Route path="settings" element={<SuperOnly><AdminSettings /></SuperOnly>} />
@@ -122,29 +125,29 @@ export default function App() {
             <Route path="admins" element={<SuperOnly><AdminAccounts /></SuperOnly>} />
             <Route path="reports" element={<SuperOnly><Reports /></SuperOnly>} />
             <Route path="activity" element={<SuperOnly><ActivityLog /></SuperOnly>} />
-        </Route>
+          </Route>
 
-        <Route element={<Guard role="fisherfolk" />}>
-          <Route element={<FisherApp />}>
-            <Route path="/catches/new" element={<LogCatch />} />
-            <Route element={<AppShell />}>
-            <Route path="/needs" element={<NeedsBoard />} />
-              <Route path="/home" element={<Dashboard />} />
-              <Route path="/catches" element={<MyCatches />} />
-              <Route path="/catches/:id" element={<CatchDetail />} />
-              <Route path="/weather" element={<Weather />} />
-              <Route path="/buyers" element={<Buyers />} />
-              <Route path="/value-added" element={<ValueAdded />} />
-              <Route path="/notifications" element={<Ph k="nav.alerts" />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/settings" element={<Settings />} />
-            
+          <Route element={<Guard role="fisherfolk" />}>
+            <Route element={<FisherApp />}>
+              <Route path="/catches/new" element={<LogCatch />} />
+              <Route element={<AppShell />}>
+                <Route path="/needs" element={<NeedsBoard />} />
+                <Route path="/home" element={<Dashboard />} />
+                <Route path="/catches" element={<MyCatches />} />
+                <Route path="/catches/:id" element={<CatchDetail />} />
+                <Route path="/weather" element={<Weather />} />
+                <Route path="/buyers" element={<Buyers />} />
+                <Route path="/value-added" element={<ValueAdded />} />
+                <Route path="/notifications" element={<Ph k="nav.alerts" />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/settings" element={<Settings />} />
+              </Route>
             </Route>
           </Route>
-        </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </MarketProvider>
   )
 }

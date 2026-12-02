@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Accessibility, CloudSun, LogOut, Moon, Settings, Sparkles, UserRound, X } from 'lucide-react'
-import { useSettings } from '../../lib/settings'
+import { useSettings, type Connection } from '../../lib/settings'
 import { useT } from '../../lib/i18n'
 import { useUser } from '../../lib/auth'
 import LogoutSheet from '../auth/LogoutSheet'
+import Segmented from '../ui/Segmented'
 import LangToggle from './LangToggle'
 
 function SwitchRow({ icon, label, hint, checked, onChange }: { icon: ReactNode; label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -30,7 +31,7 @@ function SwitchRow({ icon, label, hint, checked, onChange }: { icon: ReactNode; 
 
 export default function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT()
-  const { simple, setSimple, theme, setTheme } = useSettings()
+  const { simple, setSimple, theme, setTheme, connection, setConnection } = useSettings()
   const user = useUser()
   const [askLogout, setAskLogout] = useState(false)
 
@@ -71,12 +72,6 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           <button type="button" onClick={onClose} aria-label={t('menu.close')} className="grid size-12 place-items-center rounded-full hover:bg-seafoam">
             <X size={24} strokeWidth={1.8} aria-hidden />
           </button>
-        </div>
-
-        {/* Language at the very top, right under who you are */}
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold">{t('menu.language')}</p>
-          <LangToggle />
         </div>
 
         {/* Pages first: this is what people open "Iba pa" for */}

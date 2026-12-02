@@ -1,6 +1,9 @@
-import { PLACEHOLDER, ICE_TEMP_C, MARGIN_LOW, MARGIN_HIGH, RISK_HOURS, type IceLevel } from "../config/shelfLife";
+import { PLACEHOLDER, iceLevel, lifeAt, relativeRate, riskFor, type IceLevel, type RiskLevel } from "../config/shelfLife";
 
-export type Risk = "low" | "moderate" | "high" | "critical";
+// iceLevel, relativeRate and riskFor now live in config/shelfLife.ts; re-exported so other files keep importing them from here
+export { iceLevel, relativeRate, riskFor };
+
+export type Risk = RiskLevel;
 
 export type Assessment = {
   risk: Risk | null;
@@ -19,26 +22,6 @@ export type Assessment = {
 
 const HOUR = 3_600_000;
 const round1 = (n: number) => Math.round(n * 10) / 10;
-
-// No thermometer: only how much ice there is compared with the weight of the fish
-export function iceLevel(iceKg: number, fishKg: number): IceLevel {
-  if (iceKg <= 0) return "none";
-  const ratio = iceKg / Math.max(fishKg, 1);
-  if (ratio < 0.25) return "low";
-  if (ratio < 0.5) return "fair";
-  if (ratio < 1) return "good";
-  return "plenty";
-}
-
-// how many times faster the fish spoils at tempC than at 0 C
-export const relativeRate = (tempC: number) => (1 + 0.1 * tempC) ** 2;   // after
-
-export function riskFor(midHoursLeft: number): Risk {
-  if (midHoursLeft <= RISK_HOURS.critical) return "critical";
-  if (midHoursLeft <= RISK_HOURS.high) return "high";
-  if (midHoursLeft <= RISK_HOURS.moderate) return "moderate";
-  return "low";
-}
 
 export function assess(
   c: { caughtAt: Date; kilos: number },
@@ -68,13 +51,8 @@ export function assess(
   const { l0Min, l0Max, histamine } = species;
 
   // shelf life with this much ice on the fish
-  const lifeAt = (iceKg: number) => {
-    const rate = relativeRate(ICE_TEMP_C[iceLevel(iceKg, c.kilos)]);
-    const min = (l0Min / rate) * MARGIN_LOW;
-    // tuna and mackerel: no optimistic end, the cautious number is the number
-    const max = histamine ? min : (l0Max / rate) * MARGIN_HIGH;
-    return { min, max };
-  };
+  const shelf = { l0Min, l0Max, histamine };
+  const lifeWith = (iceKg: number) => lifeAt(shelf, c.kilos, iceKg);
 
   // the first event is the catch itself, every later one is ice added
   const timeline = events.length
@@ -88,20 +66,20 @@ export function assess(
     const from = ev.at.getTime();
     const to = Math.min(nowMs, timeline[i + 1]?.at.getTime() ?? nowMs);
     if (to <= from) return;
-    const life = lifeAt(ev.iceKg);
+    const life = lifeWith(ev.iceKg);
     usedMin += (to - from) / HOUR / life.min;
     usedMax += (to - from) / HOUR / life.max;
   });
 
   // what is left lasts according to the ice on the fish right now
   const last = timeline[timeline.length - 1];
-  const life = lifeAt(last.iceKg);
+  const life = lifeWith(last.iceKg);
   const leftMin = Math.max(0, (1 - usedMin) * life.min);
   const leftMax = Math.max(0, (1 - usedMax) * life.max);
   const hoursMin = Math.floor(leftMin + 0.1);
 
   return {
-      risk: riskFor(leftMin),
+    risk: riskFor(leftMin),
     iceLevel: iceLevel(last.iceKg, c.kilos),
     hoursElapsed,
     leftMinHours: round1(leftMin),

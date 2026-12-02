@@ -10,8 +10,8 @@ import { enqueueSms, kickDispatch, PRIORITY, smsOverview, type SmsTarget } from 
 import { runSmsJobs } from "../jobs/smsJobs";
 import { SMS_BUYER_APPROVED, SMS_FISHERFOLK_APPROVED } from "../lib/smsTemplates";
 import type { Prisma } from "@prisma/client";
-import { assess, relativeRate } from "../lib/engine";
-import { PLACEHOLDER, ICE_TEMP_C, MARGIN_LOW, MARGIN_HIGH, type IceLevel } from "../config/shelfLife";
+import { assess } from "../lib/engine";
+import { PLACEHOLDER, ICE_TEMP_C, lifeAtLevel, type IceLevel } from "../config/shelfLife";
 import type { CatchStatus, NeedStatus, OfferStatus, OrderStatus } from "@prisma/client";
 
 export const adminRouter = Router();
@@ -514,11 +514,8 @@ adminRouter.get("/shelf-life", async (_req, res) => {
           l0Min === null || l0Max === null
             ? null
             : ICE_LEVELS.map((level) => {
-                const rate = relativeRate(ICE_TEMP_C[level]);
-                const minHours = (l0Min / rate) * MARGIN_LOW;
-                // tuna and mackerel: no optimistic end, the cautious number is the number
-                const maxHours = s.histamine ? minHours : (l0Max / rate) * MARGIN_HIGH;
-                return { level, tempC: ICE_TEMP_C[level], minHours: round1(minHours), maxHours: round1(maxHours) };
+                const life = lifeAtLevel({ l0Min, l0Max, histamine: s.histamine }, level);
+                return { level, tempC: ICE_TEMP_C[level], minHours: round1(life.min), maxHours: round1(life.max) };
               }),
       };
     }),

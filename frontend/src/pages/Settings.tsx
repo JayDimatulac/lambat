@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react'
-import { Accessibility, LogOut, Moon, RotateCcw } from 'lucide-react'
+import { Accessibility, LogOut, MessageSquare, Moon, RotateCcw } from 'lucide-react'
 import LogoutSheet from '../components/auth/LogoutSheet'
 import LangToggle from '../components/layout/LangToggle'
 import Segmented from '../components/ui/Segmented'
 import SwitchRow from '../components/ui/SwitchRow'
 import Disclaimer from '../components/ui/Disclaimer'
 import { useCatches } from '../data/store'
+import { useAuth } from '../lib/auth'
 import { useT } from '../lib/i18n'
 import { useSettings, type Connection } from '../lib/settings'
 
@@ -24,6 +25,9 @@ export default function Settings() {
   const { resetDemo } = useCatches()
   const [askLogout, setAskLogout] = useState(false)
   const [resetDone, setResetDone] = useState(false)
+  const { user, setSmsOptIn } = useAuth()
+  const [smsBusy, setSmsBusy] = useState(false)
+  const [smsFailed, setSmsFailed] = useState(false)
 
   return (
     <div className="space-y-5">
@@ -57,6 +61,24 @@ export default function Settings() {
               ]}
             />
           </Card>
+
+          {user && (
+            <Card title={t('settings.sms')}>
+              <SwitchRow
+                icon={<MessageSquare size={24} strokeWidth={1.8} aria-hidden />}
+                label={t('settings.sms.label')}
+                hint={t('settings.sms.hint')}
+                checked={!!user.smsOptIn}
+                onChange={async (v) => {
+                  if (smsBusy) return
+                  setSmsBusy(true)
+                  setSmsFailed(!(await setSmsOptIn(v)))
+                  setSmsBusy(false)
+                }}
+              />
+              {smsFailed && <p role="alert" className="text-sm font-semibold text-red-700">{t('settings.sms.err')}</p>}
+            </Card>
+          )}
 
           <Card title={t('settings.data')}>
             <p className="text-sm text-ink-soft">{t('settings.reset.hint')}</p>

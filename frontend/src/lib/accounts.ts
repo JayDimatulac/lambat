@@ -35,6 +35,7 @@ export type Account = {
   note?: string // why an application was not approved, or what to fix
   verification?: Verification
   proof?: { type: string; ref: string } // fisherfolk: what they sent for approval
+  smsOptIn?: boolean // SMS alerts through the LAMBAT gateway number
 }
 
 export type SessionUser = Omit<Account, 'salt' | 'hash'> & { initials: string; shortName: string }

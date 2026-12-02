@@ -73,6 +73,12 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           </button>
         </div>
 
+        {/* Language at the very top, right under who you are */}
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-semibold">{t('menu.language')}</p>
+          <LangToggle />
+        </div>
+
         {/* Pages first: this is what people open "Iba pa" for */}
         <div>
           <p className="mb-2 text-sm font-semibold text-ink-soft">{t('menu.more')}</p>
@@ -98,7 +104,19 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           <LangToggle />
         </div>
 
-
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-ink-soft">{t('conn.demo')}</p>
+          <Segmented<Connection>
+            label={t('conn.demo')}
+            value={connection}
+            onChange={setConnection}
+            options={[
+              { value: 'online', label: t('conn.online') },
+              { value: 'weak', label: t('conn.weak') },
+              { value: 'offline', label: t('conn.offline') },
+            ]}
+          />
+        </div>
 
         <button type="button" onClick={() => setAskLogout(true)} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-teal text-base font-semibold text-teal">
           <LogOut size={22} strokeWidth={1.8} aria-hidden />

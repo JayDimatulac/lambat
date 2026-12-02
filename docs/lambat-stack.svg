@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" width="880" height="660" role="img" aria-label="LAMBAT technology stack: the Boat (frontend), the Signal (SMS), the Shore (backend), the Lookout (AI), and the Depths (database)" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E5663"/>
+      <stop offset="1" stop-color="#071C25"/>
+    </linearGradient>
+    <pattern id="wave" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q10 0 20 6 T40 6" fill="none" stroke="#BFEFF5" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="660" rx="20" fill="url(#sea)"/>
+
+  <!-- wave strips -->
+  <g opacity="0.35">
+    <rect x="40" y="8" width="820" height="12" fill="url(#wave)"/>
+    <rect x="40" y="160" width="820" height="12" fill="url(#wave)"/>
+    <rect x="40" y="262" width="820" height="12" fill="url(#wave)"/>
+    <rect x="40" y="404" width="820" height="12" fill="url(#wave)"/>
+    <rect x="40" y="546" width="820" height="12" fill="url(#wave)"/>
+  </g>
+
+  <!-- the catch report's path -->
+  <line x1="22" y1="90" x2="22" y2="598" stroke="#F47B61" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+
+  <!-- ZONE 1: THE BOAT -->
+  <rect x="40" y="20" width="820" height="140" rx="16" fill="#087987" fill-opacity="0.18" stroke="#087987" stroke-opacity="0.8"/>
+  <circle cx="22" cy="90" r="6" fill="#F47B61" stroke="#0A2F3C" stroke-width="2"/>
+  <text x="62" y="60" font-size="19" font-weight="700" fill="#FFFFFF">The Boat</text>
+  <text x="62" y="80" font-size="11" font-weight="700" letter-spacing="2" fill="#5CC8D4">FRONTEND</text>
+  <text x="62" y="102" font-size="12" fill="#9CC9CF">Register, read, act</text>
+
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF">
+    <rect x="290" y="48" width="150" height="30" rx="15" fill="#087987"/><text x="365" y="68">React + TypeScript</text>
+    <rect x="452" y="48" width="70" height="30" rx="15" fill="#087987"/><text x="487" y="68">Vite</text>
+    <rect x="534" y="48" width="130" height="30" rx="15" fill="#087987"/><text x="599" y="68">Tailwind CSS 4</text>
+    <rect x="290" y="92" width="120" height="30" rx="15" fill="#087987"/><text x="350" y="112">React Router</text>
+    <rect x="422" y="92" width="190" height="30" rx="15" fill="#087987"/><text x="517" y="112">IndexedDB offline queue</text>
+    <rect x="624" y="92" width="180" height="30" rx="15" fill="#087987"/><text x="714" y="112">Custom i18n · EN / FIL</text>
+  </g>
+
+  <!-- ZONE 2: THE SIGNAL -->
+  <rect x="40" y="172" width="820" height="90" rx="16" fill="#F47B61" fill-opacity="0.16" stroke="#F47B61" stroke-opacity="0.85"/>
+  <circle cx="22" cy="217" r="6" fill="#F47B61" stroke="#0A2F3C" stroke-width="2"/>
+  <text x="62" y="208" font-size="19" font-weight="700" fill="#FFFFFF">The Signal</text>
+  <text x="62" y="227" font-size="11" font-weight="700" letter-spacing="2" fill="#F8A593">SMS</text>
+  <text x="62" y="248" font-size="12" fill="#9CC9CF">Reach those offline</text>
+
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#0A2F3C">
+    <rect x="290" y="202" width="140" height="30" rx="15" fill="#F47B61"/><text x="360" y="222">TextBee gateway</text>
+    <rect x="442" y="202" width="170" height="30" rx="15" fill="#F47B61"/><text x="527" y="222">OTP · 2FA · Recovery</text>
+    <rect x="624" y="202" width="150" height="30" rx="15" fill="#F47B61"/><text x="699" y="222">SMS catch reports</text>
+  </g>
+
+  <!-- ZONE 3: THE SHORE -->
+  <rect x="40" y="274" width="820" height="130" rx="16" fill="#0E9AA7" fill-opacity="0.18" stroke="#0E9AA7" stroke-opacity="0.85"/>
+  <circle cx="22" cy="339" r="6" fill="#F47B61" stroke="#0A2F3C" stroke-width="2"/>
+  <text x="62" y="314" font-size="19" font-weight="700" fill="#FFFFFF">The Shore</text>
+  <text x="62" y="334" font-size="11" font-weight="700" letter-spacing="2" fill="#6FD6DF">BACKEND</text>
+  <text x="62" y="356" font-size="12" fill="#9CC9CF">Check, process, store</text>
+
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF">
+    <rect x="290" y="302" width="150" height="30" rx="15" fill="#0E9AA7"/><text x="365" y="322">Node.js + Express</text>
+    <rect x="452" y="302" width="100" height="30" rx="15" fill="#0E9AA7"/><text x="502" y="322">Prisma 7</text>
+    <rect x="564" y="302" width="130" height="30" rx="15" fill="#0E9AA7"/><text x="629" y="322">bcrypt + JWT</text>
+    <rect x="290" y="346" width="210" height="30" rx="15" fill="#0E9AA7"/><text x="395" y="366">Role-based access control</text>
+    <rect x="512" y="346" width="160" height="30" rx="15" fill="#0E9AA7"/><text x="592" y="366">Verification gate</text>
+  </g>
+
+  <!-- ZONE 4: THE LOOKOUT -->
+  <rect x="40" y="416" width="820" height="130" rx="16" fill="#3DB86B" fill-opacity="0.16" stroke="#3DB86B" stroke-opacity="0.85"/>
+  <circle cx="22" cy="481" r="6" fill="#F47B61" stroke="#0A2F3C" stroke-width="2"/>
+  <text x="62" y="456" font-size="19" font-weight="700" fill="#FFFFFF">The Lookout</text>
+  <text x="62" y="476" font-size="11" font-weight="700" letter-spacing="2" fill="#7FDBA0">AI AND INTELLIGENCE</text>
+  <text x="62" y="498" font-size="12" fill="#9CC9CF">Calculate first, then explain</text>
+
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#0A2F3C">
+    <rect x="290" y="444" width="190" height="30" rx="15" fill="#3DB86B"/><text x="385" y="464">Spoilage-budget engine</text>
+    <rect x="492" y="444" width="120" height="30" rx="15" fill="#3DB86B"/><text x="552" y="464">Gemini API</text>
+    <rect x="290" y="488" width="200" height="30" rx="15" fill="none" stroke="#3DB86B" stroke-width="1.5" stroke-dasharray="4 4"/><text x="390" y="508" fill="#7FDBA0">scikit-learn · planned</text>
+  </g>
+
+  <!-- ZONE 5: THE DEPTHS -->
+  <rect x="40" y="558" width="820" height="80" rx="16" fill="#0A5A66" fill-opacity="0.35" stroke="#2AA5B5" stroke-opacity="0.7"/>
+  <circle cx="22" cy="598" r="6" fill="#F47B61" stroke="#0A2F3C" stroke-width="2"/>
+  <text x="62" y="594" font-size="19" font-weight="700" fill="#FFFFFF">The Depths</text>
+  <text x="62" y="613" font-size="11" font-weight="700" letter-spacing="2" fill="#6FD6DF">DATABASE</text>
+
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF">
+    <rect x="290" y="583" width="120" height="30" rx="15" fill="#087987"/><text x="350" y="603">PostgreSQL</text>
+    <rect x="422" y="583" width="110" height="30" rx="15" fill="#087987"/><text x="477" y="603">Supabase</text>
+  </g>
+</svg>

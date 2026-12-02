@@ -48,6 +48,23 @@ enum AdvisoryStatus {
   PUBLISHED
   REJECTED
 }
+enum SmsStatus {
+  QUEUED    // waiting in LAMBAT's own queue (also used while deferred by the plan quota)
+  SENDING   // claimed by a worker, the request to TextBee is in flight
+  SENT      // TextBee accepted it (providerStatus keeps pending / dispatched / sent)
+  DELIVERED // the carrier confirmed delivery
+  FAILED    // gave up, or TextBee reported a failure
+  SKIPPED   // never sent on purpose: opt-out, bad number, stale, no longer applies
+}
+
+enum SmsTrigger {
+  BUYER_APPROVED
+  FISHERFOLK_APPROVED
+  ADVISORY_PUBLISHED
+  CATCH_EXPIRY
+  WELCOME
+}
+
 enum NotificationType {
   ADVISORY
   HIGH_RISK
@@ -106,6 +123,12 @@ model User {
 
   // Approval to use the marketplace. Separate from `status`: a fisherfolk stays ACTIVE
   // (can log catches) while verification is still pending.
+  // SMS alerts (sent through the TextBee gateway). Off until the person turns them on.
+  smsOptIn    Boolean   @default(false)
+  smsOptInAt  DateTime?
+  smsOptOutAt DateTime?
+  smsMessages SmsMessage[]
+
   canDraftAdvisories Boolean @default(false) // Admins the Super Admin allowed to write advisory drafts
   verificationStatus VerificationStatus @default(NOT_SUBMITTED)
   verifiedAt         DateTime?
@@ -159,6 +182,7 @@ model CatchBatch {
   iceEvents IceEvent[]
   offers    Offer[]
   orders    Order[]
+  advisories Advisory[]
 
   @@unique([userId, clientRef])
   @@index([userId])
@@ -191,11 +215,16 @@ model Advisory {
   reasoning String?
   facts     Json?
 
+  // set = about one catch: only the fisherfolk who logged it is told
+  catchId String?
+  catch   CatchBatch? @relation(fields: [catchId], references: [id], onDelete: SetNull)
+
   createdBy     User           @relation(fields: [createdById], references: [id])
   notifications Notification[]
 
   @@index([active, createdAt])
   @@index([status, createdAt])
+  @@index([catchId])
 }
 
 model Notification {
@@ -394,4 +423,64 @@ model VerificationReview {
 
   @@index([userId, createdAt])
   @@index([reviewerId])
+}
+
+// ---------- SMS alerts through TextBee ----------
+// Every text goes through this table first (a persistent queue). The approval, the advisory or the
+// notification is saved in the same transaction, and sending happens later in the SMS job, so a failed
+// text can never undo them. dedupeKey is unique: the same event can only ever make one row.
+model SmsMessage {
+  id        String     @id @default(cuid())
+  trigger   SmsTrigger
+  userId    String?
+  recipient String     // +639XXXXXXXXX
+  body      String
+  dedupeKey String     @unique
+  priority  Int        @default(50) // lower number is sent first
+  status    SmsStatus  @default(QUEUED)
+  skipReason String?
+
+  refType String? // "catch" | "advisory" | "user"
+  refId   String?
+  refMeta Json?   // e.g. the ice epoch a catch alert was made for
+
+  attempts         Int       @default(0)
+  nextAttemptAt    DateTime  @default(now())
+  expiresAt        DateTime? // after this the text is stale and is skipped instead of sent
+  lockedAt         DateTime?
+  attemptStartedAt DateTime?
+
+  providerBatchId   String?
+  providerMessageId String?
+  providerStatus    String?
+  errorCode         String?
+  errorMessage      String?
+
+  acceptedAt  DateTime? // TextBee accepted it: this is what counts toward the plan limits
+  sentAt      DateTime?
+  deliveredAt DateTime?
+  failedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, nextAttemptAt, priority])
+  @@index([providerBatchId])
+  @@index([userId])
+  @@index([refType, refId])
+}
+
+// small key/value rows: the job lease (so two job runs never overlap) and the plan-limit pause
+model SmsGatewayState {
+  key        String    @id
+  value      Json?
+  leaseUntil DateTime?
+  updatedAt  DateTime  @updatedAt
+}
+
+// TextBee webhook deliveries already handled (they are retried, so the same key can arrive twice)
+model TextbeeWebhookEvent {
+  idempotencyKey String   @id
+  receivedAt     DateTime @default(now())
 }

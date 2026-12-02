@@ -1,7 +1,9 @@
 import { Router } from "express";
-import type { AdvisorySeverity, AdvisoryStatus, Role } from "@prisma/client";
+import type { AdvisorySeverity, AdvisoryStatus, Prisma, Role } from "@prisma/client";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
+import { enqueueSms, kickDispatch, PRIORITY, type SmsTarget } from "../services/smsQueue.service";
+import { smsAdvisory } from "../lib/smsTemplates";
 
 export const advisoriesRouter = Router();
 
@@ -17,11 +19,12 @@ type Input = {
   expiresAt: Date | null;
   titleFil: string | null; // optional Filipino version
   bodyFil: string | null;
+  catchId: string | null; // set = about one catch: only the fisherfolk who logged it is told
 };
 
 // The same checks for creating and editing an advisory
 function readInput(b: any): { ok: true; data: Input } | { ok: false; error: string } {
-  const { title, body, severity, audience, expiresAt, titleFil, bodyFil } = b ?? {};
+  const { title, body, severity, audience, expiresAt, titleFil, bodyFil, catchId } = b ?? {};
   if (typeof title !== "string" || !title.trim() || title.trim().length > 120) {
     return { ok: false, error: "Title is required (up to 120 characters)" };
   }
@@ -52,32 +55,81 @@ function readInput(b: any): { ok: true; data: Input } | { ok: false; error: stri
   const bf = optional(bodyFil, 1000);
   if (tf === undefined || bf === undefined) return { ok: false, error: "The Filipino version is too long" };
 
+  let cid: string | null = null;
+  if (catchId !== undefined && catchId !== null && catchId !== "") {
+    if (typeof catchId !== "string" || catchId.length > 60) return { ok: false, error: "Unknown catch" };
+    cid = catchId;
+    aud = "FISHERFOLK"; // a catch belongs to a fisherfolk, so this advisory can only be for one
+  }
+
   return {
     ok: true,
-    data: { title: title.trim(), body: body.trim(), severity: sev, audience: aud, expiresAt: expires, titleFil: tf, bodyFil: bf },
+    data: { title: title.trim(), body: body.trim(), severity: sev, audience: aud, expiresAt: expires, titleFil: tf, bodyFil: bf, catchId: cid },
   };
 }
 
-// Tell everyone the advisory is meant for. Called only when it is published.
-async function notifyAudience(a: { id: string; title: string; body: string; audience: Role | null }): Promise<number> {
-  const recipients = await prisma.user.findMany({
-    where: {
-      status: "ACTIVE",
-      ...(a.audience ? { role: a.audience } : { role: { notIn: ["SUPER_ADMIN" as Role] } }),
-    },
-    select: { id: true },
-  });
-  if (recipients.length > 0) {
-    await prisma.notification.createMany({
-      data: recipients.map((u) => ({
-        userId: u.id,
-        type: "ADVISORY" as const,
-        title: a.title,
-        body: a.body,
-        advisoryId: a.id,
-      })),
+async function catchMissing(catchId: string | null): Promise<boolean> {
+  if (!catchId) return false;
+  return !(await prisma.catchBatch.findUnique({ where: { id: catchId }, select: { id: true } }));
+}
+
+const ADVISORY_SMS_LIFETIME_MS = 48 * 3_600_000; // an advisory with no expiry is stale as a text after 2 days
+
+// Tell everyone the advisory is meant for: an in-app notification for each, and a queued text for each who
+// opted in. Called ONLY when an advisory is published (never for drafts or rejected ones), inside the same
+// transaction as the publish. Both inserts carry unique keys, so even a retried request adds nothing twice.
+//   - about one catch (catchId): only the fisherfolk who logged it
+//   - otherwise: the selected audience (no audience = everyone, e.g. weather: fisherfolk and buyers)
+async function notifyAudience(
+  db: Prisma.TransactionClient,
+  a: {
+    id: string; title: string; body: string; titleFil: string | null; bodyFil: string | null;
+    severity: AdvisorySeverity; audience: Role | null; catchId: string | null; expiresAt: Date | null;
+  }
+): Promise<number> {
+  const pick = { id: true, mobile: true, smsOptIn: true, status: true } as const;
+  let recipients: SmsTarget[];
+  if (a.catchId) {
+    const owner = await db.catchBatch.findUnique({ where: { id: a.catchId }, select: { user: { select: { ...pick, role: true } } } });
+    recipients = owner && owner.user.role === "FISHERFOLK" && owner.user.status === "ACTIVE" ? [owner.user] : [];
+  } else {
+    recipients = await db.user.findMany({
+      where: {
+        status: "ACTIVE",
+        ...(a.audience ? { role: a.audience } : { role: { notIn: ["SUPER_ADMIN" as Role] } }),
+      },
+      select: pick,
     });
   }
+  if (recipients.length === 0) return 0;
+
+  await db.notification.createMany({
+    skipDuplicates: true,
+    data: recipients.map((u) => ({
+      userId: u.id,
+      type: "ADVISORY" as const,
+      title: a.title,
+      body: a.body,
+      advisoryId: a.id,
+      dedupeKey: `advisory:${a.id}`,
+    })),
+  });
+
+  const body = smsAdvisory(a);
+  const staleAt = a.expiresAt ?? new Date(Date.now() + ADVISORY_SMS_LIFETIME_MS);
+  await enqueueSms(
+    db,
+    recipients.map((u) => ({
+      trigger: "ADVISORY_PUBLISHED" as const,
+      user: u,
+      dedupeKey: `advisory:${a.id}:${u.id}`,
+      body,
+      priority: a.severity === "DANGER" ? PRIORITY.ADVISORY_DANGER : PRIORITY.ADVISORY,
+      expiresAt: staleAt,
+      refType: "advisory" as const,
+      refId: a.id,
+    }))
+  );
   return recipients.length;
 }
 
@@ -141,19 +193,26 @@ advisoriesRouter.post("/", requireAuth, requireRole("ADMIN", "SUPER_ADMIN"), asy
     return;
   }
 
+  if (await catchMissing(parsed.data.catchId)) {
+    res.status(400).json({ error: "That catch does not exist" });
+    return;
+  }
+
   const publishNow = role === "SUPER_ADMIN" && req.body?.draft !== true;
   const now = new Date();
-  const advisory = await prisma.advisory.create({
-    data: {
-      ...parsed.data,
-      createdById: userId,
-      ...(publishNow
-        ? { status: "PUBLISHED" as const, publishedAt: now, reviewedById: userId, reviewedAt: now }
-        : { status: "DRAFT" as const }),
-    },
+  const { advisory, notified } = await prisma.$transaction(async (tx) => {
+    const created = await tx.advisory.create({
+      data: {
+        ...parsed.data,
+        createdById: userId,
+        ...(publishNow
+          ? { status: "PUBLISHED" as const, publishedAt: now, reviewedById: userId, reviewedAt: now }
+          : { status: "DRAFT" as const }),
+      },
+    });
+    return { advisory: created, notified: publishNow ? await notifyAudience(tx, created) : 0 };
   });
-
-  const notified = publishNow ? await notifyAudience(advisory) : 0;
+  if (publishNow) kickDispatch();
   res.status(201).json({ ...advisory, notified });
 });
 
@@ -170,6 +229,10 @@ advisoriesRouter.patch("/:id", requireAuth, requireRole("ADMIN", "SUPER_ADMIN"),
   const parsed = readInput(req.body);
   if (!parsed.ok) {
     res.status(400).json({ error: parsed.error });
+    return;
+  }
+  if (await catchMissing(parsed.data.catchId)) {
+    res.status(400).json({ error: "That catch does not exist" });
     return;
   }
 
@@ -252,20 +315,26 @@ advisoriesRouter.post("/:id/review", requireAuth, requireRole("SUPER_ADMIN"), as
   }
 
   const now = new Date();
-  const flipped = await prisma.advisory.updateMany({
-    where: { id, status: "PENDING_REVIEW" },
-    data:
-      action === "PUBLISH"
-        ? { status: "PUBLISHED", publishedAt: now, reviewedById: reviewerId, reviewedAt: now, reviewNote: text }
-        : { status: "REJECTED", reviewedById: reviewerId, reviewedAt: now, reviewNote: text },
+  // Publish, notify and queue the texts in ONE transaction. The conditional update is what makes a repeated
+  // publish request do nothing: only the first one finds the advisory still waiting for review.
+  const decided = await prisma.$transaction(async (tx) => {
+    const flipped = await tx.advisory.updateMany({
+      where: { id, status: "PENDING_REVIEW" },
+      data:
+        action === "PUBLISH"
+          ? { status: "PUBLISHED", publishedAt: now, reviewedById: reviewerId, reviewedAt: now, reviewNote: text }
+          : { status: "REJECTED", reviewedById: reviewerId, reviewedAt: now, reviewNote: text },
+    });
+    if (flipped.count === 0) return null;
+    const row = await tx.advisory.findUniqueOrThrow({ where: { id } });
+    return { updated: row, notified: action === "PUBLISH" ? await notifyAudience(tx, row) : 0 };
   });
-  if (flipped.count === 0) {
+  if (!decided) {
     res.status(409).json({ error: "Only an advisory waiting for review can be decided" });
     return;
   }
-
-  const updated = await prisma.advisory.findUniqueOrThrow({ where: { id } });
-  const notified = action === "PUBLISH" ? await notifyAudience(updated) : 0;
+  const { updated, notified } = decided;
+  if (action === "PUBLISH") kickDispatch();
 
   // tell the author what happened (unless the Super Admin wrote it themselves)
   if (updated.createdById !== reviewerId) {

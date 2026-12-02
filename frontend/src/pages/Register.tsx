@@ -60,6 +60,7 @@ export default function Register() {
   const [password, setPassword] = useState('')
   const [email, setEmail] = useState('')
   const [showEmail, setShowEmail] = useState(false)
+  const [sms, setSms] = useState(false) // opt-in: off unless the person ticks it
   // step 3, fisherfolk
   const [landing, setLanding] = useState<string | null>(null)
   const [boat, setBoat] = useState<Boat | null>(null)
@@ -106,6 +107,7 @@ export default function Register() {
       barangay: barangay.trim(),
       password,
       email: email.trim() || undefined,
+      smsOptIn: sms,
       fisher: role === 'fisherfolk' ? { boat, gear, ground, landing: landingValue! } : undefined,
       buyer: role === 'buyer' ? { businessName: biz.trim(), buyerType: legacyType(kind!), kind: kind!, address: address.trim() } : undefined,
     })
@@ -199,6 +201,13 @@ export default function Register() {
             ) : (
               <button type="button" onClick={() => setShowEmail(true)} className="min-h-12 text-base font-semibold text-teal underline underline-offset-4">{t('reg.email.add')}</button>
             )}
+            <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-md border border-line bg-mint px-4 py-3">
+              <input type="checkbox" checked={sms} onChange={(e) => setSms(e.target.checked)} className="mt-1 h-6 w-6 shrink-0 accent-teal" />
+              <span>
+                <span className="block font-semibold">{t('reg.sms')}</span>
+                <span className="block text-sm text-ink-soft">{t('reg.sms.hint')}</span>
+              </span>
+            </label>
           </>
         )}
 

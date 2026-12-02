@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="88" viewBox="0 0 122 88" role="img">
+  <title>SDG 2 — Zero Hunger</title>
+  <rect x=".5" y=".5" width="121" height="87" rx="10" fill="#EBF5F4" stroke="#BED8D7"/>
+  <path d="M56 9h10" stroke="#F47B61" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke="#087987" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 41h30a15 12 0 0 1-30 0Zm9 12h12m-13-17c-3-3 3-4 0-7m7 7c-3-3 3-4 0-7m7 7c-3-3 3-4 0-7"/>
+  </g>
+  <g fill="#0A2F3C" text-anchor="middle" font-family="system-ui,sans-serif">
+    <text x="61" y="22" font-size="10" font-weight="700">SDG 2</text>
+    <text x="61" y="72" font-size="11" font-weight="600">Zero Hunger</text>
+  </g>
+</svg>

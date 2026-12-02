@@ -6,6 +6,10 @@ import { requireAuth, requireRole } from "../middleware/auth";
 import { normalizeMobile } from "./auth";
 import type { VerificationStatus } from "@prisma/client";
 import { buyerDocsMissing } from "../lib/access";
+import { enqueueSms, kickDispatch, PRIORITY, smsOverview, type SmsTarget } from "../services/smsQueue.service";
+import { runSmsJobs } from "../jobs/smsJobs";
+import { SMS_BUYER_APPROVED, SMS_FISHERFOLK_APPROVED } from "../lib/smsTemplates";
+import type { Prisma } from "@prisma/client";
 import { assess, relativeRate } from "../lib/engine";
 import { PLACEHOLDER, ICE_TEMP_C, MARGIN_LOW, MARGIN_HIGH, type IceLevel } from "../config/shelfLife";
 import type { CatchStatus, NeedStatus, OfferStatus, OrderStatus } from "@prisma/client";
@@ -53,6 +57,38 @@ adminRouter.get("/users", async (req, res) => {
 
 // Approve (ACTIVE) or reject/suspend (SUSPENDED) an account
 // Approve (ACTIVE), reject a buyer application (REJECTED, with a note) or suspend
+// The in-app notice and the queued text for an approval. Both carry the same key, which includes the
+// moment of approval, so the same approval can only ever make one of each (a re-approval after a
+// rejection is a new approval and gets its own).
+async function announceApproval(
+  tx: Prisma.TransactionClient,
+  who: { id: string; role: Role },
+  approvedAt: Date
+): Promise<void> {
+  const u = await tx.user.findUniqueOrThrow({ where: { id: who.id }, select: { id: true, mobile: true, smsOptIn: true, status: true } });
+  const key = `approved:${who.id}:${approvedAt.getTime()}`;
+  const isBuyer = who.role === "BUYER";
+  await tx.notification.createMany({
+    skipDuplicates: true,
+    data: [{
+      userId: who.id,
+      type: "SYSTEM",
+      dedupeKey: key,
+      title: "Application approved",
+      body: isBuyer ? "You can now post needs and receive offers." : "You can now connect with buyers.",
+    }],
+  });
+  await enqueueSms(tx, [{
+    trigger: isBuyer ? "BUYER_APPROVED" : "FISHERFOLK_APPROVED",
+    user: u as SmsTarget,
+    dedupeKey: key,
+    body: isBuyer ? SMS_BUYER_APPROVED : SMS_FISHERFOLK_APPROVED,
+    priority: PRIORITY.APPROVAL,
+    refType: "user",
+    refId: who.id,
+  }]);
+}
+
 adminRouter.patch("/users/:id/status", async (req, res) => {
   const { userId, role: callerRole } = res.locals.auth as { userId: string; role: Role };
   const { status, note } = req.body ?? {};
@@ -98,6 +134,25 @@ adminRouter.patch("/users/:id/status", async (req, res) => {
     return;
   }
 
+  // A buyer's first approval: save it, notify them and queue ONE text, all in one transaction.
+  // The conditional update means a repeated (or simultaneous) approval changes nothing and sends nothing.
+  if (found.role === "BUYER" && status === "ACTIVE" && found.verificationStatus !== "APPROVED") {
+    const approvedAt = new Date();
+    const approved = await prisma.$transaction(async (tx) => {
+      const flipped = await tx.user.updateMany({
+        where: { id, verificationStatus: { not: "APPROVED" } },
+        data: { status: "ACTIVE", statusNote: null, verificationStatus: "APPROVED", verifiedAt: approvedAt, verifiedById: userId },
+      });
+      if (flipped.count === 0) return false;
+      await tx.verificationReview.create({ data: { userId: id, reviewerId: userId, action: "APPROVE", note: null } });
+      await announceApproval(tx, { id, role: "BUYER" }, approvedAt);
+      return true;
+    });
+    if (approved) kickDispatch();
+    res.json(await prisma.user.findUnique({ where: { id }, omit: { passwordHash: true } }));
+    return;
+  }
+
   const updated = await prisma.user.update({
     where: { id },
     data: {
@@ -111,8 +166,8 @@ adminRouter.patch("/users/:id/status", async (req, res) => {
     omit: { passwordHash: true },
   });
 
-  // tell the buyer about the decision on their application
-  if (found.role === "BUYER" && found.status !== status && (status === "ACTIVE" || status === "REJECTED")) {
+  // tell the buyer their application was not approved (an approval is announced above, once)
+  if (found.role === "BUYER" && found.status !== status && status === "REJECTED") {
     await prisma.notification.create({
       data: {
         userId: id,
@@ -171,6 +226,7 @@ adminRouter.post("/users/:id/review", async (req, res) => {
   }
 
   const next = REVIEW_ACTIONS[act];
+  const approvedAt = new Date();
   const result = await prisma.$transaction(async (tx) => {
     // only an application that is waiting can be decided, and only once
     const flipped = await tx.user.updateMany({
@@ -178,7 +234,7 @@ adminRouter.post("/users/:id/review", async (req, res) => {
       data: {
         verificationStatus: next,
         statusNote: act === "APPROVE" ? null : text,
-        verifiedAt: act === "APPROVE" ? new Date() : null,
+        verifiedAt: act === "APPROVE" ? approvedAt : null,
         verifiedById: act === "APPROVE" ? reviewerId : null,
         // buyers also move their account status; fisherfolk stay ACTIVE so they can keep logging catches
         ...(found.role === "BUYER"
@@ -189,20 +245,21 @@ adminRouter.post("/users/:id/review", async (req, res) => {
     if (flipped.count === 0) return null;
 
     await tx.verificationReview.create({ data: { userId: id, reviewerId, action: act, note: text } });
-    await tx.notification.create({
-      data: {
-        userId: id,
-        type: "SYSTEM",
-        title:
-          act === "APPROVE" ? "Application approved" : act === "REQUEST_CORRECTION" ? "Correction needed" : "Application not approved",
-        body:
-          act === "APPROVE"
-            ? found.role === "FISHERFOLK"
-              ? "You can now connect with buyers."
-              : "You can now post needs and receive offers."
-            : text ?? "",
-      },
-    });
+    if (act === "APPROVE") {
+      // fisherfolk: this is what opens Mamimili (the access check reads verificationStatus). Buyers: they can post needs.
+      // Notification and text are made here, in the same transaction, and only for an approval. Corrections and
+      // rejections get the in-app notice but never a text.
+      await announceApproval(tx, { id, role: found.role }, approvedAt);
+    } else {
+      await tx.notification.create({
+        data: {
+          userId: id,
+          type: "SYSTEM",
+          title: act === "REQUEST_CORRECTION" ? "Correction needed" : "Application not approved",
+          body: text ?? "",
+        },
+      });
+    }
     return tx.user.findUnique({ where: { id }, omit: { passwordHash: true } });
   });
 
@@ -210,6 +267,7 @@ adminRouter.post("/users/:id/review", async (req, res) => {
     res.status(409).json({ error: "Only an application waiting for review can be decided" });
     return;
   }
+  if (act === "APPROVE") kickDispatch();
   res.json(result);
 });
 
@@ -847,4 +905,15 @@ adminRouter.patch("/needs/:id/cancel", async (req, res) => {
     return;
   }
   res.json(result.need);
+});
+
+// ---------- SMS alerts (TextBee) ----------
+// What was queued, sent, delivered, failed or skipped, and how much of the plan is used.
+adminRouter.get("/sms", async (_req, res) => {
+  res.json(await smsOverview());
+});
+
+// Run the SMS job now instead of waiting for the timer (Super Admin). Handy for a demo.
+adminRouter.post("/sms/run", requireRole("SUPER_ADMIN"), async (_req, res) => {
+  res.json(await runSmsJobs());
 });

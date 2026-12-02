@@ -7,21 +7,20 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-087987?style=for-the-badge&logo=react&logoColor=white&labelColor=0A2F3C" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-6-087987?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-8-087987?style=for-the-badge&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
-  <img src="https://img.shields.io/badge/Tailwind-4-087987?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
-  <img src="https://img.shields.io/badge/Express-5-087987?style=for-the-badge&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express 5">
-  <img src="https://img.shields.io/badge/Prisma-7-087987?style=for-the-badge&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
-  <img src="https://img.shields.io/badge/PostgreSQL-Supabase-087987?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL on Supabase">
+  <img src="https://img.shields.io/badge/React-19-087987?style=flat-square&logo=react&logoColor=white&labelColor=0A2F3C" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-6-087987?style=flat-square&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-8-087987?style=flat-square&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind-4-087987?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Express-5-087987?style=flat-square&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express 5">
+  <img src="https://img.shields.io/badge/Prisma-7-087987?style=flat-square&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
+  <img src="https://img.shields.io/badge/PostgreSQL-Supabase-087987?style=flat-square&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL on Supabase">
 </p>
 
 <p align="center">
-  <a href="https://github.com/JayDimatulac/lambat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/JayDimatulac/lambat/ci.yml?style=for-the-badge&label=CI&labelColor=0A2F3C&color=3DB86B" alt="CI status"></a>
-  <img src="https://img.shields.io/github/license/JayDimatulac/lambat?style=for-the-badge&labelColor=0A2F3C&color=F47B61" alt="MIT license">
-  <img src="https://img.shields.io/badge/Deployed_on-Render-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="Deployed on Render">
-  <img src="https://img.shields.io/badge/Languages-EN_%7C_FIL-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="English and Filipino">
-  <img src="https://img.shields.io/badge/SDG-1_%C2%B7_2_%C2%B7_12_%C2%B7_14-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="SDGs 1, 2, 12, 14">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F47B61?style=flat-square&labelColor=0A2F3C" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Deployed_on-Render-F47B61?style=flat-square&labelColor=0A2F3C" alt="Deployed on Render">
+  <img src="https://img.shields.io/badge/Languages-EN_%7C_FIL-F47B61?style=flat-square&labelColor=0A2F3C" alt="English and Filipino">
+  <img src="https://img.shields.io/badge/SDG-1_%C2%B7_2_%C2%B7_12_%C2%B7_14-F47B61?style=flat-square&labelColor=0A2F3C" alt="SDGs 1, 2, 12, 14">
 </p>
 
 <p align="center">
@@ -36,7 +35,7 @@
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="project-overview"></a>
-<h3 align="center">🌊 Project Overview</h3>
+<h3 align="center">Project Overview</h3>
 
 <p align="center"><sub>From catch to value, before it becomes a loss</sub></p>
 
@@ -46,14 +45,18 @@ Fisherfolk can input basic catch and storage details such as species, catch time
 
 When a catch becomes at risk or its value for the fresh market declines, LAMBAT can help fisherfolk find potential buyers, redistribute surplus catch, or explore applicable value-added product pathways such as dried fish, bagoong, smoked fish, or other suitable processed products. The platform also provides weather and sea-condition alerts, notifications, and catch/loss analytics to support better post-catch management.
 
-Rather than simply predicting spoilage, LAMBAT connects risk assessment with practical value-recovery options:
-
 <p align="center"><b>Monitor → Assess → Warn → Recommend → Sell / Redistribute / Add Value → Analyze</b></p>
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+> [!IMPORTANT]
+> Shelf-life and spoilage estimates are guidance only. They do not replace proper food-safety inspection, and value-added suggestions remain subject to applicable quality and food-safety requirements.
 
 <a name="objectives"></a>
-<h3 align="center">🎯 Objectives</h3>
+<h4 align="center">Objectives</h4>
+
+<details>
+<summary><b>Read the 8 project objectives</b></summary>
+
+<br>
 
 1. To estimate the remaining marketable period of caught fish/seafood using relevant factors such as species, catch time, and storage conditions.
 2. To assess spoilage risk using AI-assisted analysis of factors such as species, elapsed time, temperature, ice condition, and storage method.
@@ -64,9 +67,13 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 7. To provide accessible notifications and low-connectivity support, including SMS where feasible, for fisherfolk with limited internet access.
 8. To provide catch and loss analytics to help users and administrators understand patterns in catch handling, sales, redistribution, and recorded losses.
 
+</details>
+
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">🌍 Global Goals and Alignment</h3>
+<h3 align="center">Global Goals and Beneficiaries</h3>
+
+<p align="center"><sub>Who LAMBAT serves, and the goals it supports</sub></p>
 
 <p align="center">
   <img src="docs/lambat-sdg-1.svg" width="200" alt="SDG 1 — No Poverty">
@@ -74,11 +81,6 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
   <img src="docs/lambat-sdg-12.svg" width="200" alt="SDG 12 — Responsible Consumption and Production">
   <img src="docs/lambat-sdg-14.svg" width="200" alt="SDG 14 — Life Below Water">
 </p>
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
-
-<a name="project beneficiaries"></a>
-<h3 align="center">🤝 Project Beneficiaries</h3>
 
 ![Small-scale fisherfolk reduce post-catch losses. Coastal communities benefit from improved income and food availability. Buyers, fish ports (bagsakan), and cooperatives gain access to available catch.](./docs/lambat-beneficiaries.svg)
 
@@ -159,120 +161,60 @@ Rather than simply predicting spoilage, LAMBAT connects risk assessment with pra
 <details>
 <summary><b>Read the full feature descriptions</b></summary>
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+<br>
 
-<h3 align="center">🧭 Overview of the Sections</h3>
-<!-- TODO: Rename/add/remove sections to match the actual pages of your app, and replace the image files -->
+- **Smart Catch Shelf-Life Estimator** – Estimates the remaining marketable period of caught fish/seafood based on species, catch time, storage method, ice condition, temperature, heat exposure, and other recorded storage conditions.
+- **AI Spoilage Risk Prediction** – Assesses the relative spoilage risk of a catch and provides a risk level, contributing factors, and recommended actions.
+- **Surplus Redistribution & Buyer Matching** – Connects at-risk or surplus catch with potential nearby buyers, fish ports (bagsakan), cooperatives, and eligible redistribution organizations based on species, quantity, location, and urgency.
+- **Value-Added Product Recommendation** – Suggests value-added pathways such as dried fish, bagoong, smoked fish, or other processed products based on species, quantity, condition, and available product options.
+- **Catch Action Center** – Provides clear next-step recommendations based on the catch's current status: Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.
+- **Weather & Sea-Condition Alerts** – Provides typhoon warnings, strong winds, heavy rainfall, and rough sea conditions to support awareness and planning.
+- **SMS & Low-Connectivity Support** – Sends important notifications such as catch-risk alerts, weather warnings, buyer responses, and redistribution updates through SMS where feasible.
+- **Catch & Loss Analytics Dashboard (Admin)** – Provides summaries of registered catches, quantities sold, redistributed catch, recorded losses, risk levels, affected species, storage patterns, and other post-catch trends.
 
-<h4 align="center">Home</h4>
-
-Serves as the main landing page that provides an overview of the system and quick access to its key features.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Home page (portrait/mobile view works best)
-  Save it as  : src/assets/Home.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/Home.png" width="180">
-</p>
--->
-
-<h4 align="center">Catch Registration</h4>
-
-Allows fisherfolk to input catch and storage details such as species, catch time, quantity, storage method, ice condition, and temperature.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Catch Registration page
-  Save it as  : src/assets/Catch.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/Catch.png" width="180">
-</p>
--->
-
-<h4 align="center">Catch Action Center</h4>
-
-Shows the estimated shelf life, spoilage risk level, and recommended next steps for each registered catch.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Catch Action Center page
-  Save it as  : src/assets/ActionCenter.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/ActionCenter.png" width="180">
-</p>
--->
-
-<h4 align="center">Buyers & Redistribution</h4>
-
-Connects at-risk or surplus catch with potential buyers, fish ports, cooperatives, and redistribution organizations.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Buyers & Redistribution page
-  Save it as  : src/assets/Buyers.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/Buyers.png" width="180">
-</p>
--->
-
-<h4 align="center">Alerts</h4>
-
-Displays weather and sea-condition alerts and notifications.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Weather & Sea-Condition Alerts page
-  Save it as  : src/assets/Alerts.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/Alerts.png" width="180">
-</p>
--->
-
-<h4 align="center">Analytics</h4>
-
-Provides summaries and trends on catches, sales, redistribution, and recorded losses.
-
-<!--
-  TODO: Add the image below.
-  What to add : Screenshot of the Analytics dashboard
-  Save it as  : src/assets/Analytics.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/Analytics.png" width="180">
-</p>
--->
+</details>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-<h3 align="center">⚙️ System Architecture</h3>
+<h3 align="center">How LAMBAT Works</h3>
 
-<!--
-  TODO: Add the image below.
-  What to add : System architecture diagram
-  Save it as  : src/assets/architecture.png
-  Then        : delete the comment wrapper (first line "open comment" and last line "close comment" of this block) so the image shows.
-<p align="center">
-  <img src="src/assets/architecture.png" width="600">
-</p>
--->
+<p align="center"><sub>The flow of a catch, and the data behind it</sub></p>
 
-<h3 align="center">🔀 Flowchart</h3>
+<h4 align="center">Flowchart</h4>
 
 <p align="center">
   <img src="frontend/src/assets/flowchart.png" width="600" alt="LAMBAT flowchart">
 </p>
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
-
-<h3 align="center">🧩 Database Design</h3>
+<h4 align="center">Database Design</h4>
 
 ![LAMBAT Entity Relationship Diagram](./docs/uml/lambat-erd.svg)
+
+<details>
+<summary><b>App sections at a glance</b></summary>
+
+<br>
+
+<!--
+  TODO: Add screenshots.
+  Save them as src/assets/Home.png, Catch.png, ActionCenter.png, Buyers.png, Alerts.png, Analytics.png
+  Then add an image under each row, e.g. <img src="src/assets/Home.png" width="180">
+-->
+
+<div align="center">
+
+| Section | What it does |
+|---|---|
+| **Home** | Main landing page with an overview of the system and quick access to key features |
+| **Catch Registration** | Lets fisherfolk enter species, catch time, quantity, storage method, ice condition, and temperature |
+| **Catch Action Center** | Shows the estimated shelf life, spoilage risk level, and recommended next steps for each catch |
+| **Buyers & Redistribution** | Connects at-risk or surplus catch with buyers, fish ports, cooperatives, and redistribution organizations |
+| **Alerts** | Displays weather and sea-condition alerts and notifications |
+| **Analytics** | Summaries and trends on catches, sales, redistribution, and recorded losses |
+
+</div>
+
+</details>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
@@ -285,20 +227,26 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
   <img src="docs/lambat-stack.svg" width="100%" alt="LAMBAT technology stack, from the Boat (frontend) down to the Depths (database)">
 </p>
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+> [!IMPORTANT]
+> The AI only explains verified data. It does not decide food safety, invent processing procedures, or replace official advisories.
+
+<details>
+<summary><b>Stack details by layer</b></summary>
+
+<br>
 
 <h4 align="center">The Boat · Frontend</h4>
 
 <p align="center"><sub>Where fisherfolk register catches, read assessments, and act on them</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-087987?style=for-the-badge&logo=react&logoColor=white&labelColor=0A2F3C" alt="React">
-  <img src="https://img.shields.io/badge/TypeScript-087987?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-087987?style=for-the-badge&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
-  <img src="https://img.shields.io/badge/Tailwind_CSS_4-087987?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
-  <img src="https://img.shields.io/badge/React_Router-087987?style=for-the-badge&logo=reactrouter&logoColor=white&labelColor=0A2F3C" alt="React Router">
-  <img src="https://img.shields.io/badge/IndexedDB-087987?style=for-the-badge&labelColor=0A2F3C" alt="IndexedDB">
-  <img src="https://img.shields.io/badge/i18n-EN_%7C_FIL-087987?style=for-the-badge&labelColor=0A2F3C" alt="Custom i18n, English and Filipino">
+  <img src="https://img.shields.io/badge/React-087987?style=flat-square&logo=react&logoColor=white&labelColor=0A2F3C" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-087987?style=flat-square&logo=typescript&logoColor=white&labelColor=0A2F3C" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-087987?style=flat-square&logo=vite&logoColor=white&labelColor=0A2F3C" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-087987?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0A2F3C" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/React_Router-087987?style=flat-square&logo=reactrouter&logoColor=white&labelColor=0A2F3C" alt="React Router">
+  <img src="https://img.shields.io/badge/IndexedDB-087987?style=flat-square&labelColor=0A2F3C" alt="IndexedDB">
+  <img src="https://img.shields.io/badge/i18n-EN_%7C_FIL-087987?style=flat-square&labelColor=0A2F3C" alt="Custom i18n, English and Filipino">
 </p>
 
 <p align="center"><sub>
@@ -311,30 +259,28 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 <p align="center"><sub>Where fisherfolk without internet are still reached</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TextBee-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="TextBee">
-  <img src="https://img.shields.io/badge/OTP-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="OTP">
-  <img src="https://img.shields.io/badge/Login_2FA-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="Login 2FA">
-  <img src="https://img.shields.io/badge/SMS_Catch_Reports-F47B61?style=for-the-badge&labelColor=0A2F3C" alt="SMS catch reports">
+  <img src="https://img.shields.io/badge/TextBee-F47B61?style=flat-square&labelColor=0A2F3C" alt="TextBee">
+  <img src="https://img.shields.io/badge/OTP-F47B61?style=flat-square&labelColor=0A2F3C" alt="OTP">
+  <img src="https://img.shields.io/badge/Login_2FA-F47B61?style=flat-square&labelColor=0A2F3C" alt="Login 2FA">
+  <img src="https://img.shields.io/badge/SMS_Catch_Reports-F47B61?style=flat-square&labelColor=0A2F3C" alt="SMS catch reports">
 </p>
 
 <p align="center"><sub>
-  TextBee is the SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting.
+  TextBee is the SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting.<br>
+  It sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (<code>SMS_DRY_RUN=true</code>).
 </sub></p>
-
-> [!NOTE]
-> TextBee sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (`SMS_DRY_RUN=true`).
 
 <h4 align="center">The Shore · Backend</h4>
 
 <p align="center"><sub>Where every request is checked, processed, and stored</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-0E9AA7?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0A2F3C" alt="Node.js">
-  <img src="https://img.shields.io/badge/Express-0E9AA7?style=for-the-badge&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express">
-  <img src="https://img.shields.io/badge/Prisma_7-0E9AA7?style=for-the-badge&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
-  <img src="https://img.shields.io/badge/JWT-0E9AA7?style=for-the-badge&logo=jsonwebtokens&logoColor=white&labelColor=0A2F3C" alt="JWT">
-  <img src="https://img.shields.io/badge/bcrypt-0E9AA7?style=for-the-badge&labelColor=0A2F3C" alt="bcrypt">
-  <img src="https://img.shields.io/badge/Role--Based_Access-0E9AA7?style=for-the-badge&labelColor=0A2F3C" alt="Role-based access control">
+  <img src="https://img.shields.io/badge/Node.js-0E9AA7?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=0A2F3C" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express-0E9AA7?style=flat-square&logo=express&logoColor=white&labelColor=0A2F3C" alt="Express">
+  <img src="https://img.shields.io/badge/Prisma_7-0E9AA7?style=flat-square&logo=prisma&logoColor=white&labelColor=0A2F3C" alt="Prisma 7">
+  <img src="https://img.shields.io/badge/JWT-0E9AA7?style=flat-square&logo=jsonwebtokens&logoColor=white&labelColor=0A2F3C" alt="JWT">
+  <img src="https://img.shields.io/badge/bcrypt-0E9AA7?style=flat-square&labelColor=0A2F3C" alt="bcrypt">
+  <img src="https://img.shields.io/badge/Role--Based_Access-0E9AA7?style=flat-square&labelColor=0A2F3C" alt="Role-based access control">
 </p>
 
 <p align="center"><sub>
@@ -347,9 +293,9 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
 <p align="center"><sub>Where risk is calculated first, then explained in plain language</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Spoilage--Budget_Engine-3DB86B?style=for-the-badge&logoColor=0A2F3C&labelColor=0A2F3C" alt="Rule-based spoilage-budget engine">
-  <img src="https://img.shields.io/badge/Gemini_API-3DB86B?style=for-the-badge&logo=googlegemini&logoColor=0A2F3C&labelColor=0A2F3C" alt="Gemini API">
-  <img src="https://img.shields.io/badge/scikit--learn-planned-2B2F36?style=for-the-badge&logo=scikitlearn&logoColor=3DB86B&labelColor=0A2F3C" alt="scikit-learn, planned">
+  <img src="https://img.shields.io/badge/Spoilage--Budget_Engine-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Rule-based spoilage-budget engine">
+  <img src="https://img.shields.io/badge/Gemini_API-3DB86B?style=flat-square&logo=googlegemini&logoColor=0A2F3C&labelColor=0A2F3C" alt="Gemini API">
+  <img src="https://img.shields.io/badge/scikit--learn-planned-2B2F36?style=flat-square&logo=scikitlearn&logoColor=3DB86B&labelColor=0A2F3C" alt="scikit-learn, planned">
 </p>
 
 <p align="center"><sub>
@@ -358,45 +304,31 @@ Provides summaries and trends on catches, sales, redistribution, and recorded lo
   scikit-learn (Python) is planned for ML spoilage prediction, trained on synthetic data from literature parameters.
 </sub></p>
 
-> [!IMPORTANT]
-> The AI only explains verified data. It does not decide food safety, invent processing procedures, or replace official advisories.
-
 <h4 align="center">The Depths · Database</h4>
 
 <p align="center"><sub>Where every catch, offer, order, and loss is kept</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PostgreSQL-0A5A66?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Supabase-0A5A66?style=for-the-badge&logo=supabase&logoColor=white&labelColor=0A2F3C" alt="Supabase">
+  <img src="https://img.shields.io/badge/PostgreSQL-0A5A66?style=flat-square&logo=postgresql&logoColor=white&labelColor=0A2F3C" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Supabase-0A5A66?style=flat-square&logo=supabase&logoColor=white&labelColor=0A2F3C" alt="Supabase">
 </p>
-
-<p align="center"><sub>Hosted relational database on Supabase</sub></p>
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <h4 align="center">The Toolbox · Development Tools</h4>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VS_Code-087987?style=for-the-badge&logo=visualstudiocode&logoColor=white&labelColor=0A2F3C" alt="VS Code">
-  <img src="https://img.shields.io/badge/Git-F47B61?style=for-the-badge&logo=git&logoColor=0A2F3C&labelColor=0A2F3C" alt="Git">
-  <img src="https://img.shields.io/badge/GitHub-F47B61?style=for-the-badge&logo=github&logoColor=0A2F3C&labelColor=0A2F3C" alt="GitHub">
-  <img src="https://img.shields.io/badge/npm-3DB86B?style=for-the-badge&logo=npm&logoColor=0A2F3C&labelColor=0A2F3C" alt="npm">
-  <img src="https://img.shields.io/badge/PowerShell-087987?style=for-the-badge&logo=powershell&logoColor=white&labelColor=0A2F3C" alt="PowerShell">
+  <img src="https://img.shields.io/badge/VS_Code-087987?style=flat-square&logo=visualstudiocode&logoColor=white&labelColor=0A2F3C" alt="VS Code">
+  <img src="https://img.shields.io/badge/Git-F47B61?style=flat-square&logo=git&logoColor=0A2F3C&labelColor=0A2F3C" alt="Git">
+  <img src="https://img.shields.io/badge/GitHub-F47B61?style=flat-square&logo=github&logoColor=0A2F3C&labelColor=0A2F3C" alt="GitHub">
+  <img src="https://img.shields.io/badge/npm-3DB86B?style=flat-square&logo=npm&logoColor=0A2F3C&labelColor=0A2F3C" alt="npm">
+  <img src="https://img.shields.io/badge/PowerShell-087987?style=flat-square&logo=powershell&logoColor=white&labelColor=0A2F3C" alt="PowerShell">
 </p>
 
 <p align="center"><sub>
-  VS Code for editing, Git and GitHub for version control and collaboration, npm for packages, and PowerShell for commands and scripts.<br>
   Prisma scripts seed and inspect accounts (<code>create-admin.ts</code>, <code>list-users.ts</code>).
 </sub></p>
 
-<h4 align="center">Project Structure</h4>
+</details>
 
-```text
-lambat/
-├── Frontend/   # React + TypeScript + Vite app
-├── Backend/    # Express + Prisma API
-└── docs/       # Banner, dividers, and diagrams
-```
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="getting-started"></a>
@@ -431,8 +363,6 @@ Copy-Item .env.example .env
 npm run dev                        # app on http://localhost:5173
 ```
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
-
 <h4 align="center">Prerequisites</h4>
 
 <div align="center">
@@ -448,15 +378,10 @@ npm run dev                        # app on http://localhost:5173
 
 </div>
 
-Check your versions:
+<details>
+<summary><b>Full walkthrough: 8 waypoints from clone to first catch</b></summary>
 
-```powershell
-node -v
-npm -v
-git --version
-```
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+<br>
 
 <h4 align="center">
   <img src="https://img.shields.io/badge/WAYPOINT_01-087987?style=flat-square&labelColor=0A2F3C" alt="Waypoint 01"><br>
@@ -519,7 +444,7 @@ npm install
 
 <p align="center"><sub>Set your bearings</sub></p>
 
-Copy the template files and fill them in.
+Copy the template files and fill them in. Every variable is explained in the **Environment variable reference** below.
 
 ```powershell
 cd Backend
@@ -533,47 +458,6 @@ On macOS or Linux, use `cp .env.example .env` instead.
 
 > [!WARNING]
 > Never commit `.env` files. Make sure both are listed in `.gitignore`, and only commit the `.env.example` templates.
-
-<details>
-<summary><b>Environment variable reference</b></summary>
-
-<br>
-
-**Backend variables** (`Backend/.env`)
-
-<div align="center">
-
-| Variable | Required | Description |
-|---|---|---|
-| `DATABASE_URL` | Yes | Pooled Supabase connection string (port `6543`) used by the API |
-| `DIRECT_URL` | Yes | Direct or session connection string (port `5432`) used by migrations |
-| `JWT_SECRET` | Yes | Long random string that signs login tokens |
-| `PORT` | No | API port, defaults to `4000` |
-| `CLIENT_URL` | Yes | Frontend origin allowed by CORS, e.g. `http://localhost:5173` |
-| `GEMINI_API_KEY` | Optional | Enables "Why this?", the Catch Action Center advisor, the Value-Added Processing Guide, and AI Weather Explanation |
-| `TEXTBEE_API_KEY` | Optional | TextBee API key for SMS |
-| `TEXTBEE_DEVICE_ID` | Optional | ID of the Android device registered in TextBee |
-| `SMS_DRY_RUN` | No | `true` logs SMS to the console instead of sending (keep `true` in development) |
-
-</div>
-
-**Frontend variables** (`Frontend/.env`)
-
-<div align="center">
-
-| Variable | Required | Description |
-|---|---|---|
-| `VITE_API_URL` | Yes | Backend base URL, e.g. `http://localhost:4000` |
-
-</div>
-
-Generate a strong `JWT_SECRET`:
-
-```powershell
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
-```
-
-</details>
 
 <h4 align="center">
   <img src="https://img.shields.io/badge/WAYPOINT_05-F47B61?style=flat-square&labelColor=0A2F3C" alt="Waypoint 05"><br>
@@ -593,11 +477,7 @@ npx prisma db seed
 
 The shelf-life engine and the Value-Added Processing Guide read from the `Species` and `ProcessingGuide` tables, so the seed step is what makes estimates and recommendations work on a fresh database.
 
-To inspect your data in the browser:
-
-```powershell
-npx prisma studio
-```
+To inspect your data in the browser, run `npx prisma studio`.
 
 > [!NOTE]
 > `npx prisma db seed` needs a seed entry configured for Prisma. If yours runs as a plain script, use `npx tsx prisma/seed.ts` instead.
@@ -675,9 +555,55 @@ Open `http://localhost:5173` in your browser.
 
 </div>
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+</details>
 
-<h4 align="center">Optional: Turn On the AI Lookout</h4>
+<details>
+<summary><b>Environment variable reference</b></summary>
+
+<br>
+
+**Backend variables** (`Backend/.env`)
+
+<div align="center">
+
+| Variable | Required | Description |
+|---|---|---|
+| `DATABASE_URL` | Yes | Pooled Supabase connection string (port `6543`) used by the API |
+| `DIRECT_URL` | Yes | Direct or session connection string (port `5432`) used by migrations |
+| `JWT_SECRET` | Yes | Long random string that signs login tokens |
+| `PORT` | No | API port, defaults to `4000` |
+| `CLIENT_URL` | Yes | Frontend origin allowed by CORS, e.g. `http://localhost:5173` |
+| `GEMINI_API_KEY` | Optional | Enables "Why this?", the Catch Action Center advisor, the Value-Added Processing Guide, and AI Weather Explanation |
+| `TEXTBEE_API_KEY` | Optional | TextBee API key for SMS |
+| `TEXTBEE_DEVICE_ID` | Optional | ID of the Android device registered in TextBee |
+| `SMS_DRY_RUN` | No | `true` logs SMS to the console instead of sending (keep `true` in development) |
+
+</div>
+
+**Frontend variables** (`Frontend/.env`)
+
+<div align="center">
+
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_API_URL` | Yes | Backend base URL, e.g. `http://localhost:4000` |
+
+</div>
+
+Generate a strong `JWT_SECRET`:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+</details>
+
+<details>
+<summary><b>Optional: turn on the AI Lookout and real SMS</b></summary>
+
+<br>
+
+**AI explanations (Gemini)**
 
 1. Create a key at [Google AI Studio](https://aistudio.google.com).
 2. Add it to `Backend/.env`:
@@ -690,7 +616,7 @@ GEMINI_API_KEY="your-key-here"
 
 Without a key, the rule-based spoilage-budget engine still produces shelf-life and risk estimates. Only the plain-language explanations are unavailable.
 
-<h4 align="center">Optional: Turn On Real SMS</h4>
+**Real SMS (TextBee)**
 
 1. Create a [TextBee](https://textbee.dev) account and install the TextBee app on an Android phone.
 2. Register the device and copy your API key and device ID.
@@ -704,10 +630,10 @@ SMS_DRY_RUN=false
 
 4. Keep the phone powered on and connected, since TextBee sends messages through it.
 
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
+</details>
 
 <details>
-<summary><b>Available scripts</b></summary>
+<summary><b>Scripts and daily workflow</b></summary>
 
 <br>
 
@@ -740,14 +666,7 @@ SMS_DRY_RUN=false
 
 </div>
 
-</details>
-
-<details>
-<summary><b>After pulling new changes</b></summary>
-
-<br>
-
-Run these whenever a teammate's work lands on `main`:
+**After pulling new changes**
 
 ```powershell
 git pull
@@ -763,14 +682,7 @@ npm install
 
 Then restart both dev servers.
 
-</details>
-
-<details>
-<summary><b>Reset the development database</b></summary>
-
-<br>
-
-If your local schema drifts or a migration fails midway:
+**Reset the development database**
 
 ```powershell
 cd Backend
@@ -779,14 +691,7 @@ npx prisma migrate reset
 
 This drops all tables, re-applies every migration, and runs the seed. Use it only on the development project, never on `lambat-prod`.
 
-</details>
-
-<details>
-<summary><b>Quality checks</b></summary>
-
-<br>
-
-Run these before opening a pull request. CI runs the same checks.
+**Before opening a pull request**
 
 ```powershell
 cd Frontend
@@ -797,12 +702,7 @@ cd ..\Backend
 npm run build
 ```
 
-</details>
-
-<details>
-<summary><b>Team workflow</b></summary>
-
-<br>
+**Team workflow**
 
 1. Branch from `main`: `git checkout -b feature/short-description`
 2. Keep commits small, with clear messages.
@@ -854,12 +754,10 @@ LAMBAT is deployed on Render with a separate production database.
 
 <h3 align="center">User Guide</h3>
 
-<p align="center"><sub>Three steps to a registered catch, and where to look when the weather turns</sub></p>
+<p align="center"><sub>From first catch to next step, and how admins keep it running</sub></p>
 <!-- TODO: Adjust the steps to match your actual pages and buttons -->
 
 <h4 align="center">For Fisherfolk</h4>
-
-<h5 align="center">Register a Catch</h5>
 
 <table align="center">
   <tr>
@@ -887,39 +785,24 @@ LAMBAT is deployed on Render with a separate production database.
   </tr>
 </table>
 
-<h5 align="center">Stay Informed</h5>
-
 <table align="center">
   <tr>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/CHECK-ALERTS-087987?style=flat-square&labelColor=0A2F3C" alt="Check alerts"><br><br>
-      <b>Check Alerts</b><br><br>
-      <sub>View weather and sea-condition alerts before going out to sea.</sub>
+      <img src="https://img.shields.io/badge/STAY-INFORMED-087987?style=flat-square&labelColor=0A2F3C" alt="Stay informed"><br><br>
+      <b>Alerts and Notifications</b><br><br>
+      <sub>Check weather and sea-condition alerts before going out to sea, and enable notifications to receive catch-risk alerts, including via SMS where available.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/ENABLE-NOTIFICATIONS-F47B61?style=flat-square&labelColor=0A2F3C" alt="Enable notifications"><br><br>
-      <b>Enable Notifications</b><br><br>
-      <sub>Receive catch-risk alerts and updates, including via SMS where available.</sub>
+      <img src="https://img.shields.io/badge/FOR-ADMIN-3DB86B?style=flat-square&labelColor=0A2F3C" alt="For admin"><br><br>
+      <b>Admin Dashboard</b><br><br>
+      <sub>Review registered catches, risk levels, sales, redistribution, and recorded losses, and use the analytics to support better planning.</sub>
       <br><br>
     </td>
   </tr>
 </table>
-
-<h4 align="center">For Admin</h4>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ADMIN-DASHBOARD-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Admin dashboard">
-</p>
-
-<p align="center"><sub>
-  Review registered catches, risk levels, sales, redistribution, and recorded losses.<br>
-  Use the analytics to understand post-catch loss patterns and support better planning.
-</sub></p>
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <h3 align="center">Recommendations</h3>
 
@@ -997,8 +880,6 @@ LAMBAT is deployed on Render with a separate production database.
   </tr>
 </table>
 
-<h4 align="center">Course</h4>
-
 <p align="center">
   <img src="https://img.shields.io/badge/IT_314-Web_System_and_Technologies-087987?style=flat-square&labelColor=0A2F3C" alt="IT 314: Web System and Technologies">
   <img src="https://img.shields.io/badge/BS_Computer_Science-Third_Year_%C2%B7_CS_3104-F47B61?style=flat-square&labelColor=0A2F3C" alt="BS Computer Science, Third Year, CS 3104">
@@ -1013,19 +894,8 @@ LAMBAT is deployed on Render with a separate production database.
 </p>
 
 <p align="center"><sub>
-  LAMBAT is open source under the <a href="LICENSE">MIT License</a>.<br>
-  You may use, copy, modify, and distribute it, as long as the copyright notice and license text stay with it.
+  LAMBAT is open source under the <a href="LICENSE">MIT License</a>. Third-party services and libraries, such as Supabase, Gemini, and TextBee, keep their own licenses and terms.<br>
+  Copyright &copy; 2026 John Joseph S. Dimatulac, Niela Alena V. De Gracia, and Chloe Yzabelle M. Gonzaga
 </sub></p>
-
-<p align="center"><sub>
-  The software is provided as is, without warranty. Shelf-life and spoilage estimates are guidance only<br>
-  and do not replace proper food-safety inspection.
-</sub></p>
-
-<p align="center"><sub>
-  Third-party services and libraries, such as Supabase, Gemini, and TextBee, keep their own licenses and terms.
-</sub></p>
-
-<p align="center"><sub>Copyright &copy; 2026 John Joseph S. Dimatulac, Niela Alena V. De Gracia, and Chloe Yzabelle M. Gonzaga</sub></p>
 
 <p align="center"><sub>Built for Filipino fisherfolk and coastal communities</sub></p>

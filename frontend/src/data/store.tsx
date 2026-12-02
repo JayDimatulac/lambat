@@ -208,6 +208,16 @@ export function CatchesProvider({ children, userId }: { children: ReactNode; use
     return codeToId.current.get(code)
   }, [])
 
+  // fetch the species list while online so it is saved for the next time there is no signal
+  useEffect(() => {
+    const warm = () => {
+      if (getToken() && navigator.onLine) speciesIdFor('other').catch(() => { /* no signal now: try again later */ })
+    }
+    warm()
+    window.addEventListener('online', warm)
+    return () => window.removeEventListener('online', warm)
+  }, [speciesIdFor, userId])
+
   const addCatch = useCallback(
     async (c: NewCatch): Promise<AddResult> => {
       const code = c.speciesId ?? 'other'

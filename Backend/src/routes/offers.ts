@@ -179,10 +179,15 @@ offersRouter.patch("/:id/accept", requireAuth, requireRole("BUYER"), async (req,
       const offer = await tx.offer.findUnique({ where: { id }, include: { catch: true } });
       if (!offer || offer.buyerId !== userId) throw new HttpError(404, "Offer not found");
 
+      // Lock this catch until the transaction ends. Two buyers accepting at the same moment now take turns,
+      // so the second one sees the first one's order and gets "already has an order".
+      await tx.$queryRaw`SELECT id FROM "CatchBatch" WHERE id = ${offer.catchId} FOR UPDATE`;
+      const lockedCatch = await tx.catchBatch.findUnique({ where: { id: offer.catchId }, select: { status: true } });
+
       const buyer = await tx.user.findUnique({ where: { id: userId } });
       const buyerBlock = marketplaceBlock(buyer);
       if (!buyer || buyerBlock) throw new HttpError(403, buyerBlock?.error ?? "Account not available");
-      if (offer.catch.status !== "ACTIVE") throw new HttpError(409, "This catch is no longer available");
+      if (lockedCatch?.status !== "ACTIVE") throw new HttpError(409, "This catch is no longer available");
 
       const existing = await tx.order.findFirst({
         where: { catchId: offer.catchId, status: { in: ["CONFIRMED", "COMPLETED"] } },

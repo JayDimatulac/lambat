@@ -3,7 +3,8 @@ import type { Catch, Outcome, Shape } from './mock'
 import { SPECIES, TILES } from '../lib/species'
 import { remaining, riskFor, type Model } from '../lib/estimator'
 import type { RiskLevel } from '../lib/risk'
-import { api, ApiError } from '../lib/api'
+import { api, ApiError, getToken } from '../lib/api'
+import { listPending, newRef, queueCatch, syncPending, type QueuedCatch } from '../lib/offlineQueue'
 
 const HOUR = 3_600_000
 
@@ -68,6 +69,26 @@ function fromApi(c: ApiCatch): Stored {
   }
 }
 
+const LOCAL = 'local-' // ids of catches that are still waiting on this phone
+const SPECIES_CACHE = 'lambat.speciesIds'
+
+// a catch waiting in the offline queue, shaped like a saved one so the screens can show it
+function fromQueued(q: QueuedCatch): Stored {
+  const sp = SPECIES[q.speciesCode]
+  const tile = TILES.find((t) => t.members.includes(q.speciesCode))
+  const caughtAt = Date.parse(q.caughtAt)
+  return {
+    id: LOCAL + q.ref,
+    species: tile?.name ?? 'Other',
+    speciesId: q.speciesCode === 'other' ? undefined : q.speciesCode,
+    shape: tile?.shape ?? 'scad',
+    kg: q.kilos,
+    place: q.place,
+    caughtAt,
+    model: sp ? { l0Min: sp.l0Min, l0Max: sp.l0Max, histamine: !!sp.histamine, kg: q.kilos, events: [{ at: caughtAt, iceKg: q.iceKg }] } : undefined,
+  }
+}
+
 function derive(s: Stored, now: number): Catch {
   const base = {
     id: s.id,
@@ -107,6 +128,7 @@ const CatchesCtx = createContext<Ctx | null>(null)
 // Catches live on the server now. userId and demo are still accepted so the screens that mount this keep working.
 export function CatchesProvider({ children }: { children: ReactNode; userId: string; demo?: boolean }) {
   const [list, setList] = useState<Stored[]>([])
+  const [waiting, setWaiting] = useState<QueuedCatch[]>([])
   const [now, setNow] = useState(() => Date.now())
   const codeToId = useRef<Map<string, string> | null>(null)
 
@@ -133,7 +155,31 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
     }
   }, [load])
 
-  const catches = useMemo(() => list.map((s) => derive(s, now)), [list, now])
+  const catches = useMemo(() => [...waiting.map(fromQueued), ...list].map((s) => derive(s, now)), [waiting, list, now])
+
+  const refreshWaiting = useCallback(async () => {
+    try {
+      setWaiting(await listPending())
+    } catch {
+      // the browser may block storage; there is simply nothing waiting
+    }
+  }, [])
+
+  // send what is waiting, then take the server's list. Runs on login and each time the phone comes back online.
+  const syncNow = useCallback(async () => {
+    await refreshWaiting() // show what is waiting, even with no signal
+    const token = getToken()
+    if (!token || !navigator.onLine) return
+    const sent = await syncPending(token)
+    await refreshWaiting()
+    if (sent > 0) await load()
+  }, [load, refreshWaiting])
+
+  useEffect(() => {
+    syncNow()
+    window.addEventListener('online', syncNow)
+    return () => window.removeEventListener('online', syncNow)
+  }, [syncNow])
 
   const replace = useCallback((row: ApiCatch) => {
     setList((prev) => prev.map((s) => (s.id === row.id ? fromApi(row) : s)))
@@ -141,36 +187,61 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
 
   const speciesIdFor = useCallback(async (code: string) => {
     if (!codeToId.current) {
-      const all = await api.get<ApiSpecies[]>('/species')
-      codeToId.current = new Map(all.filter((s) => s.code).map((s) => [s.code as string, s.id]))
+      try {
+        const all = await api.get<ApiSpecies[]>('/species')
+        const pairs = all.filter((s) => s.code).map((s) => [s.code as string, s.id] as [string, string])
+        codeToId.current = new Map(pairs)
+        try { localStorage.setItem(SPECIES_CACHE, JSON.stringify(pairs)) } catch { /* storage blocked */ }
+      } catch (e) {
+        // no signal: use the list saved the last time we were online
+        if (!(e instanceof ApiError && e.status === 0)) throw e
+        try {
+          const saved = localStorage.getItem(SPECIES_CACHE)
+          if (!saved) throw e
+          codeToId.current = new Map(JSON.parse(saved) as [string, string][])
+        } catch {
+          throw e
+        }
+      }
     }
     return codeToId.current.get(code)
   }, [])
 
   const addCatch = useCallback(
     async (c: NewCatch): Promise<AddResult> => {
+      const code = c.speciesId ?? 'other'
+      const iceKg = c.model.events[0]?.iceKg ?? 0
+      const caughtAt = new Date(c.caughtAt).toISOString()
+      let sid: string | undefined
       try {
-        const sid = await speciesIdFor(c.speciesId ?? 'other')
+        sid = await speciesIdFor(code)
         if (!sid) return { ok: false, message: 'Unknown species' }
-        const row = await api.post<ApiCatch>('/catches', {
-          speciesId: sid,
-          kilos: c.kg,
-          iceKg: c.model.events[0]?.iceKg ?? 0,
-          place: c.place,
-          caughtAt: new Date(c.caughtAt).toISOString(),
-        })
+        const row = await api.post<ApiCatch>('/catches', { speciesId: sid, kilos: c.kg, iceKg, place: c.place, caughtAt })
         setList((prev) => [fromApi(row), ...prev])
         setNow(Date.now())
         return { ok: true, id: row.id }
       } catch (e) {
+        // no signal: keep the catch on this phone and send it when we are back online
+        if (e instanceof ApiError && e.status === 0 && sid) {
+          try {
+            const ref = newRef()
+            await queueCatch({ ref, speciesId: sid, speciesCode: code, kilos: c.kg, iceKg, place: c.place, caughtAt })
+            await refreshWaiting()
+            setNow(Date.now())
+            return { ok: true, id: LOCAL + ref }
+          } catch {
+            return { ok: false, message: 'Could not save the catch' }
+          }
+        }
         return { ok: false, message: e instanceof ApiError ? e.message : 'Could not save the catch' }
       }
     },
-    [speciesIdFor],
+    [speciesIdFor, refreshWaiting],
   )
 
   const addIce = useCallback(
     (id: string, kg: number) => {
+      if (id.startsWith(LOCAL)) return // not on the server yet: it can take ice once it has synced
       const at = Date.now()
       // show it at once, then take the server's version
       setList((prev) =>
@@ -188,6 +259,7 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
 
   const setOutcome = useCallback(
     (id: string, outcome: Outcome | null) => {
+      if (id.startsWith(LOCAL)) return // not on the server yet
       const at = Date.now()
       setList((prev) =>
         prev.map((s) => {

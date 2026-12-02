@@ -17,7 +17,6 @@ import { offersRouter } from "./routes/offers";
 import { ordersRouter } from "./routes/orders";
 import { buyersRouter } from "./routes/buyers";
 import otpAuthRouter from "./routes/auth.routes";
-import smsRouter from "./routes/sms.routes";
 import catchSyncRouter from "./routes/catches.routes";
 import { internalRouter } from "./routes/internal";
 import { textbeeRouter } from "./routes/textbee";
@@ -71,7 +70,6 @@ app.get("/api/species", async (_req, res) => {
 
 // SMS / OTP (new). Mounted before the existing routers so /api/auth/otp/* and
 // /api/catches/sync are matched first; every other path falls through unchanged.
-app.use("/api/sms", smsRouter);
 app.use("/api/auth/otp", otpAuthRouter);
 app.use("/api/catches", catchSyncRouter);
 

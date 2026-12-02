@@ -15,7 +15,7 @@
     "prod:setup": "powershell -ExecutionPolicy Bypass -File scripts/prod-setup.ps1 -Task setup",
     "prod:pathways": "powershell -ExecutionPolicy Bypass -File scripts/prod-setup.ps1 -Task pathways",
     "prod:cleanup": "powershell -ExecutionPolicy Bypass -File scripts/prod-setup.ps1 -Task cleanup",
-    "test:sms": "node --require ts-node/register/transpile-only --test --test-concurrency=1 \"tests/*.test.ts\"",
+    "test:sms": "node --require ts-node/register/transpile-only --test --test-concurrency=1 tests/sms.test.ts",
     "job:sms": "ts-node src/jobs/runSmsJobsOnce.ts"
   },
   "keywords": [],

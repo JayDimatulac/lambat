@@ -1,11 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Accessibility, CloudSun, LogOut, Moon, RotateCcw, Settings, Sparkles, UserRound, X } from 'lucide-react'
+import { Accessibility, CloudSun, LogOut, Moon, Settings, Sparkles, UserRound, X } from 'lucide-react'
 import { useSettings, type Connection } from '../../lib/settings'
 import { useT } from '../../lib/i18n'
 import { useUser } from '../../lib/auth'
 import LogoutSheet from '../auth/LogoutSheet'
-import { useCatches } from '../../data/store'
 import Segmented from '../ui/Segmented'
 import LangToggle from './LangToggle'
 
@@ -33,7 +32,6 @@ function SwitchRow({ icon, label, hint, checked, onChange }: { icon: ReactNode; 
 export default function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT()
   const { simple, setSimple, theme, setTheme, connection, setConnection } = useSettings()
-  const { resetDemo } = useCatches()
   const user = useUser()
   const [askLogout, setAskLogout] = useState(false)
 
@@ -76,12 +74,6 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           </button>
         </div>
 
-        {/* Language at the very top, right under who you are */}
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold">{t('menu.language')}</p>
-          <LangToggle />
-        </div>
-
         {/* Pages first: this is what people open "Iba pa" for */}
         <div>
           <p className="mb-2 text-sm font-semibold text-ink-soft">{t('menu.more')}</p>
@@ -102,6 +94,11 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
           <SwitchRow icon={<Moon size={24} strokeWidth={1.8} aria-hidden />} label={t('menu.night')} hint={t('menu.night.hint')} checked={theme === 'night'} onChange={(v) => setTheme(v ? 'night' : 'day')} />
         </div>
 
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-semibold">{t('menu.language')}</p>
+          <LangToggle />
+        </div>
+
         <div className="space-y-2">
           <p className="text-sm font-semibold text-ink-soft">{t('conn.demo')}</p>
           <Segmented<Connection>
@@ -115,11 +112,6 @@ export default function MenuSheet({ open, onClose }: { open: boolean; onClose: (
             ]}
           />
         </div>
-
-        <button type="button" onClick={() => { resetDemo(); onClose() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-dashed border-line px-4 text-sm font-semibold text-ink-soft hover:bg-seafoam/50">
-          <RotateCcw size={18} strokeWidth={1.8} aria-hidden />
-          {t('menu.reset')}
-        </button>
 
         <button type="button" onClick={() => setAskLogout(true)} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-teal text-base font-semibold text-teal">
           <LogOut size={22} strokeWidth={1.8} aria-hidden />

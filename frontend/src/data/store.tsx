@@ -125,8 +125,9 @@ type Ctx = {
 }
 const CatchesCtx = createContext<Ctx | null>(null)
 
-// Catches live on the server now. userId and demo are still accepted so the screens that mount this keep working.
-export function CatchesProvider({ children }: { children: ReactNode; userId: string; demo?: boolean }) {
+// Catches live on the server now. userId keeps the catches waiting on this phone with the person who logged them.
+// demo is still accepted so the screens that mount this keep working.
+export function CatchesProvider({ children, userId }: { children: ReactNode; userId: string; demo?: boolean }) {
   const [list, setList] = useState<Stored[]>([])
   const [waiting, setWaiting] = useState<QueuedCatch[]>([])
   const [now, setNow] = useState(() => Date.now())
@@ -159,21 +160,21 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
 
   const refreshWaiting = useCallback(async () => {
     try {
-      setWaiting(await listPending())
+      setWaiting(await listPending(userId))
     } catch {
       // the browser may block storage; there is simply nothing waiting
     }
-  }, [])
+  }, [userId])
 
   // send what is waiting, then take the server's list. Runs on login and each time the phone comes back online.
   const syncNow = useCallback(async () => {
     await refreshWaiting() // show what is waiting, even with no signal
     const token = getToken()
     if (!token || !navigator.onLine) return
-    const sent = await syncPending(token)
+    const sent = await syncPending(token, userId)
     await refreshWaiting()
     if (sent > 0) await load()
-  }, [load, refreshWaiting])
+  }, [load, refreshWaiting, userId])
 
   useEffect(() => {
     syncNow()
@@ -225,7 +226,7 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
         if (e instanceof ApiError && e.status === 0 && sid) {
           try {
             const ref = newRef()
-            await queueCatch({ ref, speciesId: sid, speciesCode: code, kilos: c.kg, iceKg, place: c.place, caughtAt })
+            await queueCatch({ ref, userId, speciesId: sid, speciesCode: code, kilos: c.kg, iceKg, place: c.place, caughtAt })
             await refreshWaiting()
             setNow(Date.now())
             return { ok: true, id: LOCAL + ref }
@@ -236,7 +237,7 @@ export function CatchesProvider({ children }: { children: ReactNode; userId: str
         return { ok: false, message: e instanceof ApiError ? e.message : 'Could not save the catch' }
       }
     },
-    [speciesIdFor, refreshWaiting],
+    [speciesIdFor, refreshWaiting, userId],
   )
 
   const addIce = useCallback(

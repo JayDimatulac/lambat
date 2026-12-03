@@ -844,6 +844,11 @@ LAMBAT is deployed on Render with a separate production database.
 
 <p align="center"><sub>What is not finished yet</sub></p>
 
+<details>
+<summary><b>Read the known limitations</b></summary>
+
+<br>
+
 - **Shelf-life numbers are not yet backed by citations.** The formula, ice-level temperatures, 0.9/1.1 margins, risk thresholds (2/6/14 hours), and kilograms per sack are the team's working assumptions. Citable sources are the most important open item.
 - **Offline logging needs one prior online visit.** The species list is cached the first time the app is online, so a phone that has never been online with the app can't queue a catch.
 - **Offline queue:** if one queued catch is invalid, the server rejects its whole batch of 50 and that batch stays queued. Catches rejected as "future time" or "too old" are dropped without telling the user.

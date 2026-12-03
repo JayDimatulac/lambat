@@ -436,3 +436,8 @@ html[data-simple='true'] .simple-hide { display: none; }
     radial-gradient(120% 90% at 50% 0%, rgba(72, 196, 207, 0.16), transparent 60%),
     linear-gradient(180deg, #0b2936 0%, #12485a 100%);
 }
+
+/* the buoy on the sea gauge rides the swell */
+@keyframes wx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.wx-bob { animation: wx-bob 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .wx-bob { animation: none; } }

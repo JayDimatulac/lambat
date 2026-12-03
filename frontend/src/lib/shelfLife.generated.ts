@@ -33,8 +33,13 @@ export const ICE_TEMP_C: Record<IceLevel, number> = {
 // Each number is the ratio at which that level starts.
 export const ICE_RATIO = { fair: 0.25, good: 0.5, plenty: 1 };
 
-// relative rate of spoilage = (1 + RATE_PER_C * T)^2, with T in °C
-export const RATE_PER_C = 0.1;
+// Relative rate of spoilage at T °C compared with 0 °C on ice: exp(RATE_LN_PER_C * T).
+// Source: Dalgaard and Huss (1994), tropical fish, 0 to 30 °C, as given in Huss (1995),
+// FAO Fisheries Technical Paper 348, chapter 6, equation 6.d:
+// https://www.fao.org/4/v7180e/V7180E0c.htm
+// ln(RRS) = 0.12 * T. An average over many species, so single species will differ.
+// The temperate model (1 + 0.1T)^2, equation 6.c, gives under half of this at 30 °C.
+export const RATE_LN_PER_C = 0.12;
 
 // margins on each end of the shelf-life range
 export const MARGIN_LOW = 0.9;
@@ -53,7 +58,7 @@ export function iceLevel(iceKg: number, fishKg: number): IceLevel {
 }
 
 // how many times faster the fish spoils at tempC than at 0 °C
-export const relativeRate = (tempC: number) => (1 + RATE_PER_C * tempC) ** 2;
+export const relativeRate = (tempC: number) => Math.exp(RATE_LN_PER_C * tempC);
 
 export function riskFor(midHoursLeft: number): RiskLevel {
   if (midHoursLeft <= RISK_HOURS.critical) return "critical";

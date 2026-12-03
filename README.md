@@ -41,7 +41,7 @@
 
 **LAMBAT** is a web-based platform that helps fisherfolk monitor their catch, assess its current condition and spoilage risk, and identify possible actions before a valuable catch becomes a loss.
 
-Fisherfolk can input basic catch and storage details such as species, catch time, quantity, storage method, ice condition, and temperature. The system then provides an AI-assisted estimated remaining marketable period and spoilage risk assessment, along with actionable recommendations.
+Fisherfolk can input basic catch and storage details such as species, catch time, quantity, storage method, and ice level. The system then provides an AI-assisted estimated remaining marketable period and spoilage risk assessment, along with actionable recommendations.
 
 When a catch becomes at risk or its value for the fresh market declines, LAMBAT can help fisherfolk find potential buyers, redistribute surplus catch, or explore applicable value-added product pathways such as dried fish, bagoong, smoked fish, or other suitable processed products. The platform also provides weather and sea-condition alerts, notifications, and catch/loss analytics to support better post-catch management.
 
@@ -59,7 +59,7 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 <br>
 
 1. To estimate the remaining marketable period of caught fish/seafood using relevant factors such as species, catch time, and storage conditions.
-2. To assess spoilage risk using AI-assisted analysis of factors such as species, elapsed time, temperature, ice condition, and storage method.
+2. To assess spoilage risk using AI-assisted analysis of factors such as species, elapsed time, ice level, and storage method.
 3. To provide timely recommendations and warnings to help fisherfolk take action before catch becomes a potential loss.
 4. To help fisherfolk sell or redistribute at-risk catch by connecting them with potential buyers, fish ports (bagsakan), cooperatives, and eligible organizations.
 5. To recommend potential value-added product pathways for suitable catch when its fresh-market opportunity declines, subject to applicable quality and food-safety requirements.
@@ -97,7 +97,7 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
       <br>
       <img src="https://img.shields.io/badge/01-MONITOR-087987?style=flat-square&labelColor=0A2F3C" alt="Step 01: Monitor"><br><br>
       <b>Smart Shelf-Life Estimator</b><br><br>
-      <sub>Estimates how long a catch stays marketable based on species, catch time, ice, temperature, and storage.</sub>
+      <sub>Estimates how long a catch stays marketable based on species, catch time, ice level, and storage.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
@@ -120,7 +120,7 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
       <br>
       <img src="https://img.shields.io/badge/03-WARN-087987?style=flat-square&labelColor=0A2F3C" alt="Step 03: Warn"><br><br>
       <b>SMS & Low-Connectivity Support</b><br><br>
-      <sub>Sends catch-risk and weather alerts by SMS where feasible, even without internet.</sub>
+      <sub>Sends catch-expiry alerts, weather advisories, and account approvals by SMS where feasible, even without internet.</sub>
       <br><br>
     </td>
   </tr>
@@ -163,13 +163,13 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 
 <br>
 
-- **Smart Catch Shelf-Life Estimator** – Estimates the remaining marketable period of caught fish/seafood based on species, catch time, storage method, ice condition, temperature, heat exposure, and other recorded storage conditions.
+- **Smart Catch Shelf-Life Estimator** – Estimates the remaining marketable period of caught fish/seafood based on species, catch time, storage method, and ice level.
 - **AI Spoilage Risk Prediction** – Assesses the relative spoilage risk of a catch and provides a risk level, contributing factors, and recommended actions.
 - **Surplus Redistribution & Buyer Matching** – Connects at-risk or surplus catch with potential nearby buyers, fish ports (bagsakan), cooperatives, and eligible redistribution organizations based on species, quantity, location, and urgency.
 - **Value-Added Product Recommendation** – Suggests value-added pathways such as dried fish, bagoong, smoked fish, or other processed products based on species, quantity, condition, and available product options.
 - **Catch Action Center** – Provides clear next-step recommendations based on the catch's current status: Find Buyer, Quick Sale, Redistribute, Update Storage, or Explore Value-Added Options.
 - **Weather & Sea-Condition Alerts** – Provides typhoon warnings, strong winds, heavy rainfall, and rough sea conditions to support awareness and planning.
-- **SMS & Low-Connectivity Support** – Sends important notifications such as catch-risk alerts, weather warnings, buyer responses, and redistribution updates through SMS where feasible.
+- **SMS & Low-Connectivity Support** – Sends important notifications such as catch-expiry alerts, weather advisories, and account and buyer-connection approvals through SMS where feasible. Other in-app notices, such as "needs action" risk notices, stay in the app.
 - **Catch & Loss Analytics Dashboard (Admin)** – Provides summaries of registered catches, quantities sold, redistributed catch, recorded losses, risk levels, affected species, storage patterns, and other post-catch trends.
 
 </details>
@@ -200,7 +200,7 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 | Section | What it does |
 |---|---|
 | **Home** | Main landing page with an overview of the system and quick access to key features |
-| **Catch Registration** | Lets fisherfolk enter species, catch time, quantity, storage method, ice condition, and temperature |
+| **Catch Registration** | Lets fisherfolk enter species, catch time, quantity, storage method, and ice level |
 | **Catch Action Center** | Shows the estimated shelf life, spoilage risk level, and recommended next steps for each catch |
 | **Buyers & Redistribution** | Connects at-risk or surplus catch with buyers, fish ports, cooperatives, and redistribution organizations |
 | **Alerts** | Displays weather and sea-condition alerts and notifications |
@@ -255,13 +255,11 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
 <p align="center">
   <img src="https://img.shields.io/badge/TextBee-F47B61?style=flat-square&labelColor=0A2F3C" alt="TextBee">
   <img src="https://img.shields.io/badge/OTP-F47B61?style=flat-square&labelColor=0A2F3C" alt="OTP">
-  <img src="https://img.shields.io/badge/Login_2FA-F47B61?style=flat-square&labelColor=0A2F3C" alt="Login 2FA">
-  <img src="https://img.shields.io/badge/SMS_Catch_Reports-F47B61?style=flat-square&labelColor=0A2F3C" alt="SMS catch reports">
 </p>
 
 <p align="center"><sub>
-  TextBee is the SMS gateway for OTP, login 2FA, password recovery, and SMS catch reporting.<br>
-  It sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (<code>SMS_DRY_RUN=true</code>).
+  TextBee is the SMS gateway for one-time codes (mobile verification and password recovery) and outgoing alerts (welcome, approvals, advisories, and catch-expiry).<br>
+  It sends SMS through a registered Android phone running the TextBee app, so the gateway needs a connected device. During development, SMS runs in dry-run mode (<code>SMS_DRY_RUN=true</code> and <code>TEXTBEE_DRY_RUN=true</code>).
 </sub></p>
 
 <h4 align="center">The Shore · Backend</h4>
@@ -393,7 +391,7 @@ The repository has two apps that run side by side:
 
 ```text
 lambat/
-├── Frontend/   # React + TypeScript + Vite app
+├── frontend/   # React + TypeScript + Vite app
 ├── Backend/    # Express + Prisma API
 └── docs/       # Banner, dividers, and diagrams
 ```
@@ -545,7 +543,7 @@ Open `http://localhost:5173` in your browser.
 | Register a catch | A shelf-life estimate and spoilage risk appear |
 | Turn off your network, register a catch | It is queued and sent when you reconnect |
 | Switch the language | Labels change between English and Filipino |
-| Trigger an SMS flow with `SMS_DRY_RUN=true` | The message is printed in the backend terminal |
+| Request a one-time code with `SMS_DRY_RUN=true` | The code is printed in the backend terminal |
 
 </div>
 
@@ -563,28 +561,42 @@ Open `http://localhost:5173` in your browser.
 | Variable | Required | Description |
 |---|---|---|
 | `DATABASE_URL` | Yes | Pooled Supabase connection string (port `6543`) used by the API |
-| `DIRECT_URL` | Yes | Direct or session connection string (port `5432`) used by migrations |
-| `JWT_SECRET` | Yes | Long random string that signs login tokens |
+| `DIRECT_URL` | Yes | Session or direct connection string (port `5432`) used by migrations |
+| `JWT_SECRET` | Yes | At least 32 random characters, used to sign login tokens |
+| `OTP_PEPPER` | Yes | At least 32 random characters, used when hashing one-time codes |
+| `CORS_ORIGINS` | No | Allowed frontend addresses, separated by commas. Defaults to `http://localhost:5173,http://127.0.0.1:5173`. Set it to your deployed frontend URL in production |
 | `PORT` | No | API port, defaults to `4000` |
-| `CLIENT_URL` | Yes | Frontend origin allowed by CORS, e.g. `http://localhost:5173` |
-| `GEMINI_API_KEY` | Optional | Enables "Why this?", the Catch Action Center advisor, the Value-Added Processing Guide, and AI Weather Explanation |
-| `TEXTBEE_API_KEY` | Optional | TextBee API key for SMS |
-| `TEXTBEE_DEVICE_ID` | Optional | ID of the Android device registered in TextBee |
-| `SMS_DRY_RUN` | No | `true` logs SMS to the console instead of sending (keep `true` in development) |
+| `LLM_API_KEY` | Optional | AI key (Google AI Studio). Leave empty to use the template text only |
+| `LLM_BASE_URL` | No | OpenAI-compatible endpoint. `.env.example` uses Google's `https://generativelanguage.googleapis.com/v1beta/openai` |
+| `LLM_MODEL` | No | Model name. `.env.example` uses `gemini-3.1-flash-lite` |
+| `SMS_DRY_RUN` | No | `true` (default) prints one-time codes in the server log instead of sending them. If set to `false`, `TEXTBEE_API_KEY` and `TEXTBEE_DEVICE_ID` become required |
+| `TEXTBEE_DRY_RUN` | No | `true` (default) writes alert texts to the log and the sms table without sending anything |
+| `TEXTBEE_API_KEY` | Optional | TextBee API key. Needed for real sends |
+| `TEXTBEE_DEVICE_ID` | Optional | ID of the registered Android gateway phone. Needed for real sends |
+| `TEXTBEE_BASE_URL` | No | Defaults to `https://api.textbee.dev/api/v1` |
+| `TEXTBEE_SIM_SLOT` | Optional | `0` = SIM 1, `1` = SIM 2. Leave empty for the phone's default SIM |
+| `TEXTBEE_TEST_NUMBERS` | Optional | Safety switch: when set, only these numbers (comma-separated) can receive a text. Leave empty in production |
+| `TEXTBEE_DAILY_LIMIT` | No | Daily send cap, defaults to `45` (TextBee Free plan allows 50) |
+| `TEXTBEE_MONTHLY_LIMIT` | No | Monthly send cap, defaults to `280` (Free plan allows 300) |
+| `TEXTBEE_URGENT_RESERVE` | No | Last N sends of the day kept for urgent texts, defaults to `10` |
+| `TEXTBEE_WEBHOOK_SECRET` | Optional | Signing secret (20+ random characters) you choose when creating the TextBee webhook |
+| `CRON_SECRET` | Optional | At least 24 random characters. Needed only to call `POST /api/internal/sms-run` |
+| `SMS_SCHEDULER` | No | `on` runs the built-in job that sends the queue and raises catch-expiry alerts |
+| `SMS_JOB_INTERVAL_SECONDS` | No | How often that job runs, defaults to `120` |
 
 </div>
 
-**Frontend variables** (`Frontend/.env`)
+**Frontend variables** (`frontend/.env`)
 
 <div align="center">
 
 | Variable | Required | Description |
 |---|---|---|
-| `VITE_API_URL` | Yes | Backend base URL, e.g. `http://localhost:4000` |
+| `VITE_API_URL` | Yes | Backend API URL including `/api`, e.g. `http://localhost:4000/api` |
 
 </div>
 
-Generate a strong `JWT_SECRET`:
+Generate a strong random value for `JWT_SECRET`, `OTP_PEPPER`, and `CRON_SECRET`:
 
 ```powershell
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -600,10 +612,10 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 **AI explanations (Gemini)**
 
 1. Create a key at [Google AI Studio](https://aistudio.google.com).
-2. Add it to `Backend/.env`:
+2. Add it to `Backend/.env`. The base URL and model already default to Google's:
 
 ```env
-GEMINI_API_KEY="your-key-here"
+LLM_API_KEY="your-key-here"
 ```
 
 3. Restart the backend.
@@ -614,11 +626,12 @@ Without a key, the rule-based spoilage-budget engine still produces shelf-life a
 
 1. Create a [TextBee](https://textbee.dev) account and install the TextBee app on an Android phone.
 2. Register the device and copy your API key and device ID.
-3. Update `Backend/.env`:
+3. Update `Backend/.env`. `TEXTBEE_DRY_RUN=false` sends the alerts, and `SMS_DRY_RUN=false` sends one-time codes. While testing, set `TEXTBEE_TEST_NUMBERS` to your own number first:
 
 ```env
 TEXTBEE_API_KEY="your-key-here"
 TEXTBEE_DEVICE_ID="your-device-id"
+TEXTBEE_DRY_RUN=false
 SMS_DRY_RUN=false
 ```
 
@@ -631,7 +644,7 @@ SMS_DRY_RUN=false
 
 <br>
 
-**Frontend** (`Frontend/`)
+**Frontend** (`frontend/`)
 
 <div align="center">
 
@@ -722,7 +735,7 @@ npm run build
 | Frontend cannot reach the API | Check `VITE_API_URL`, and confirm the backend terminal is running. |
 | Species list is empty | The seed has not run. Run `npx prisma db seed` in `Backend/`. |
 | Login works but features are blocked | The account is not verified yet. Verify it as an Admin. |
-| SMS never arrives | `SMS_DRY_RUN` is still `true`, or the TextBee phone is offline. |
+| SMS never arrives | `SMS_DRY_RUN` (one-time codes) or `TEXTBEE_DRY_RUN` (alerts) is still `true`, `TEXTBEE_TEST_NUMBERS` excludes the recipient, or the TextBee phone is offline. |
 | `Cannot find module '@prisma/client'` | Run `npx prisma generate` in `Backend/`. |
 
 </div>
@@ -737,8 +750,8 @@ npm run build
 LAMBAT is deployed on Render with a separate production database.
 
 1. Create a second Supabase project for production, in Singapore.
-2. Add the production `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `CLIENT_URL`, and any optional keys in the Render **Environment** tab.
-3. Set `SMS_DRY_RUN=false` only if the TextBee phone is ready.
+2. Add the production `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `OTP_PEPPER`, `CORS_ORIGINS` (your deployed frontend URL), and any optional keys in the Render **Environment** tab.
+3. Set `TEXTBEE_DRY_RUN=false` and `SMS_DRY_RUN=false` only if the TextBee phone is ready.
 4. Apply migrations to production with `npx prisma migrate deploy`.
 5. Seed the reference data once with `npx prisma db seed`, and deploy the Backend and Frontend services in the same region as your database for the lowest latency.
 
@@ -758,7 +771,7 @@ LAMBAT is deployed on Render with a separate production database.
       <br>
       <img src="https://img.shields.io/badge/STEP_01-087987?style=flat-square&labelColor=0A2F3C" alt="Step 01"><br><br>
       <b>Enter Catch Details</b><br><br>
-      <sub>Fill in the species, catch time, quantity, storage method, ice condition, and temperature.</sub>
+      <sub>Fill in the species, catch time, quantity, storage method, and ice level.</sub>
       <br><br>
     </td>
     <td width="33%" valign="top" align="center">
@@ -784,7 +797,7 @@ LAMBAT is deployed on Render with a separate production database.
       <br>
       <img src="https://img.shields.io/badge/STAY-INFORMED-087987?style=flat-square&labelColor=0A2F3C" alt="Stay informed"><br><br>
       <b>Alerts and Notifications</b><br><br>
-      <sub>Check weather and sea-condition alerts before going out to sea, and enable notifications to receive catch-risk alerts, including via SMS where available.</sub>
+      <sub>Check weather and sea-condition alerts before going out to sea, and enable notifications to receive in-app risk notices and catch-expiry alerts, including via SMS where available.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
@@ -826,6 +839,21 @@ LAMBAT is deployed on Render with a separate production database.
     </td>
   </tr>
 </table>
+
+<h3 align="center">Known Limitations and Future Work</h3>
+
+<p align="center"><sub>What is not finished yet</sub></p>
+
+- **Shelf-life numbers are not yet backed by citations.** The formula, ice-level temperatures, 0.9/1.1 margins, risk thresholds (2/6/14 hours), and kilograms per sack are the team's working assumptions. Citable sources are the most important open item.
+- **Offline logging needs one prior online visit.** The species list is cached the first time the app is online, so a phone that has never been online with the app can't queue a catch.
+- **Offline queue:** if one queued catch is invalid, the server rejects its whole batch of 50 and that batch stays queued. Catches rejected as "future time" or "too old" are dropped without telling the user.
+- **Species shelf-life hours** can be edited by any ADMIN. Restricting this to Super Admin is planned.
+- **SMS:** only outgoing SMS is implemented (one-time codes for mobile verification and password recovery, welcome, approvals, advisories, catch-expiry). Login two-factor codes and catch entry by SMS are not implemented. The unused `sms_inbox` table can be dropped in a future migration.
+- **Migrations:** the second `add_super_admin_role` migration is intentionally empty. Do not delete or rename it, because it is already applied in existing databases.
+- **Offers:** two quick taps on "send offer" can create two pending offers to the same buyer. Accepting either one expires the other.
+- **Validation:** several routes (`needs`, `catches`, `auth`, `admin`, `offers`, `orders`) validate input by hand instead of with zod.
+- **ORGANIZATION role:** accounts can be created by an admin, but the role has no features yet.
+- **Quality:** 54 frontend lint warnings, a main JS chunk of about 660 kB, no frontend tests, and `regression.ps1` runs only on Windows.
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

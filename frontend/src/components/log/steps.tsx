@@ -45,8 +45,8 @@ export function SpeciesStep({ draft, set, lastTileId }: StepProps & { lastTileId
           const on = draft.tileId === x.id
           return (
             <button key={x.id} type="button" role="radio" aria-checked={on} onClick={() => set({ tileId: x.id, speciesId: defaultMember(x), variant: null })} className={cell(on)}>
-              {x.id === lastTileId && <span className="absolute left-1 top-1 rounded-full bg-coral px-1.5 text-xs font-bold text-deep">{t('species.last')}</span>}
-              {on && <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-teal text-on-accent"><Check size={14} strokeWidth={3} aria-hidden /></span>}
+              {x.id === lastTileId && <span className="absolute left-1 top-1 z-10 rounded-full bg-coral px-1.5 text-xs font-bold text-deep">{t('species.last')}</span>}
+              {on && <span className="absolute right-1.5 top-1.5 z-10 grid size-5 place-items-center rounded-full bg-teal text-on-accent"><Check size={14} strokeWidth={3} aria-hidden /></span>}
               <span className="fish-panel mt-1 grid w-full place-items-center rounded-md py-1"><FishArt shape={x.shape} tileId={x.id} size="sm" className="h-[4.5rem] w-full" /></span>
               <span className="text-[15px] font-semibold leading-tight">{x.name}</span>
               <span className="simple-hide text-xs text-ink-soft">{x.aliases.length ? x.aliases.join(' · ') : x.english}</span>
@@ -54,7 +54,7 @@ export function SpeciesStep({ draft, set, lastTileId }: StepProps & { lastTileId
           )
         })}
         <button type="button" role="radio" aria-checked={draft.tileId === 'other'} onClick={() => set({ tileId: 'other', speciesId: 'other', variant: null })} className={cell(draft.tileId === 'other')}>
-          {draft.tileId === 'other' && <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-teal text-on-accent"><Check size={14} strokeWidth={3} aria-hidden /></span>}
+          {draft.tileId === 'other' && <span className="absolute right-1.5 top-1.5 z-10 grid size-5 place-items-center rounded-full bg-teal text-on-accent"><Check size={14} strokeWidth={3} aria-hidden /></span>}
           <span className="grid size-9 place-items-center text-2xl font-bold text-teal" aria-hidden="true">?</span>
           <span className="text-[15px] font-semibold leading-tight">{t('species.other')}</span>
           <span className="simple-hide text-xs text-ink-soft">{t('species.other.en')}</span>

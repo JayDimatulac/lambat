@@ -860,6 +860,8 @@ LAMBAT is deployed on Render with a separate production database.
 - **ORGANIZATION role:** accounts can be created by an admin, but the role has no features yet.
 - **Quality:** 54 frontend lint warnings, a main JS chunk of about 660 kB, no frontend tests, and `regression.ps1` runs only on Windows.
 
+</details>
+
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 <a name="developers"></a>

@@ -313,7 +313,7 @@ describe("trigger 3: catch timer expiry", () => {
 
   it("one notification and one text per expired catch; repeated and overlapping jobs add nothing", async () => {
     const u = await mkUser(); const sp = await mkSpecies(10, 20, ["Galunggong", "Burot"]);
-    const c = await mkCatch(u.id, sp.id, 120); // 33.75 min window, caught 2 h ago
+    const c = await mkCatch(u.id, sp.id, 120); // 14.75 min window, caught 2 h ago
     const live = await mkCatch(u.id, sp.id, 1); // nowhere near expiry
 
     const [a, b] = await Promise.all([runSmsJobs({ cfg: cfg(), client: clientFor() }), runSmsJobs({ cfg: cfg(), client: clientFor() })]);
@@ -350,9 +350,9 @@ describe("trigger 3: catch timer expiry", () => {
 
   it("uses the UPDATED expiry when ice extends the window, and alerts at the new time", async () => {
     const u = await mkUser(); const sp = await mkSpecies();
-    // caught 20 min ago, original window ends in ~14 min; lots of ice was added 5 min ago
-    const c = await mkCatch(u.id, sp.id, 20, [{ agoMin: 20, kg: 0 }, { agoMin: 5, kg: 25 }]);
-    await raiseExpiryAlerts(minutes(15));            // past the ORIGINAL expiry
+    // caught 10 min ago, original (no ice) window is ~14.75 min so it ends in ~5 min; lots of ice was added 2 min ago
+    const c = await mkCatch(u.id, sp.id, 10, [{ agoMin: 10, kg: 0 }, { agoMin: 2, kg: 25 }]);
+    await raiseExpiryAlerts(minutes(10));            // past the ORIGINAL expiry, well before the new one (~3 h)
     assert.equal((await notes(u.id)).length, 0); assert.equal((await rows({ userId: u.id })).length, 0);
     await raiseExpiryAlerts(minutes(60 * 5));        // past the new, later expiry
     assert.equal((await notes(u.id, { catchId: c.id })).length, 1); assert.equal((await rows({ userId: u.id })).length, 1);

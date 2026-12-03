@@ -12,7 +12,7 @@ import Chip from '../components/ui/Chip'
 import Disclaimer from '../components/ui/Disclaimer'
 import Segmented from '../components/ui/Segmented'
 import { StallIcon } from '../components/buyer/BuyerIcons'
-import FishShape from '../components/FishShape'
+import FishArt from '../components/FishArt'
 import { FishIcon, PierIcon, RowsIcon } from '../components/icons'
 import { byUrgency, isActive, type Catch } from '../data/mock'
 import { useCatches } from '../data/store'
@@ -382,7 +382,7 @@ export default function Buyers() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 overflow-hidden rounded-md bg-gradient-to-r from-seafoam via-ice to-seafoam p-3 sm:p-4">
-          <FishShape shape={c.shape} className="h-11 w-20 shrink-0 text-teal" />
+          <FishArt shape={c.shape} species={c.species} speciesId={c.speciesId} size="sm" className="h-16 w-28 shrink-0" />
           <span aria-hidden="true" className="hidden h-10 w-px bg-line sm:block" />
           <div className="min-w-[8rem] flex-1">
             <p className="text-sm">{c.minsMin > 0 ? `${t('detail.timeleft')}: ${countdownText(c.minsMin)} · ${sellByText(c.hoursMin, lang, t)}` : t('detail.timesup')}</p>

@@ -413,3 +413,26 @@ html[data-simple='true'] .simple-hide { display: none; }
   .type-caption { font-size: 0.75rem; line-height: 1.35; font-weight: 400; }
   .type-nav { font-size: 0.625rem; line-height: 1.2; font-weight: 500; }
 }
+/* Fish pictures: one transparent set for both themes. The soft shadow lifts the silver body off the panel. */
+.fish-art {
+  filter: drop-shadow(0 6px 8px rgba(6, 51, 60, 0.28));
+  user-select: none;
+}
+:root[data-theme='night'] .fish-art {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(72, 196, 207, 0.18));
+}
+.fish-art-dim { opacity: 0.55; filter: grayscale(0.7) drop-shadow(0 4px 6px rgba(6, 51, 60, 0.2)); }
+
+/* The water panel the fish sits on: sea-foam by day, deep water at night. */
+.fish-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, var(--color-ice) 0%, var(--color-seafoam) 100%);
+}
+:root[data-theme='night'] .fish-panel {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(72, 196, 207, 0.16), transparent 60%),
+    linear-gradient(180deg, #0b2936 0%, #12485a 100%);
+}

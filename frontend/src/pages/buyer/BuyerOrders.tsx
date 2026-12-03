@@ -61,7 +61,7 @@ export default function BuyerOrders() {
             return (
               <li key={o.id} className="overflow-hidden rounded-lg border border-line bg-card/90 shadow-rest">
                 <button type="button" onClick={() => setOpenId(expanded ? null : o.id)} aria-expanded={expanded} className="flex w-full items-center gap-3 p-3 text-left sm:gap-4">
-                  <FishPhoto species={o.species} className="size-14 shrink-0 rounded-md sm:size-16" />
+                  <FishPhoto species={o.species} size="sm" className="size-14 shrink-0 rounded-md sm:size-16" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-numeral text-base font-bold leading-tight">{o.species} · {b('c.kg', { n: o.kg })}</span>
                     <span className="block truncate text-sm text-ink-soft">{b('c.from', { name: o.fisher })}</span>

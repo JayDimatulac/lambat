@@ -1,5 +1,5 @@
 import { Check, Minus, Plus } from 'lucide-react'
-import FishShape from '../FishShape'
+import FishArt from '../FishArt'
 import Chip from '../ui/Chip'
 import Segmented from '../ui/Segmented'
 import Dial from './Dial'
@@ -47,7 +47,7 @@ export function SpeciesStep({ draft, set, lastTileId }: StepProps & { lastTileId
             <button key={x.id} type="button" role="radio" aria-checked={on} onClick={() => set({ tileId: x.id, speciesId: defaultMember(x), variant: null })} className={cell(on)}>
               {x.id === lastTileId && <span className="absolute left-1 top-1 rounded-full bg-coral px-1.5 text-xs font-bold text-deep">{t('species.last')}</span>}
               {on && <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-teal text-on-accent"><Check size={14} strokeWidth={3} aria-hidden /></span>}
-              <FishShape shape={x.shape} className="mt-2 h-9 w-full text-teal" />
+              <span className="fish-panel mt-1 grid w-full place-items-center rounded-md py-1"><FishArt shape={x.shape} tileId={x.id} size="sm" className="h-[4.5rem] w-full" /></span>
               <span className="text-[15px] font-semibold leading-tight">{x.name}</span>
               <span className="simple-hide text-xs text-ink-soft">{x.aliases.length ? x.aliases.join(' · ') : x.english}</span>
             </button>

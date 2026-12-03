@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Check, ChevronRight, Clock, Share2, Trash2 } from 'lucide-react'
-import FishShape from '../FishShape'
+import FishArt from '../FishArt'
 import { RISK_ICON } from '../ui/RiskBadge'
 import { HORIZON_H, type Catch, type Outcome } from '../../data/mock'
 import { RISK } from '../../lib/risk'
@@ -56,11 +56,11 @@ function TrayCard({ c }: { c: Catch }) {
   const closed = !!c.outcome
   return (
     <article className={`relative flex flex-col rounded-lg border border-line bg-card p-4 shadow-rest transition hover:-translate-y-0.5 hover:shadow-raised ${closed ? 'opacity-80' : ''}`}>
-      <div className="relative h-24 overflow-hidden rounded-md bg-gradient-to-br from-seafoam to-ice">
+      <div className="fish-panel h-32 rounded-md">
         <svg aria-hidden="true" viewBox="0 0 200 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-8 w-full text-teal/15">
           <path fill="currentColor" d="M0 18C30 6 60 6 90 18S150 30 200 14V40H0Z" />
         </svg>
-        <FishShape shape={c.shape} className="absolute inset-x-8 top-1/2 h-14 -translate-y-1/2 text-teal" />
+        <FishArt shape={c.shape} species={c.species} speciesId={c.speciesId} dim={closed} className="absolute inset-x-4 top-0 h-[calc(100%-0.75rem)] w-[calc(100%-2rem)]" />
         {!closed && <div className="absolute right-1.5 top-1.5"><Ring c={c} /></div>}
       </div>
       <h3 className="mt-3 font-sans text-lg font-bold leading-tight">
@@ -105,7 +105,7 @@ export function ListView({ items }: { items: Catch[] }) {
               <span className={`grid size-10 shrink-0 place-items-center rounded-full ${c.outcome ? 'bg-seafoam text-navy' : `${r.bg} ${r.text}`}`}>
                 <Icon size={20} strokeWidth={1.8} aria-hidden />
               </span>
-              <FishShape shape={c.shape} className="hidden h-8 w-16 shrink-0 text-teal sm:block" />
+              <span className="fish-panel hidden h-14 w-24 shrink-0 place-items-center rounded-md sm:grid"><FishArt shape={c.shape} species={c.species} speciesId={c.speciesId} size="sm" dim={!!c.outcome} className="h-12 w-[5.5rem]" /></span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{c.species} · {c.kg} kg</span>
                 <span className="block truncate text-sm text-ink-soft">{c.place} · {agoText(c.hoursAgo, t)}</span>

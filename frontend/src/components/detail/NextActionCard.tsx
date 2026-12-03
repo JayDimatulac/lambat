@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Info, Lightbulb, Loader2 } from 'lucide-react'
-import RiskBadge from '../ui/RiskBadge'
 import { api, ApiError } from '../../lib/api'
 import { useT } from '../../lib/i18n'
 import { useSettings } from '../../lib/settings'
@@ -34,7 +33,7 @@ type Props = {
 const BUTTON = 'inline-flex min-h-12 items-center gap-2 rounded-full bg-coral px-5 text-base font-semibold text-deep'
 
 // "LAMBAT suggests": the server's rules choose the action; this card only shows it and the reasons.
-export default function NextActionCard({ id, species, kg, risk, stamp, onAction, onAddIce, onShare }: Props) {
+export default function NextActionCard({ id, species, kg, stamp, onAction, onAddIce, onShare }: Props) {
   const t = useT()
   const { lang } = useSettings()
   const l = lang === 'en' ? 'en' : 'fil'
@@ -115,7 +114,7 @@ export default function NextActionCard({ id, species, kg, risk, stamp, onAction,
                 </p>
               </div>
             </div>
-            <RiskBadge level={risk} />
+
           </div>
 
           <h3 className="text-xl font-bold leading-snug">{rec.title}</h3>

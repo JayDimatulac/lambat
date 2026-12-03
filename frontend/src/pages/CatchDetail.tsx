@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, Snowflake, Undo2 } from 'lucide-react'
+import { ArrowLeft, Check, Undo2 } from 'lucide-react'
 import ForkInTheNet from '../components/detail/ForkInTheNet'
-import Lifeline from '../components/detail/Lifeline'
+import CatchHero from '../components/detail/CatchHero'
 import AddIceSheet from '../components/detail/AddIceSheet'
 import OutcomeSheet from '../components/detail/OutcomeSheet'
-import SpeakButton from '../components/detail/SpeakButton'
+
 import NeedAlert from '../components/detail/NeedAlert'
 import { Story, WhyList } from '../components/detail/Story'
 import Disclaimer from '../components/ui/Disclaimer'
-import RiskBadge from '../components/ui/RiskBadge'
+
 import { useCatches } from '../data/store'
 import type { Outcome } from '../data/mock'
-import { agoText, clockText, countdownText, rangeText, sellByText } from '../lib/time'
+import { clockText, rangeText, sellByText } from '../lib/time'
 import { useT } from '../lib/i18n'
 import { useSettings } from '../lib/settings'
 import ExplainCard from '../components/detail/ExplainCard'
@@ -27,7 +27,7 @@ export default function CatchDetail() {
   const [sheet, setSheet] = useState<'ice' | Outcome | null>(null)
   const [pulse, setPulse] = useState(0)
   const [toast, setToast] = useState<string | null>(null)
-  const [, setBest] = useState<StrandId | null | undefined>(undefined) // the strand the server suggests 
+  const [best, setBest] = useState<StrandId | null | undefined>(undefined) // the strand the server suggests 
 
   useEffect(() => {
     if (!toast) return
@@ -53,7 +53,6 @@ export default function CatchDetail() {
 
   const closed = !!c.outcome
   const timesUp = c.minsMin <= 0
-  const upTo = c.minsMax - c.minsMin >= 30 ? t('detail.upto', { time: countdownText(c.minsMax) }) : null
   const speech = t('detail.speech', {
     species: c.species,
     kg: c.kg,
@@ -65,40 +64,9 @@ export default function CatchDetail() {
     <div className="space-y-4">
       {back}
       <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
-        {/* THE HERO: the countdown and the lifeline */}
-        <section
-          className="space-y-4 rounded-lg p-5 text-white shadow-raised lg:col-start-1"
-          style={{ background: 'linear-gradient(180deg, var(--tide-sky-0), var(--tide-sea-1) 65%, var(--tide-sea-2))' }}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h1 className="font-display text-[26px] font-semibold leading-tight text-white">{c.species}</h1>
-              <p className="text-sm text-white">{c.kg} kg · {c.place} · {agoText(c.hoursAgo, t)}</p>
-            </div>
-            <RiskBadge level={c.risk} />
-          </div>
-
-          {!closed && (
-            <>
-              <div>
-                <p className="text-sm font-semibold text-white">{t('detail.timeleft')}</p>
-                <p key={pulse} className="anim-pop mt-1 font-display text-6xl font-bold leading-none tabular-nums" aria-live="polite">
-                  {timesUp ? t('detail.timesup') : countdownText(c.minsMin)}
-                </p>
-                {upTo && !timesUp && <p className="mt-1 text-sm text-white">{upTo}</p>}
-                <p className="mt-2 font-semibold">{sellByText(c.hoursMin, lang, t)}</p>
-              </div>
-              <Lifeline c={c} caughtLabel={t('when.caught')} />
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setSheet('ice')} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cream px-4 text-sm font-semibold text-deep">
-                  <Snowflake size={20} strokeWidth={1.8} aria-hidden />
-                  {t('detail.addice')}
-                </button>
-                <SpeakButton text={speech} />
-              </div>
-            </>
-          )}
-        </section>
+        {/* THE HERO: the fish, one status, a slim tide bar */}
+        <CatchHero c={c} pulse={pulse} speech={speech} onAddIce={() => setSheet('ice')} />
+      
 
         {/* THE FORK, or the record of what happened */}
         <div className="space-y-4 lg:col-start-2 lg:row-span-3 lg:row-start-1">
@@ -127,15 +95,17 @@ export default function CatchDetail() {
               </button>
             </section>
           ) : (
-            <ForkInTheNet c={c} onSell={() => setSheet('sold')} onShare={() => setSheet('shared')} onLost={() => setSheet('lost')} />
+            <ForkInTheNet c={c} best={best} onSell={() => setSheet('sold')} onShare={() => setSheet('shared')} onLost={() => setSheet('lost')} />
           )}
           <Disclaimer />
         </div>
 
         {!closed && (
           <div className="space-y-4 lg:col-start-1">
-            <WhyList c={c} />
-            <ExplainCard id={c.id} species={c.species} kg={c.kg} risk={c.risk} />
+            <div className="overflow-hidden rounded-lg border border-line bg-card shadow-rest">
+              <WhyList c={c} bare />
+              <ExplainCard id={c.id} species={c.species} kg={c.kg} risk={c.risk} bare />
+            </div>
           </div>
         )}
         <div className="lg:col-start-1"><Story c={c} /></div>

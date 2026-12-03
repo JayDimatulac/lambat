@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { Link } from 'react-router-dom'
-import { HandCoins, HeartHandshake, Lock, Sparkles } from 'lucide-react'
+import { ChevronDown, HandCoins, HeartHandshake, Lock, Sparkles, Trash2 } from 'lucide-react'
 import { PierIcon } from '../icons'
 import type { Catch } from '../../data/mock'
 import { strandsFor, type StrandId, type StrandState } from '../../lib/actions'
@@ -55,6 +55,8 @@ export default function ForkInTheNet({ c, best, onSell, onShare, onLost }: Props
   const t = useT()
   const { lang } = useSettings()
   const states = strandsFor(c, best)
+   const openIds = ORDER.filter((id) => states[id].status !== 'locked')
+   const lockedIds = ORDER.filter((id) => states[id].status === 'locked') 
 
   const hints: Record<StrandId, string> = {
     sell: sellByText(c.hoursMin, lang, t),
@@ -99,14 +101,36 @@ export default function ForkInTheNet({ c, best, onSell, onShare, onLost }: Props
           </svg>
           <h2 className="py-3 text-xl">{t('detail.fork')}</h2>
         </li>
-        {ORDER.map((id, i) => (
+        {openIds.map((id, i) => (
           <li key={id} className="flex pb-3">
-            <Strand status={states[id].status} last={i === ORDER.length - 1} />
+            <Strand status={states[id].status} last={i === openIds.length - 1 && lockedIds.length === 0} />
             <div className="min-w-0 flex-1">{choice(id)}</div>
           </li>
         ))}
+        {/* the choices that are not possible right now share one quiet line, so they do not look like options */}
+        {lockedIds.length > 0 && (
+          <li className="flex pb-3">
+            <Strand status="locked" last />
+            <details className="group min-w-0 flex-1 self-center rounded-md border border-dashed border-line bg-mint px-3">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-ink-soft">
+                <Lock size={16} strokeWidth={1.8} aria-hidden />
+                <span className="flex-1">{t('fork.locked', { n: lockedIds.length })}</span>
+                <ChevronDown size={18} strokeWidth={1.8} className="transition group-open:rotate-180" aria-hidden />
+              </summary>
+              <ul className="space-y-2 pb-3">
+                {lockedIds.map((id) => (
+                  <li key={id} className="text-sm">
+                    <span className="block font-semibold">{t(TITLES[id])}</span>
+                    <span className="block text-ink-soft">{states[id].reason ? t(states[id].reason) : hints[id]}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        )}
       </ul>
-      <button type="button" onClick={onLost} className="mt-1 min-h-12 w-full rounded-full border border-dashed border-line px-4 text-sm font-semibold text-ink-soft hover:bg-seafoam/50">
+      <button type="button" onClick={onLost} className="mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink-soft hover:bg-seafoam/50">
+        <Trash2 size={16} strokeWidth={1.8} aria-hidden />
         {t('outcome.lostlink')}
       </button>
     </section>

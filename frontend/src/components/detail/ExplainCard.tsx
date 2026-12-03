@@ -35,7 +35,7 @@ function Bullets({ items }: { items: string[] }) {
 
 // Asks the server to explain the estimate in plain words. The server only uses numbers it calculated itself,
 // and falls back to a fixed text if the AI is busy, so this never comes back empty.
-export default function ExplainCard({ id, species, kg, risk }: { id: string; species: string; kg: number; risk: RiskLevel }) {
+export default function ExplainCard({ id, species, kg, risk, bare = false }: { id: string; species: string; kg: number; risk: RiskLevel; bare?: boolean }) {
   const t = useT()
   const { lang } = useSettings()
   const [busy, setBusy] = useState(false)
@@ -66,7 +66,7 @@ export default function ExplainCard({ id, species, kg, risk }: { id: string; spe
   const s = answer?.sections
 
   return (
-    <section className="space-y-4 rounded-lg border border-line bg-card p-5 shadow-rest">
+    <section className={bare ? 'space-y-4 border-t border-line p-4' : 'space-y-4 rounded-lg border border-line bg-card p-5 shadow-rest'}>
       {!answer && (
         <button
           type="button"

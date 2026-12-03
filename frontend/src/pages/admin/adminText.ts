@@ -200,6 +200,16 @@ const EN = {
   'ov.act.advisory': 'Advisory published',
   'ov.act.buyer': 'New buyer for approval',
   'adv.t.weather': 'Weather / sea condition',
+  'rh.act.APPROVE': 'Approved',
+  'rh.act.REQUEST_CORRECTION': 'Correction asked',
+  'rh.act.REJECT': 'Rejected',
+  'rh.all': 'All decisions',
+  'rh.who.all': 'All reviewers',
+  'rh.who.mine': 'My decisions',
+  'rh.by': 'by {name}',
+  'rh.empty': 'No review decisions yet.',
+  'rh.error': 'Could not load the review history.',
+  'rh.note': 'Every approval, correction request and rejection is recorded here.',
 }
 
 export type AKey = keyof typeof EN
@@ -404,6 +414,16 @@ const FIL: Record<AKey, string> = {
   'ov.act.advisory': 'Nailathalang abiso',
   'ov.act.buyer': 'Bagong mamimili para sa pag-apruba',
   'adv.t.weather': 'Panahon / kondisyon ng dagat',
+  'rh.act.APPROVE': 'Inaprubahan',
+  'rh.act.REQUEST_CORRECTION': 'Humingi ng pagwawasto',
+  'rh.act.REJECT': 'Tinanggihan',
+  'rh.all': 'Lahat ng desisyon',
+  'rh.who.all': 'Lahat ng tagasuri',
+  'rh.who.mine': 'Mga desisyon ko',
+  'rh.by': 'ni {name}',
+  'rh.empty': 'Wala pang naitalang desisyon.',
+  'rh.error': 'Hindi ma-load ang kasaysayan ng pagsusuri.',
+  'rh.note': 'Naitatala rito ang bawat pag-apruba, paghingi ng pagwawasto at pagtanggi.',
 }
 
 // labels for roles, whether they come from the app (fisherfolk) or the API (FISHERFOLK)

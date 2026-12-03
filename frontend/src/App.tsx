@@ -34,6 +34,7 @@ const AdvisoryReview = lazy(() => import('./pages/admin/AdvisoryReview'))
 const AdminAccounts = lazy(() => import('./pages/admin/AdminAccounts'))
 const Reports = lazy(() => import('./pages/admin/Reports'))
 const ActivityLog = lazy(() => import('./pages/admin/ActivityLog'))
+const ReviewHistory = lazy(() => import('./pages/admin/ReviewHistory'))
 const AdminProfile = lazy(() => import('./pages/admin/AdminProfile'))
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
 const BuyerWaiting = lazy(() => import('./pages/buyer/BuyerWaiting'))
@@ -118,7 +119,7 @@ export default function App() {
             <Route path="listings" element={<Listings />} />
             <Route path="advisories" element={<Advisories />} />
             <Route path="reference" element={<Reference />} />
-            <Route path="history" element={<Soon />} />
+            <Route path="history" element={<ReviewHistory />} />
             <Route path="account" element={<AdminProfile />} />
             <Route path="settings" element={<SuperOnly><AdminSettings /></SuperOnly>} />
             <Route path="advisory-review" element={<SuperOnly><AdvisoryReview /></SuperOnly>} />

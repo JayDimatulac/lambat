@@ -280,6 +280,22 @@ adminRouter.get("/users/:id/reviews", async (req, res) => {
   });
   res.json(rows);
 });
+
+// Every review decision across all applicants, newest first. This feeds the admin Review History page.
+adminRouter.get("/reviews", async (req, res) => {
+  const raw = Number(req.query.limit);
+  const take = Number.isFinite(raw) ? Math.min(Math.max(Math.trunc(raw), 1), 500) : 200;
+  const rows = await prisma.verificationReview.findMany({
+    orderBy: { createdAt: "desc" },
+    take,
+    include: {
+      user: { select: { id: true, name: true, role: true, businessName: true, barangay: true } },
+      reviewer: { select: { id: true, name: true } },
+    },
+  });
+  res.json(rows);
+});
+
 // Create an ADMIN or ORGANIZATION account
 adminRouter.post("/users", async (req, res) => {
   const { role, name, mobile, password, barangay } = req.body ?? {};

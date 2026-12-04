@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Check, ChevronDown, CloudSun, LogOut, MapPin, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Plus, Send, Sparkles, Wifi, WifiLow, WifiOff } from 'lucide-react'
+import { Check, ChevronDown, CloudSun, LogOut, MapPin, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Send, Sparkles, Wifi, WifiLow, WifiOff } from 'lucide-react'
 import { FishIcon, KnotPlusIcon, PierIcon, TideIcon } from '../icons'
 import { useT, type Key } from '../../lib/i18n'
 import { useSettings, type Connection } from '../../lib/settings'
@@ -35,17 +35,28 @@ const pageTitles: { to: string; label: Key }[] = [
 
 const isActive = (item: Item, path: string) => (item.end ? path === item.to : path.startsWith(item.to))
 
-/* The float: a round buoy with a rope ring. Logging a catch is the one primary action. */
-function FloatButton({ size }: { size: 'sm' | 'lg' }) {
-  const t = useT()
-  const dim = size === 'lg' ? 'size-16' : 'size-14'
+/* The float: a round buoy with a rope ring. Logging a catch is the one primary action.
+   FloatArt is the drawing; the phone bar and the desktop dock both use it so the button looks the same everywhere. */
+const floatDim = { sm: 'size-14', lg: 'size-16', rail: 'size-12' } as const
+const floatIcon = { sm: 26, lg: 30, rail: 24 } as const
+
+function FloatArt({ size }: { size: keyof typeof floatDim }) {
   return (
-    <Link to="/catches/new" aria-label={t('page.log')} className={`relative grid ${dim} place-items-center rounded-full bg-coral text-deep shadow-raised transition active:scale-95`}>
+    <span className={`relative grid ${floatDim[size]} shrink-0 place-items-center rounded-full bg-coral text-deep shadow-raised`}>
       <svg viewBox="0 0 72 72" className="pointer-events-none absolute -inset-1 size-[calc(100%+8px)]" aria-hidden="true">
         <circle cx="36" cy="36" r="33" fill="none" stroke="var(--color-cream)" strokeWidth="4" strokeDasharray="7 4.4" strokeLinecap="round" />
         <circle cx="36" cy="36" r="33" fill="none" stroke="var(--color-coral)" strokeOpacity="0.5" strokeWidth="1.2" />
       </svg>
-      <KnotPlusIcon size={size === 'lg' ? 30 : 26} />
+      <KnotPlusIcon size={floatIcon[size]} />
+    </span>
+  )
+}
+
+function FloatButton({ size }: { size: 'sm' | 'lg' }) {
+  const t = useT()
+  return (
+    <Link to="/catches/new" aria-label={t('page.log')} className="block rounded-full transition active:scale-95">
+      <FloatArt size={size} />
     </Link>
   )
 }
@@ -79,17 +90,15 @@ function Rail({ open }: { open: boolean }) {
           <Logo size={48} emblemOnly={!open} />
         </Link>
 
-        {/* The one primary action: a perfect circle when the dock is slim, a pill when it is open */}
+        {/* The one primary action: the same rope-ringed float as the phone bar, with its label beside it when the dock is open */}
         <Link
           to="/catches/new"
           aria-label={t('page.log')}
           title={open ? undefined : t('page.log')}
-          className={`flex h-12 shrink-0 items-center overflow-hidden rounded-full bg-coral font-bold text-deep shadow-raised transition hover:bg-peach active:scale-95 ${open ? 'w-full pl-2' : 'mx-auto w-12 justify-center'}`}
+          className={`group flex shrink-0 items-center rounded-full transition active:scale-95 ${open ? 'w-full gap-3 py-1 pl-1.5 pr-2 hover:bg-seafoam/70' : 'mx-auto justify-center py-1'}`}
         >
-          <span className="grid size-12 shrink-0 place-items-center">
-            <Plus size={24} strokeWidth={2.6} aria-hidden="true" />
-          </span>
-          {open && <span className="whitespace-nowrap pr-5">{t('page.log')}</span>}
+          <FloatArt size="rail" />
+          {open && <span className="min-w-0 whitespace-nowrap font-bold text-navy">{t('page.log')}</span>}
         </Link>
 
         <div aria-hidden="true" className="my-4 h-px shrink-0 bg-line" />

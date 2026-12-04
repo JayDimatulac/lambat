@@ -2,6 +2,7 @@ import { Router } from "express";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { marketplaceBlock } from "../lib/access";
+import { maskMobile } from "../lib/phone";
 
 export const needsRouter = Router();
 
@@ -127,14 +128,16 @@ needsRouter.get("/matches", requireAuth, requireRole("FISHERFOLK"), async (req, 
     orderBy: { createdAt: "desc" },
     include: {
       species: { select: speciesSelect },
-      buyer: { select: { id: true, businessName: true, buyerType: true, barangay: true } },
+      buyer: { select: { id: true, businessName: true, buyerType: true, barangay: true, mobile: true } },
     },
   });
 
-  const rows = needs.map((n) => ({
+  // only a masked number leaves the server here; the full number comes with a confirmed order
+  const rows = needs.map(({ buyer: { mobile, ...buyer }, ...n }) => ({
     ...n,
+    buyer: { ...buyer, mobileMasked: maskMobile(mobile) },
     sameBarangay:
-      n.barangay.toLowerCase() === myArea || n.buyer.barangay.toLowerCase() === myArea,
+      n.barangay.toLowerCase() === myArea || buyer.barangay.toLowerCase() === myArea,
   }));
   rows.sort((a, b) => Number(b.sameBarangay) - Number(a.sameBarangay));
 

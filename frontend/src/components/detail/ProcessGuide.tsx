@@ -3,6 +3,7 @@ import { ArrowRight, Check, ExternalLink, Loader2, Lock, X } from 'lucide-react'
 import type { Catch } from '../../data/mock'
 import { api, ApiError } from '../../lib/api'
 import { iceFromLanding, type Pathway } from '../../lib/pathways'
+import { pathText } from '../../lib/pathwaysFil'
 import { useT, type TFn } from '../../lib/i18n'
 import { useSettings } from '../../lib/settings'
 
@@ -16,6 +17,7 @@ type Guide = {
   preparation: string[]
   steps: string[]
   safety: string[]
+  translated?: boolean // false when a Filipino guide was asked for but parts of it are still in English
   source: { title: string; issuer: string; version: string | null; url: string | null }
 }
 type Ai = { about: string; terms: { term: string; meaning: string }[]; source: 'ai' | 'template' }
@@ -52,7 +54,7 @@ function Bullets({ items }: { items: string[] }) {
   )
 }
 
-function Ticks({ items, on, onToggle, locked }: { items: string[]; on: (i: number, text: string) => boolean; onToggle: (i: number) => void; locked?: (text: string) => boolean }) {
+function Ticks({ items, on, onToggle, locked, show }: { items: string[]; on: (i: number, text: string) => boolean; onToggle: (i: number) => void; locked?: (text: string) => boolean; show?: (text: string) => string }) {
   return (
     <ul className="space-y-1.5">
       {items.map((text, i) => {
@@ -70,7 +72,7 @@ function Ticks({ items, on, onToggle, locked }: { items: string[]; on: (i: numbe
               <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 transition ${checked ? 'border-teal bg-teal text-on-accent' : 'border-line'}`}>
                 {checked && <Check size={14} strokeWidth={3} aria-hidden />}
               </span>
-              <span className="flex-1">{text}</span>
+              <span className="flex-1">{show ? show(text) : text}</span>
             </button>
           </li>
         )
@@ -255,9 +257,9 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
       <div key={tab} className="anim-rise min-h-[200px] space-y-5 p-4 sm:p-5">
         {tab === 'check' && (
           <>
-            <p className="rounded-xl bg-mint p-3.5 text-sm italic">{pathway.wording}</p>
+            <p className="rounded-xl bg-mint p-3.5 text-sm italic">{pathText(pathway.wording, requestLang)}</p>
             <Group title={`${t('va.check')} · ${t('va.checked', { n: done, total })}`}>
-              <Ticks items={pathway.conditions} on={condOn} onToggle={(i) => toggle(`c${i}`)} locked={isIceItem} />
+              <Ticks items={pathway.conditions} on={condOn} onToggle={(i) => toggle(`c${i}`)} locked={isIceItem} show={(x) => pathText(x, requestLang)} />
             </Group>
             <div className="space-y-2.5 rounded-xl border border-risk-critical-line/40 bg-risk-critical-bg p-3.5">
               <h4 className="text-sm font-bold uppercase tracking-wide text-risk-critical">{t('va.avoid')}</h4>
@@ -265,7 +267,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
                 {pathway.avoid.map((text) => (
                   <li key={text} className="flex items-start gap-2.5">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-card text-risk-critical" aria-hidden="true"><X size={12} strokeWidth={3} /></span>
-                    {text}
+                    {pathText(text, requestLang)}
                   </li>
                 ))}
               </ul>
@@ -348,7 +350,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
         )}
         {data?.disclaimer && <p className="italic">{data.disclaimer}</p>}
         {data?.ai && <p>{data.ai.source === 'ai' ? t('explain.ai') : t('explain.plain')}</p>}
-        {lang === 'fil' && <p>{t('va.englishnote')}</p>}
+        {requestLang === 'fil' && guide?.translated === false && <p>{t('va.englishnote')}</p>}
       </footer>
     </section>
   )

@@ -8,7 +8,7 @@ import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { assess, iceFromLanding } from "../lib/engine";
 import {
-  askGuide, buildProcessingContext, checkSuitability, explainGuide, stepText,
+  askGuide, buildProcessingContext, checkSuitability, explainGuide, localizeRef, parseFil, stepText,
   suitabilityMessage, DISCLAIMER, type GuideIntro, type ProcessingReference,
 } from "../lib/processingGuide";
 
@@ -427,6 +427,7 @@ if (found.status !== "ACTIVE") return { ok: false as const, status: 409 as const
         safety: row.safety,
         source: { title: row.sourceTitle, issuer: row.sourceIssuer, version: row.sourceVersion, url: row.sourceUrl },
         verified: row.verified,
+        fil: parseFil((row as { translations?: unknown }).translations),
       }
     : null;
     return { ok: true as const, found, a, ref, suitability: checkSuitability(a, ref, iceFromLanding(found.iceEvents)) };
@@ -447,7 +448,9 @@ if (!r.ok) {
     res.status(r.status).json({ error: r.status === 404 ? "Catch not found" : "This catch already has an outcome" });
     return;
   }
-  const { found, a, ref, suitability } = r;
+  const { found, a, suitability } = r;
+  const loc = r.ref ? localizeRef(r.ref, lang) : null;
+  const ref = loc?.ref ?? null;
   const base = { product, suitability, message: suitabilityMessage(suitability, lang), disclaimer: DISCLAIMER[lang] };
 
   // not suitable or not verified: no steps, no AI call
@@ -488,6 +491,7 @@ if (!r.ok) {
       steps: ref.steps.map((s) => stepText(s, lang)), // straight from the knowledge base, never from the AI
       safety: ref.safety,
       source: ref.source,
+      translated: loc?.translated ?? true, // false: Filipino was asked for but some of this guide is still in English
     },
     ai: hit.value,
   });
@@ -509,7 +513,8 @@ catchesRouter.post("/:id/processing/ask", requireAuth, requireRole("FISHERFOLK")
     res.status(r.status).json({ error: r.status === 404 ? "Catch not found" : "This catch already has an outcome" });
     return;
   }
-  const { found, a, ref, suitability } = r;
+  const { found, a, suitability } = r;
+  const ref = r.ref ? localizeRef(r.ref, lang).ref : null;
   if (suitability.status !== "SUITABLE" || !ref) {
     res.status(409).json({ error: suitabilityMessage(suitability, lang), suitability });
     return;

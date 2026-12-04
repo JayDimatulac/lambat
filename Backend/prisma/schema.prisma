@@ -404,6 +404,9 @@ model ProcessingGuide {
   sourceUrl     String?
   verified      Boolean     @default(false) // only true after the team checks it against the source
   active        Boolean     @default(true)
+  // Filipino text: { "fil": { "description": "...", "equipment": [...], "ingredients": [...], "preparation": [...], "safety": [...] } }
+  // Each list must have as many items as the English one, in the same order. The steps carry their own "fil" inside `steps`.
+  translations  Json?
   createdAt     DateTime    @default(now())
 
   species Species @relation(fields: [speciesId], references: [id], onDelete: Cascade)

@@ -1,0 +1,417 @@
+erDiagram
+
+        Role {
+            FISHERFOLK FISHERFOLK
+BUYER BUYER
+ADMIN ADMIN
+SUPER_ADMIN SUPER_ADMIN
+ORGANIZATION ORGANIZATION
+        }
+    
+
+
+        AccountStatus {
+            ACTIVE ACTIVE
+PENDING PENDING
+SUSPENDED SUSPENDED
+REJECTED REJECTED
+        }
+    
+
+
+        VerificationStatus {
+            NOT_SUBMITTED NOT_SUBMITTED
+PENDING PENDING
+NEEDS_CORRECTION NEEDS_CORRECTION
+APPROVED APPROVED
+REJECTED REJECTED
+        }
+    
+
+
+        CatchStatus {
+            ACTIVE ACTIVE
+SOLD SOLD
+REDISTRIBUTED REDISTRIBUTED
+PROCESSED PROCESSED
+DISCARDED DISCARDED
+        }
+    
+
+
+        AdvisorySeverity {
+            INFO INFO
+WARNING WARNING
+DANGER DANGER
+        }
+    
+
+
+        AdvisoryStatus {
+            DRAFT DRAFT
+PENDING_REVIEW PENDING_REVIEW
+PUBLISHED PUBLISHED
+REJECTED REJECTED
+        }
+    
+
+
+        SmsStatus {
+            QUEUED QUEUED
+SENDING SENDING
+SENT SENT
+DELIVERED DELIVERED
+FAILED FAILED
+SKIPPED SKIPPED
+        }
+    
+
+
+        SmsTrigger {
+            BUYER_APPROVED BUYER_APPROVED
+FISHERFOLK_APPROVED FISHERFOLK_APPROVED
+ADVISORY_PUBLISHED ADVISORY_PUBLISHED
+CATCH_EXPIRY CATCH_EXPIRY
+WELCOME WELCOME
+        }
+    
+
+
+        NotificationType {
+            ADVISORY ADVISORY
+HIGH_RISK HIGH_RISK
+OFFER OFFER
+ORDER ORDER
+SYSTEM SYSTEM
+        }
+    
+
+
+        RiskLevel {
+            LOW LOW
+MEDIUM MEDIUM
+HIGH HIGH
+        }
+    
+
+
+        NeedStatus {
+            OPEN OPEN
+FULFILLED FULFILLED
+CANCELLED CANCELLED
+        }
+    
+
+
+        OfferStatus {
+            PENDING PENDING
+ACCEPTED ACCEPTED
+DECLINED DECLINED
+WITHDRAWN WITHDRAWN
+EXPIRED EXPIRED
+        }
+    
+
+
+        OrderStatus {
+            CONFIRMED CONFIRMED
+COMPLETED COMPLETED
+CANCELLED CANCELLED
+        }
+    
+  "User" {
+    String id "🗝️"
+    String mobile 
+    String email "❓"
+    String passwordHash 
+    Role role 
+    AccountStatus status 
+    String name 
+    String barangay 
+    String boatOrGear "❓"
+    String fishingArea "❓"
+    String businessName "❓"
+    String buyerType "❓"
+    String statusNote "❓"
+    Json profile "❓"
+    DateTime passwordChangedAt "❓"
+    Boolean mobileVerified 
+    Boolean smsOptIn 
+    DateTime smsOptInAt "❓"
+    DateTime smsOptOutAt "❓"
+    Boolean canDraftAdvisories 
+    VerificationStatus verificationStatus 
+    DateTime verifiedAt "❓"
+    String verifiedById "❓"
+    DateTime createdAt 
+    DateTime updatedAt 
+    }
+  
+
+  "Species" {
+    String id "🗝️"
+    String code "❓"
+    String englishName 
+    String scientificName 
+    String localNames 
+    Int l0Min "❓"
+    Int l0Max "❓"
+    Boolean histamine 
+    }
+  
+
+  "CatchBatch" {
+    String id "🗝️"
+    Float kilos 
+    String place "❓"
+    DateTime caughtAt 
+    CatchStatus status 
+    DateTime closedAt "❓"
+    String closedRisk "❓"
+    DateTime createdAt 
+    String clientRef "❓"
+    String source 
+    }
+  
+
+  "Advisory" {
+    String id "🗝️"
+    String title 
+    String body 
+    AdvisorySeverity severity 
+    Role audience "❓"
+    Boolean active 
+    DateTime expiresAt "❓"
+    DateTime createdAt 
+    AdvisoryStatus status 
+    String reviewedById "❓"
+    DateTime reviewedAt "❓"
+    String reviewNote "❓"
+    DateTime publishedAt "❓"
+    String titleFil "❓"
+    String bodyFil "❓"
+    String source 
+    String category "❓"
+    String reasoning "❓"
+    Json facts "❓"
+    }
+  
+
+  "Notification" {
+    String id "🗝️"
+    NotificationType type 
+    String title 
+    String body 
+    String catchId "❓"
+    String dedupeKey "❓"
+    DateTime readAt "❓"
+    DateTime createdAt 
+    }
+  
+
+  "Pathway" {
+    String id "🗝️"
+    String name 
+    RiskLevel allowedRisks 
+    String requiredConditions 
+    String avoidConditions 
+    String recommendation 
+    String source "❓"
+    Boolean active 
+    DateTime createdAt 
+    }
+  
+
+  "BuyerNeed" {
+    String id "🗝️"
+    Float kilos 
+    Float pricePerKg "❓"
+    DateTime neededBy "❓"
+    String barangay 
+    String note "❓"
+    NeedStatus status 
+    DateTime createdAt 
+    }
+  
+
+  "Offer" {
+    String id "🗝️"
+    Float kilos 
+    Float pricePerKg 
+    String message "❓"
+    OfferStatus status 
+    DateTime createdAt 
+    DateTime respondedAt "❓"
+    }
+  
+
+  "Order" {
+    String id "🗝️"
+    Float kilos 
+    Float pricePerKg 
+    OrderStatus status 
+    DateTime createdAt 
+    DateTime completedAt "❓"
+    }
+  
+
+  "IceEvent" {
+    String id "🗝️"
+    DateTime at 
+    Float iceKg 
+    }
+  
+
+  "otp_codes" {
+    String id "🗝️"
+    String phone 
+    String purpose 
+    String user_id "❓"
+    String code_hash 
+    Int attempts 
+    DateTime expires_at 
+    DateTime consumed_at "❓"
+    DateTime created_at 
+    }
+  
+
+  "reset_tokens" {
+    String id "🗝️"
+    String token_hash 
+    String user_id 
+    DateTime expires_at 
+    DateTime used_at "❓"
+    }
+  
+
+  "sms_inbox" {
+    String id "🗝️"
+    String provider_message_id "❓"
+    String sender_number 
+    String message_body 
+    DateTime received_at 
+    String processing_status 
+    String failure_reason "❓"
+    }
+  
+
+  "sms_logs" {
+    String id "🗝️"
+    String recipient 
+    String message_type 
+    String provider_message_id "❓"
+    String status 
+    DateTime created_at 
+    }
+  
+
+  "ProcessingGuide" {
+    String id "🗝️"
+    String product 
+    String description 
+    Boolean requiresIce 
+    RiskLevel allowedRisks 
+    String equipment 
+    String ingredients 
+    String preparation 
+    Json steps 
+    String safety 
+    String sourceTitle 
+    String sourceIssuer 
+    String sourceVersion "❓"
+    String sourceUrl "❓"
+    Boolean verified 
+    Boolean active 
+    DateTime createdAt 
+    }
+  
+
+  "VerificationReview" {
+    String id "🗝️"
+    String action 
+    String note "❓"
+    DateTime createdAt 
+    }
+  
+
+  "SmsMessage" {
+    String id "🗝️"
+    SmsTrigger trigger 
+    String recipient 
+    String body 
+    String dedupeKey 
+    Int priority 
+    SmsStatus status 
+    String skipReason "❓"
+    String refType "❓"
+    String refId "❓"
+    Json refMeta "❓"
+    Int attempts 
+    DateTime nextAttemptAt 
+    DateTime expiresAt "❓"
+    DateTime lockedAt "❓"
+    DateTime attemptStartedAt "❓"
+    String providerBatchId "❓"
+    String providerMessageId "❓"
+    String providerStatus "❓"
+    String errorCode "❓"
+    String errorMessage "❓"
+    DateTime acceptedAt "❓"
+    DateTime sentAt "❓"
+    DateTime deliveredAt "❓"
+    DateTime failedAt "❓"
+    DateTime createdAt 
+    DateTime updatedAt 
+    }
+  
+
+  "SmsGatewayState" {
+    String key "🗝️"
+    Json value "❓"
+    DateTime leaseUntil "❓"
+    DateTime updatedAt 
+    }
+  
+
+  "TextbeeWebhookEvent" {
+    String idempotencyKey "🗝️"
+    DateTime receivedAt 
+    }
+  
+    "User" |o--|| "Role" : "enum:role"
+    "User" |o--|| "AccountStatus" : "enum:status"
+    "User" |o--|| "VerificationStatus" : "enum:verificationStatus"
+    "CatchBatch" |o--|| "CatchStatus" : "enum:status"
+    "CatchBatch" }o--|| "User" : "user"
+    "CatchBatch" }o--|| "Species" : "species"
+    "Advisory" |o--|| "AdvisorySeverity" : "enum:severity"
+    "Advisory" |o--|o "Role" : "enum:audience"
+    "Advisory" |o--|| "AdvisoryStatus" : "enum:status"
+    "Advisory" }o--|o "CatchBatch" : "catch"
+    "Advisory" }o--|| "User" : "createdBy"
+    "Notification" |o--|| "NotificationType" : "enum:type"
+    "Notification" }o--|| "User" : "user"
+    "Notification" }o--|o "Advisory" : "advisory"
+    "Pathway" |o--}o "RiskLevel" : "enum:allowedRisks"
+    "Pathway" }o--|| "Species" : "species"
+    "BuyerNeed" |o--|| "NeedStatus" : "enum:status"
+    "BuyerNeed" }o--|| "User" : "buyer"
+    "BuyerNeed" }o--|| "Species" : "species"
+    "Offer" |o--|| "OfferStatus" : "enum:status"
+    "Offer" }o--|| "CatchBatch" : "catch"
+    "Offer" }o--|| "User" : "fisher"
+    "Offer" }o--|| "User" : "buyer"
+    "Offer" }o--|o "BuyerNeed" : "need"
+    "Order" |o--|| "OrderStatus" : "enum:status"
+    "Order" |o--|| "Offer" : "offer"
+    "Order" }o--|| "CatchBatch" : "catch"
+    "Order" }o--|| "User" : "fisher"
+    "Order" }o--|| "User" : "buyer"
+    "IceEvent" }o--|| "CatchBatch" : "catch"
+    "ProcessingGuide" |o--}o "RiskLevel" : "enum:allowedRisks"
+    "ProcessingGuide" }o--|| "Species" : "species"
+    "VerificationReview" }o--|| "User" : "user"
+    "VerificationReview" }o--|| "User" : "reviewer"
+    "SmsMessage" |o--|| "SmsTrigger" : "enum:trigger"
+    "SmsMessage" |o--|| "SmsStatus" : "enum:status"
+    "SmsMessage" }o--|o "User" : "user"

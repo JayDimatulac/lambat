@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, ExternalLink, Loader2, Lock, X } from 'lucide-react'
 import type { Catch } from '../../data/mock'
 import { api, ApiError } from '../../lib/api'
@@ -30,7 +30,7 @@ type Processing = {
 
 function errText(e: unknown, t: TFn): string {
   const status = e instanceof ApiError ? e.status : -1
-  return status === 0 ? t('auth.err.network') : status === 429 ? t('auth.err.busy') : t('pg.err')
+  return status === 0 ? t('auth.err.network') : status === 429 ? t('pg.err.busy') : t('pg.err')
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
@@ -109,14 +109,17 @@ function Ring({ done, total, label }: { done: number; total: number; label: stri
    The page scrolls, not this card. The Process steps unlock once every check is ticked. */
 export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathway }) {
   const t = useT()
+  const tRef = useRef(t)
+  useEffect(() => { tRef.current = t }, [t])
   const { lang } = useSettings()
   const requestLang = lang === 'en' ? 'en' : 'fil'
 
   const [busy, setBusy] = useState(true)
   const [data, setData] = useState<Processing | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [tab, setTab] = useState<Tab>('check')
+  const [pickedTab, setTab] = useState<Tab>('check')
   const [ticked, setTicked] = useState<Set<string>>(new Set())
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -127,10 +130,10 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
     api
       .get<Processing>(`/catches/${c.id}/processing?product=${encodeURIComponent(pathway.name)}&lang=${requestLang}`)
       .then((r) => { if (!cancelled) setData(r) })
-      .catch((e: unknown) => { if (!cancelled) setError(errText(e, t)) })
+      .catch((e: unknown) => { if (!cancelled) setError(errText(e, tRef.current)) })
       .finally(() => { if (!cancelled) setBusy(false) })
     return () => { cancelled = true }
-  }, [c.id, pathway.name, requestLang, t])
+  }, [c.id, pathway.name, requestLang, attempt])
 
   const toggle = (key: string) =>
     setTicked((prev) => {
@@ -148,6 +151,9 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
   const ready = total > 0 && done === total
   const guide = data?.guide ?? null
   const aiAnswered = data?.ai?.source === 'ai'
+  // the guide loaded, but there is no verified guide for this fish and product
+  const noGuide = !busy && !error && !!data && !guide
+  const tab: Tab = noGuide ? 'check' : pickedTab
 
   const labels: Record<Tab, string> = {
     check: t('va.tab.check'),
@@ -162,14 +168,22 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
   const waiting = busy ? (
     <p className="inline-flex items-center gap-2 text-sm text-ink-soft"><Loader2 size={16} className="animate-spin" aria-hidden />{t('pg.loading')}</p>
   ) : error ? (
-    <p role="alert" className="text-sm font-semibold text-risk-critical">{error}</p>
+    <div role="alert" className="space-y-3">
+      <p className="text-sm font-semibold text-risk-critical">{error}</p>
+      <button type="button" onClick={() => setAttempt((n) => n + 1)} className="inline-flex min-h-12 items-center justify-center rounded-full border border-teal px-5 font-semibold text-teal">
+        {t('pg.retry')}
+      </button>
+    </div>
   ) : !guide ? (
     <div className="space-y-2 rounded-xl border border-dashed border-line bg-mint p-4 text-sm">
       <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${data?.suitability.status === 'NOT_SUITABLE' ? 'bg-risk-critical-bg text-risk-critical' : 'bg-seafoam text-teal'}`}>
         {data?.suitability.status === 'NOT_SUITABLE' ? t('pg.notsuitable') : t('pg.unverified')}
       </span>
-      {data?.suitability.reason === 'no_verified_guide' && <p className="font-semibold">{t('pg.verified')}</p>}
-      <p>{data?.message}</p>
+      {data?.suitability.reason === 'no_verified_guide' ? (
+        <p className="font-semibold">{t('pg.verified')}</p>
+      ) : (
+        <p>{data?.message}</p>
+      )}
     </div>
   ) : null
 
@@ -180,10 +194,10 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
           <div className="min-w-0 space-y-1">
             <p className="text-xs font-bold uppercase tracking-wide text-teal">{t('va.proc.title')}</p>
             <h3 className="break-words font-display text-2xl font-semibold leading-tight sm:text-3xl">{pathway.name}</h3>
-            {(aiAnswered || ready) && (
+            {(aiAnswered || (ready && !!guide)) && (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {aiAnswered && <span className="rounded-full bg-seafoam px-3 py-1 text-xs font-bold text-teal">{t('va.ai.badge')}</span>}
-                {ready && (
+                {ready && !!guide && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-risk-low-bg px-3 py-1 text-xs font-bold text-risk-low">
                     <Check size={12} strokeWidth={3} aria-hidden />{t('va.ready')}
                   </span>
@@ -191,7 +205,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
               </div>
             )}
           </div>
-          <Ring done={done} total={total} label={t('va.checked', { n: done, total })} />
+            {!noGuide && !error && <Ring done={done} total={total} label={t('va.checked', { n: done, total })} />}
         </div>
 
         {/* the AI's short explanation of the product */}
@@ -217,6 +231,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
         ) : null}
 
         {/* the four steps: number above the word on a phone, side by side from tablet up */}
+        {!noGuide && (
         <div role="tablist" className="grid grid-cols-4 gap-1 rounded-2xl border border-line bg-mint p-1">
           {ORDER.map((id, i) => (
             <button
@@ -234,6 +249,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
             </button>
           ))}
         </div>
+        )}
       </header>
 
       <div key={tab} className="anim-rise min-h-[200px] space-y-5 p-4 sm:p-5">
@@ -254,6 +270,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
                 ))}
               </ul>
             </div>
+            {noGuide && waiting}
           </>
         )}
 
@@ -306,7 +323,7 @@ export default function ProcessGuide({ c, pathway }: { c: Catch; pathway: Pathwa
           </>
         ))}
 
-        {nextTab && (
+        {nextTab && !noGuide && !error && (
           <button
             type="button"
             onClick={() => setTab(nextTab)}

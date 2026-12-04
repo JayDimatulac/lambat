@@ -115,7 +115,9 @@ const neededByFor = (when: When) => {
 }
 export const whenFrom = (neededBy: string | null): When => {
   if (!neededBy) return 'week'
-  const days = Math.ceil((new Date(neededBy).getTime() - Date.now()) / 86_400_000)
+  // Count calendar days, not hours. A need for "today" is saved as 11:59 pm today, so counting hours called it "tomorrow".
+  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((startOfDay(new Date(neededBy)) - startOfDay(new Date())) / 86_400_000)
   return days <= 0 ? 'today' : days === 1 ? 'tomorrow' : 'week'
 }
 

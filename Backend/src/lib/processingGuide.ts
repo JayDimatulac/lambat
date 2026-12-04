@@ -17,8 +17,11 @@ export type ProcessingReference = {
   steps: Step[];
   safety: string[];
   source: { title: string; issuer: string; version: string | null; url: string | null };
-  verified: boolean;
+    verified: boolean;
+  fil?: FilText | null; // Filipino text for the lists below, when the team has added it
 };
+
+export type FilText = { description?: string; equipment?: string[]; ingredients?: string[]; preparation?: string[]; safety?: string[] };
 
 export type SuitabilityStatus = "SUITABLE" | "NOT_SUITABLE" | "UNVERIFIED";
 export type Suitability = { status: SuitabilityStatus; reason: string | null };
@@ -111,12 +114,52 @@ export function buildProcessingContext(i: {
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
+// ---------- Filipino text ----------
+const LISTS = ["equipment", "ingredients", "preparation", "safety"] as const;
+
+// Reads ProcessingGuide.translations ({ "fil": { ... } }). Anything that is not text is ignored.
+export function parseFil(json: unknown): FilText | null {
+  const fil = (json as { fil?: unknown } | null)?.fil;
+  if (!fil || typeof fil !== "object") return null;
+  const src = fil as Record<string, unknown>;
+  const out: FilText = {};
+  const description = str(src.description);
+  if (description) out.description = description;
+  for (const k of LISTS) {
+    const v = src[k];
+    if (Array.isArray(v) && v.every((x) => typeof x === "string" && x.trim())) out[k] = v.map((x) => (x as string).trim());
+  }
+  return out;
+}
+
+// The guide in the person's language. English is always the fallback, never a guess:
+// a Filipino list is used only when it has the same number of items as the English one (the tick boxes depend on that).
+// `translated` is false when Filipino was asked for but some of the guide is still in English.
+export function localizeRef(ref: ProcessingReference, lang: Lang): { ref: ProcessingReference; translated: boolean } {
+  if (lang !== "fil") return { ref, translated: true };
+  const fil = ref.fil ?? {};
+  const out: ProcessingReference = { ...ref };
+  let translated = true;
+  for (const k of LISTS) {
+    const english = ref[k];
+    if (english.length === 0) continue;
+    const f = fil[k];
+    if (f && f.length === english.length) out[k] = f;
+    else translated = false;
+  }
+  if (fil.description) out.description = fil.description;
+  if (ref.steps.some((s) => !s.fil)) translated = false;
+  return { ref: out, translated };
+}
+
+
 // ---------- AI call 1: intro + term explanations ----------
 export type GuideIntro = { about: string; terms: { term: string; meaning: string }[]; source: "ai" | "template" };
 
 function introTemplate(ctx: ProcessingContext): GuideIntro {
   const r = ctx.reference;
-  const about = [r.description, r.recommendation].filter(Boolean).join(" ");
+  // the pathway recommendation is stored in English only, so a Filipino intro uses the (translated) description alone
+  const about = (ctx.language === "fil" ? [r.description] : [r.description, r.recommendation]).filter(Boolean).join(" ");
   return { about, terms: [], source: "template" };
 }
 

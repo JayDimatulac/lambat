@@ -7,6 +7,8 @@ import { ValueHero } from '../components/valueadded/ValueHero'
 import { byUrgency, isActive } from '../data/mock'
 import { useCatches } from '../data/store'
 import { pathwaysFor, type Pathway } from '../lib/pathways'
+import { pathText } from '../lib/pathwaysFil'
+import { useSettings } from '../lib/settings'
 import { productImage } from '../lib/productImages'
 import { agoText } from '../lib/time'
 import { useT, type Key } from '../lib/i18n'
@@ -36,6 +38,7 @@ const riskTag = (p: Pathway) => (p.allowed.length === 1 ? 'va.tag.low' : 'va.tag
 // One product: a photo on top, its name below, and why it is on the list. Tap to see its process.
 function ProductRow({ p, first, selected, onSelect }: { p: Pathway; first: boolean; selected: boolean; onSelect: () => void }) {
   const t = useT()
+  const { lang } = useSettings()
   const photo = productImage(p.name)
   return (
     <button
@@ -55,7 +58,7 @@ function ProductRow({ p, first, selected, onSelect }: { p: Pathway; first: boole
       <span className="flex items-center gap-2 p-3">
         <span className="min-w-0 flex-1">
           <b className="block truncate font-display text-lg leading-tight">{p.name}</b>
-          <span className="block truncate text-xs text-ink-soft">{p.detail}</span>
+          <span className="block truncate text-xs text-ink-soft">{pathText(p.detail, lang === 'en' ? 'en' : 'fil')}</span>
           <span className="mt-1.5 inline-block rounded-full bg-seafoam px-2 py-0.5 text-[11px] font-semibold text-teal">{t(riskTag(p))}</span>
         </span>
         <ChevronRight size={18} aria-hidden="true" className="hidden shrink-0 text-ink-soft lg:block" />

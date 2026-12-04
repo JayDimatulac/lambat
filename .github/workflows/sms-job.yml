@@ -15,6 +15,9 @@ concurrency:
   group: sms-job
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   sms-job:
     runs-on: ubuntu-latest

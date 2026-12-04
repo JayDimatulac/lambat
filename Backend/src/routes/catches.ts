@@ -150,7 +150,7 @@ catchesRouter.get("/:id", requireAuth, async (req, res) => {
     include: catchInclude,
   });
 
-  if (!found || (role !== "ADMIN" && found.userId !== userId)) {
+  if (!found || (role !== "ADMIN" && role !== "SUPER_ADMIN" && found.userId !== userId)) {
     res.status(404).json({ error: "Catch not found" });
     return;
   }

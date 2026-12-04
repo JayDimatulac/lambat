@@ -17,7 +17,7 @@ const orderInclude = {
     },
   },
   fisher: { select: { id: true, name: true, barangay: true } },
-  buyer: { select: { id: true, name: true, businessName: true, barangay: true } },
+  buyer: { select: { id: true, name: true, businessName: true, barangay: true, mobile: true } },
 };
 
 // My orders (selling for fisherfolk, buying for buyers)

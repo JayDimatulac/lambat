@@ -1,0 +1,17 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "darkMode": true,
+    "background": "#0D1116",
+    "primaryColor": "#0A2F3B",
+    "mainBkg": "#0A2F3B",
+    "primaryBorderColor": "#077987",
+    "primaryTextColor": "#F0F6FC",
+    "textColor": "#F0F6FC",
+    "lineColor": "#F47B62",
+    "defaultLinkColor": "#F47B62",
+    "edgeLabelBackground": "#0D1116",
+    "attributeBackgroundColorOdd": "#10242D",
+    "attributeBackgroundColorEven": "#122C37"
+  }
+}

@@ -742,16 +742,27 @@ adminRouter.patch("/users/:id/password", async (req, res) => {
     res.status(404).json({ error: "User not found" });
     return;
   }
-  const { role: callerRole } = res.locals.auth as { role: Role };
+  const { userId: callerId, role: callerRole } = res.locals.auth as { userId: string; role: Role };
   if (found.role === "SUPER_ADMIN" || (found.role === "ADMIN" && callerRole !== "SUPER_ADMIN")) {
     res.status(403).json({ error: "Only a Super Admin can reset an Admin password" });
     return;
   }
 
-  await prisma.user.update({
-    where: { id },
-    data: { passwordHash: await bcrypt.hash(password, 10), passwordChangedAt: new Date() },
-  });
+  const passwordHash = await bcrypt.hash(password, 10);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id }, data: { passwordHash, passwordChangedAt: new Date() } }),
+    // this signs the person out, so they see the reason when they log in again
+    prisma.notification.create({
+      data: {
+        userId: id,
+        type: "SYSTEM",
+        title: "Your password was reset",
+        body: "An admin reset your password. If you did not ask for this, tell LAMBAT support right away.",
+      },
+    }),
+  ]);
+  // audit trail in the server logs: who reset whose password, and when (never log the password itself)
+  console.log(`[audit] password reset target=${id} by=${callerId} role=${callerRole} at=${new Date().toISOString()}`);
   res.json({ ok: true });
 });
 

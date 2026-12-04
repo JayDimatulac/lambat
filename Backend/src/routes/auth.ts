@@ -1,5 +1,6 @@
 ﻿import { Router } from "express";
 import bcrypt from "bcrypt";
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import type { Prisma, User } from "@prisma/client";
 import { prisma } from "../db";
 import { signToken } from "../lib/jwt";
@@ -126,17 +127,33 @@ authRouter.post("/register", async (req, res) => {
   res.status(201).json({ token: signToken(user), user: publicUser(user) });
 });
 
-authRouter.post("/login", async (req, res) => {
+// Failed logins are also counted per mobile number, so guessing one account from many IPs is slowed too.
+// Only failures count: a correct login is never held against the person.
+const loginByMobileLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: Number(process.env.LOGIN_FAIL_LIMIT) || (process.env.NODE_ENV === "production" ? 10 : 1000),
+  skipSuccessfulRequests: true,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  keyGenerator: (req) => normalizeMobile(req.body?.mobile) ?? ipKeyGenerator(req.ip ?? ""),
+  message: { error: "Too many failed attempts for this number. Please try again in a few minutes." },
+});
+
+// A real bcrypt hash to compare against when the number is unknown, so a miss takes as long as a hit.
+const DUMMY_HASH = bcrypt.hashSync("lambat-not-a-real-password", 10);
+
+authRouter.post("/login", loginByMobileLimiter, async (req, res) => {
   const { mobile, password } = req.body ?? {};
   const cleanMobile = normalizeMobile(mobile);
 
   const user = cleanMobile
     ? await prisma.user.findUnique({ where: { mobile: cleanMobile } })
     : null;
-  const passwordOk =
-    user && typeof password === "string"
-      ? await bcrypt.compare(password, user.passwordHash)
+  const passwordMatches =
+    typeof password === "string"
+      ? await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)
       : false;
+  const passwordOk = !!user && passwordMatches;
 
   if (!user || !passwordOk) {
     res.status(401).json({ error: "Wrong mobile number or password" });

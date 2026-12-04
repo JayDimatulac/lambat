@@ -33,6 +33,11 @@ export default function OrdersToFinish({ orders, onChanged }: { orders: ApiOrder
             {o.buyer.businessName || o.buyer.name} bought {o.kilos} kg {fishName(o.catch.species)} at ₱{o.pricePerKg}/kg
             <span className="block font-normal text-ink-soft">Total ₱{(o.kilos * o.pricePerKg).toLocaleString('en-US')} · {o.buyer.barangay}</span>
           </p>
+          {o.buyer.mobile && (
+            <a href={`tel:${o.buyer.mobile}`} className="inline-flex min-h-11 items-center rounded-full bg-teal px-4 text-sm font-semibold text-white">
+              Call {o.buyer.mobile}
+            </a>
+          )}
           <div className="flex gap-2">
             <button type="button" disabled={busy === o.id} onClick={() => run(o.id, 'complete')} className="min-h-11 rounded-full bg-coral px-4 text-sm font-semibold text-deep disabled:opacity-60">Mark as done</button>
             <button type="button" disabled={busy === o.id} onClick={() => run(o.id, 'cancel')} className="min-h-11 rounded-full border-2 border-line px-4 text-sm font-semibold disabled:opacity-60">Cancel order</button>

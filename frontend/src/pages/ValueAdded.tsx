@@ -101,7 +101,7 @@ export default function ValueAdded() {
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       {/* The catch picker lives inside the hero card. Species, quantity and condition all come from the catch you logged. */}
       <ValueHero c={chosen}>
-        <div className="grid gap-2">
+        <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-1">
           <Field label={t('va.sel.species')} icon={<FishIcon size={20} />}>
             <select
               value={chosen.species}

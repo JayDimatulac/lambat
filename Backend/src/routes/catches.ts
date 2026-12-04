@@ -387,7 +387,7 @@ catchesRouter.post(
 // ---------- Value-Added Processing Guide ----------
 const processingLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  limit: 30,
+  limit: 120,
   keyGenerator: (_req, res) => (res.locals.auth as { userId: string }).userId,
   standardHeaders: "draft-7",
   legacyHeaders: false,

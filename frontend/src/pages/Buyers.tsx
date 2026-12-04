@@ -102,6 +102,7 @@ function NeedRow({ live, c, offers, onSent, selected }: { live: Live; c: Catch; 
       <p className="text-sm font-semibold text-ink-soft">
         About {Math.max(1, Math.round(live.mins))} min away · {live.reach ? 'you can arrive in time' : 'your fish may be too old by then'}
       </p>
+      {need.buyer.mobileMasked && <p className="text-sm font-semibold text-ink-soft">Mobile {need.buyer.mobileMasked} · full number after they accept</p>}
       {need.note && <p className="text-sm text-ink-soft">“{need.note}”</p>}
 
       {active ? (

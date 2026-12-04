@@ -20,7 +20,7 @@ export type MatchedNeed = {
   createdAt: string
   sameBarangay: boolean
   species: { id: string; englishName: string; localNames: string[] }
-  buyer: { id: string; businessName: string | null; buyerType: string | null; barangay: string }
+  buyer: { id: string; businessName: string | null; buyerType: string | null; barangay: string; mobileMasked: string | null }
 }
 
 export const buyerName = (n: MatchedNeed) => n.buyer.businessName || 'A buyer'
@@ -171,7 +171,7 @@ export type ApiOrder = {
   status: 'CONFIRMED' | 'COMPLETED' | 'CANCELLED'
   createdAt: string
   catch: { species: { englishName: string; localNames: string[] } }
-  buyer: { id: string; name: string; businessName: string | null; barangay: string }
+  buyer: { id: string; name: string; businessName: string | null; barangay: string; mobile: string | null }
 }
 
 /* My orders as a seller. Asks again every 20 seconds. */

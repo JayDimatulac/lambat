@@ -8,7 +8,7 @@ import { localeOf } from '../../lib/time'
 import { Badge, Panel, Stat, btnGhost } from './AdminBits'
 import { WaveLines } from './Charts'
 import { ROLE_KEY, useA } from './adminText'
-import { Bar } from './ui'
+import { Bar, Pills } from './ui'
 import { isWaiting } from './adminStats'
 
 
@@ -42,6 +42,9 @@ export default function Reports() {
   const { accounts } = useAuth()
   const { data, error, loading } = useAdminOverview()
   const [local, setLocal] = useState<Record<string, string>>({})
+  const [range, setRange] = useState<'4' | '8'>('8')
+  const [pickSpecies, setPickSpecies] = useState<string | null>(null)
+  const [pickArea, setPickArea] = useState<string | null>(null)
 
   // the Tagalog (local) name of each species, from the species list in the database
   useEffect(() => {
@@ -66,6 +69,8 @@ export default function Reports() {
   const areas = data.areas
   const roles = ['fisherfolk', 'buyer', 'organization'] as const
   const n = (v: number | undefined) => Math.round(v ?? 0)
+  const weeks = range === '4' ? data.weeks.slice(-4) : data.weeks
+  const totalLost = data.outcomes.DISCARDED || 1
 
   return (
     <div className="space-y-4">
@@ -81,9 +86,10 @@ export default function Reports() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <Panel icon={BarChart3} title={A('rp.weekly')}>
+        <Panel icon={BarChart3} title={A('rp.weekly')} sub={A('rp.toggle')}
+          action={<Pills label={A('rp.range')} value={range} onChange={setRange} options={[{ value: '4', label: A('rp.w4') }, { value: '8', label: A('rp.w8') }]} />}>
           <WaveLines
-            data={data.weeks.map((w) => ({
+            data={weeks.map((w) => ({
               label: new Date(w.weekStart).toLocaleDateString(loc, { month: 'short', day: 'numeric' }),
               values: [n(w.kg.SOLD), n(w.kg.REDISTRIBUTED), n(w.kg.PROCESSED), n(w.kg.DISCARDED)],
             }))}
@@ -101,8 +107,11 @@ export default function Reports() {
             {lost.length === 0 && <p className="text-sm text-ink-soft">{A('rp.none')}</p>}
             {lost.map(({ name, kg }) => {
               const lo = local[name]
+              const on = pickSpecies === name
               return (
-                <div key={name} className="flex items-center gap-3 text-sm">
+                <button key={name} type="button" aria-pressed={on} onClick={() => setPickSpecies(on ? null : name)}
+                  className={`rounded-lg p-1.5 text-left transition hover:bg-seafoam ${pickSpecies && !on ? 'opacity-50' : ''} ${on ? 'bg-seafoam' : ''}`}>
+                <div className="flex items-center gap-3 text-sm">
                   <span className="w-24 shrink-0 sm:w-32 leading-tight">
                     <b className="block truncate">{cap(lo ?? name)}</b>
                     {lo && lo.toLowerCase() !== name.toLowerCase() && <span className="block truncate text-xs text-ink-soft">{name}</span>}
@@ -110,6 +119,8 @@ export default function Reports() {
                   <Bar pct={(kg / (lost[0]?.kg || 1)) * 100} color="var(--color-coral)" />
                   <b className="w-14 shrink-0 text-right tabular-nums">{kg} kg</b>
                 </div>
+                {on && <p className="mt-1.5 text-xs font-semibold text-teal">{A('rp.shareLost', { p: Math.round((kg / totalLost) * 100) })}</p>}
+                </button>
               )
             })}
           </div>
@@ -120,13 +131,20 @@ export default function Reports() {
         <Panel icon={MapPin} title={A('rp.areas')}>
           <div className="flex flex-col gap-3">
             {areas.length === 0 && <p className="text-sm text-ink-soft">{A('rp.none')}</p>}
-            {areas.map(({ name, lossPct }) => (
-              <div key={name} className="flex items-center gap-3 text-sm">
-                <span className="w-24 shrink-0 sm:w-32 truncate">{name}</span>
-                <Bar pct={(lossPct / (areas[0]?.lossPct || 1)) * 100} color="var(--color-teal)" />
-                <b className="w-14 shrink-0 text-right tabular-nums">{lossPct}%</b>
-              </div>
-            ))}
+            {areas.map(({ name, lossPct, kg, lostKg }) => {
+              const on = pickArea === name
+              return (
+                <button key={name} type="button" aria-pressed={on} onClick={() => setPickArea(on ? null : name)}
+                  className={`rounded-lg p-1.5 text-left transition hover:bg-seafoam ${pickArea && !on ? 'opacity-50' : ''} ${on ? 'bg-seafoam' : ''}`}>
+                  <div className="flex items-center gap-3 text-sm">
+                    <span className="w-24 shrink-0 sm:w-32 truncate">{name}</span>
+                    <Bar pct={(lossPct / (areas[0]?.lossPct || 1)) * 100} color="var(--color-teal)" />
+                    <b className="w-14 shrink-0 text-right tabular-nums">{lossPct}%</b>
+                  </div>
+                  {on && <p className="mt-1.5 text-xs font-semibold text-teal">{A('rp.areaDetail', { lost: lostKg, kg })}</p>}
+                </button>
+              )
+            })}
           </div>
         </Panel>
 

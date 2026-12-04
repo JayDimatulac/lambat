@@ -118,7 +118,7 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
     </td>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/03-WARN-087987?style=flat-square&labelColor=0A2F3C" alt="Step 03: Warn"><br><br>
+      <img src="https://img.shields.io/badge/04-WARN-087987?style=flat-square&labelColor=0A2F3C" alt="Step 04: Warn"><br><br>
       <b>SMS & Low-Connectivity Support</b><br><br>
       <sub>Sends catch-expiry alerts, weather advisories, and account approvals by SMS where feasible, even without internet.</sub>
       <br><br>
@@ -127,14 +127,14 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
   <tr>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/04-RECOMMEND-087987?style=flat-square&labelColor=0A2F3C" alt="Step 04: Recommend"><br><br>
+      <img src="https://img.shields.io/badge/05-RECOMMEND-087987?style=flat-square&labelColor=0A2F3C" alt="Step 05: Recommend"><br><br>
       <b>Catch Action Center</b><br><br>
       <sub>One clear next step per catch: Find Buyer, Quick Sale, Redistribute, Update Storage, or Add Value.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/05-SELL_%2F_REDISTRIBUTE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Step 05: Sell or Redistribute"><br><br>
+      <img src="https://img.shields.io/badge/06-SELL_%2F_REDISTRIBUTE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Step 06: Sell or Redistribute"><br><br>
       <b>Buyer Matching & Redistribution</b><br><br>
       <sub>Connects surplus catch with buyers, fish ports (bagsakan), cooperatives, and organizations.</sub>
       <br><br>
@@ -143,14 +143,14 @@ When a catch becomes at risk or its value for the fresh market declines, LAMBAT 
   <tr>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/05-ADD_VALUE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Step 05: Add Value"><br><br>
+      <img src="https://img.shields.io/badge/07-ADD_VALUE-F47B61?style=flat-square&labelColor=0A2F3C" alt="Step 07: Add Value"><br><br>
       <b>Value-Added Recommendations</b><br><br>
       <sub>Suggests dried fish, bagoong, smoked fish, and other pathways when fresh-market value drops.</sub>
       <br><br>
     </td>
     <td width="50%" valign="top" align="center">
       <br>
-      <img src="https://img.shields.io/badge/06-ANALYZE_%C2%B7_ADMIN-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Step 06: Analyze (Admin)"><br><br>
+      <img src="https://img.shields.io/badge/08-ANALYZE_%C2%B7_ADMIN-3DB86B?style=flat-square&labelColor=0A2F3C" alt="Step 08: Analyze (Admin)"><br><br>
       <b>Catch & Loss Analytics</b><br><br>
       <sub>Dashboards for catches, sales, redistribution, losses, risk levels, and storage patterns.</sub>
       <br><br>

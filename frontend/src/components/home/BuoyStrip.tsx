@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { BuoyIcon } from '../icons'
 import { RISK } from '../../lib/risk'
 import { rangeText } from '../../lib/time'
 import { useT } from '../../lib/i18n'
 import { HORIZON_H, type Catch } from '../../data/mock'
-import FishShape from '../FishShape'
+import FishArt from '../FishArt'
 
-// How far a buoy has sunk on its gauge: 0 at the surface (a day or more left) to 1 at the bottom (no time left)
+// How much time has run out: 0 with a day or more left, 1 with none left
 const sunkFor = (c: Catch) => 1 - Math.min(Math.max((c.hoursMin + c.hoursMax) / 2, 0), HORIZON_H) / HORIZON_H
 
 /* Phone-only strip with every catch: active ones first, then finished ones. The next card peeks in from the edge.
    Each card opens that exact catch by its ID, so two "Galunggong 10 kg" entries never get mixed up.
-   Left: a tiny tide gauge (the lower the buoy, the less time). Right: the fish name, the time left and the weight. */
+   Left: the fish name, the time left and the weight. Right: the fish picture. The card's outline and a thin bottom bar show the risk. */
 export default function BuoyStrip({ catches }: { catches: Catch[] }) {
   const t = useT()
   if (catches.length === 0) return null
@@ -33,22 +32,19 @@ export default function BuoyStrip({ catches }: { catches: Catch[] }) {
             <li key={c.id} className="w-[56%] max-w-60 shrink-0 snap-start">
               <Link
                 to={`/catches/${c.id}`}
-                className={`relative flex h-full min-h-20 items-center gap-2.5 overflow-hidden rounded-2xl border border-line bg-card px-3 py-2.5 shadow-rest transition active:scale-[0.98] ${done ? 'opacity-80' : ''}`}
+                className={`fish-panel flex h-full min-h-[5.75rem] items-center rounded-2xl border-2 py-3 pl-3.5 pr-2 shadow-rest transition active:scale-[0.98] ${done ? 'border-line' : r.line}`}
               >
-                {/* a faint fish of its own kind in the corner, and a soft wave along the bottom */}
-                <FishShape shape={c.shape} className="pointer-events-none absolute -right-3 -top-1 h-11 w-[5.5rem] -rotate-6 text-teal opacity-[0.08]" />
-                <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-4 w-full text-teal" viewBox="0 0 200 16" preserveAspectRatio="none">
-                  <path d="M0 8q12.5-7 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0V16H0Z" fill="currentColor" opacity="0.1" />
-                </svg>
+                {/* the fish itself on the water, leaning out of the right edge. The colour of the card's outline is its risk. */}
+                <FishArt
+                  shape={c.shape}
+                  species={c.species}
+                  speciesId={c.speciesId}
+                  size="sm"
+                  dim={done}
+                  className="pointer-events-none absolute -right-1 top-1/2 h-[4.5rem] w-[6.75rem] -translate-y-1/2 -rotate-6"
+                />
 
-                {/* a tiny tide gauge: the lower the buoy sits, the less time is left */}
-                <span aria-hidden="true" className="relative h-14 w-8 shrink-0 overflow-hidden rounded-full border border-line bg-linear-to-b from-seafoam/40 to-seafoam">
-                  <span className="absolute left-1/2 w-8 -translate-x-1/2 transition-all" style={{ top: done ? 22 : `${Math.round(sunkFor(c) * 22)}px`, color: done ? 'var(--color-ink-soft)' : r.fill }}>
-                    <BuoyIcon size={32} />
-                  </span>
-                </span>
-
-                <span className="relative min-w-0">
+                <span className="relative z-10 block max-w-[58%] min-w-0">
                   <span className="line-clamp-2 block text-[15px] font-bold leading-tight">{c.species}</span>
                   <span className={`mt-0.5 flex items-baseline gap-1 whitespace-nowrap tabular-nums ${done ? 'text-ink-soft' : r.text}`}>
                     {done ? (
@@ -62,6 +58,13 @@ export default function BuoyStrip({ catches }: { catches: Catch[] }) {
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-ink-soft">{c.kg} kg</span>
                 </span>
+
+                {/* the buoy's job, kept small: a thin bar along the bottom that shortens as the time runs out */}
+                {!done && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-line/40">
+                    <span className="block h-full rounded-r-full" style={{ width: `${Math.round((1 - sunkFor(c)) * 100)}%`, background: r.fill }} />
+                  </span>
+                )}
               </Link>
             </li>
           )

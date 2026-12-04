@@ -24,13 +24,13 @@ export type SuitabilityStatus = "SUITABLE" | "NOT_SUITABLE" | "UNVERIFIED";
 export type Suitability = { status: SuitabilityStatus; reason: string | null };
 
 // ---------- Suitability Validator (no AI involved) ----------
-export function checkSuitability(a: Assessment, ref: ProcessingReference | null): Suitability {
+export function checkSuitability(a: Assessment, ref: ProcessingReference | null, onIceFromLanding: boolean): Suitability {
   if (a.risk === "high" || a.risk === "critical") return { status: "NOT_SUITABLE", reason: "high_risk" };
   if (!a.risk) return { status: "UNVERIFIED", reason: "no_assessment" };
   if (!ref || !ref.verified) return { status: "UNVERIFIED", reason: "no_verified_guide" };
   const level = a.risk === "low" ? "LOW" : "MEDIUM";
   if (!ref.allowedRisks.includes(level)) return { status: "NOT_SUITABLE", reason: "risk_not_allowed" };
-  if (ref.requiresIce && a.iceLevel === "none") return { status: "UNVERIFIED", reason: "ice_history_unknown" };
+  if (ref.requiresIce && !onIceFromLanding) return { status: "UNVERIFIED", reason: "ice_history_unknown" };
   return { status: "SUITABLE", reason: null };
 }
 

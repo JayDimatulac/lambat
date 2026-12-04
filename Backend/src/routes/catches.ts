@@ -6,7 +6,7 @@ import { Router } from "express";
 import type { CatchStatus, RiskLevel } from "@prisma/client";
 import { prisma } from "../db";
 import { requireAuth, requireRole } from "../middleware/auth";
-import { assess } from "../lib/engine";
+import { assess, iceFromLanding } from "../lib/engine";
 import {
   askGuide, buildProcessingContext, checkSuitability, explainGuide, stepText,
   suitabilityMessage, DISCLAIMER, type GuideIntro, type ProcessingReference,
@@ -300,7 +300,13 @@ catchesRouter.get("/:id/pathways", requireAuth, requireRole("FISHERFOLK"), async
 
   const level: RiskLevel = a.risk === "low" ? "LOW" : "MEDIUM";
   const pathways = await prisma.pathway.findMany({
-    where: { speciesId: found.speciesId, active: true, allowedRisks: { has: level } },
+    where: {
+      speciesId: found.speciesId,
+      active: true,
+      allowedRisks: { has: level },
+      // products that need fish kept on ice from landing are hidden when there was no ice at landing
+      ...(iceFromLanding(found.iceEvents) ? {} : { needsIce: false }),
+    },
     select: {
       id: true,
       name: true,
@@ -423,7 +429,7 @@ if (found.status !== "ACTIVE") return { ok: false as const, status: 409 as const
         verified: row.verified,
       }
     : null;
-    return { ok: true as const, found, a, ref, suitability: checkSuitability(a, ref) };
+    return { ok: true as const, found, a, ref, suitability: checkSuitability(a, ref, iceFromLanding(found.iceEvents)) };
 }
 
 // View Process: suitability + verified guide (straight from the knowledge base) + AI intro
@@ -581,7 +587,14 @@ catchesRouter.post(
     // processing is only possible when the pathways table lists this species for this risk (same rule as /pathways)
     const level: RiskLevel | null = a.risk === "low" ? "LOW" : a.risk === "moderate" ? "MEDIUM" : null;
     const pathwayCount = level
-      ? await prisma.pathway.count({ where: { speciesId: found.speciesId, active: true, allowedRisks: { has: level } } })
+      ? await prisma.pathway.count({
+          where: {
+            speciesId: found.speciesId,
+            active: true,
+            allowedRisks: { has: level },
+            ...(iceFromLanding(found.iceEvents) ? {} : { needsIce: false }),
+          },
+        })
       : 0;
 
     const decision = decideNextAction({ a, matchCount: needs.length, pathwayEligible: pathwayCount > 0 });

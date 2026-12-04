@@ -255,6 +255,7 @@ model Pathway {
   avoidConditions    String
   recommendation     String
   source             String?
+  needsIce           Boolean     @default(false) // true = only for fish kept on ice from landing
   active             Boolean     @default(true)
   createdAt          DateTime    @default(now())
 

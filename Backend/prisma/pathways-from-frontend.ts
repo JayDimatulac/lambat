@@ -13,7 +13,7 @@ const js = ts.transpileModule(fs.readFileSync(srcFile, "utf8"), {
 const mod: { exports: any } = { exports: {} };
 new Function("exports", "module", "require", js)(mod.exports, mod, require);
 const PATHWAYS: {
-  id: string; species: string[]; name: string; allowed: string[];
+  id: string; species: string[]; name: string; allowed: string[]; needsIce: boolean;
   conditions: string[]; avoid: string[]; wording: string; source: string;
 }[] = mod.exports.PATHWAYS;
 
@@ -34,7 +34,7 @@ const NAMES: Record<string, string> = {
 const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
 const risk = (r: string) => (r === "low" ? "LOW" : r === "moderate" ? "MEDIUM" : "");
 
-const lines = ["species,allowed_risk_levels,pathway,required_conditions,avoid_conditions,recommendation,source"];
+const lines = ["species,allowed_risk_levels,pathway,required_conditions,avoid_conditions,recommendation,source,needs_ice"];
 const seen = new Set<string>();
 for (const p of PATHWAYS) {
   const risks = p.allowed.map(risk).filter(Boolean).join("|");
@@ -44,7 +44,7 @@ for (const p of PATHWAYS) {
     const key = `${english}|${p.name}`;
     if (seen.has(key)) { console.warn(`skipped duplicate: ${english} / ${p.name} (${p.id})`); continue; }
     seen.add(key);
-    lines.push([english, risks, p.name, p.conditions.join("; "), p.avoid.join("; "), p.wording, p.source || "To verify"].map(q).join(","));
+    lines.push([english, risks, p.name, p.conditions.join("; "), p.avoid.join("; "), p.wording, p.source || "To verify", String(p.needsIce)].map(q).join(","));
   }
 }
 const out = path.join(__dirname, "pathways.csv");

@@ -21,6 +21,14 @@ export type Assessment = {
 };
 
 const HOUR = 3_600_000;
+
+// "Kept on ice from landing": the first event is the catch itself, so it must have ice on it.
+// Ice added later does not count. The app (frontend/src/lib/pathways.ts) uses the same rule.
+export function iceFromLanding(events: { at: Date; iceKg: number }[]): boolean {
+  if (events.length === 0) return false;
+  const first = events.reduce((a, b) => (a.at.getTime() <= b.at.getTime() ? a : b));
+  return first.iceKg > 0;
+}
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 export function assess(

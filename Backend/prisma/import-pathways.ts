@@ -99,7 +99,8 @@ async function main() {
         requiredConditions: required,
         avoidConditions: avoid,
         recommendation,
-        source: header.includes("source") ? col(r, "source") || null : null,
+        // optional column; when the file has no needs_ice column the saved value is left alone
+        ...(header.includes("needs_ice") ? { needsIce: col(r, "needs_ice").toLowerCase() === "true" } : {}),
       };
       await prisma.pathway.upsert({
         where: { speciesId_name: { speciesId: sp.id, name } },
